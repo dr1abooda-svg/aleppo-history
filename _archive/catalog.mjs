@@ -30,6 +30,10 @@ import {seventhEducationArticles,seventhEducationSources} from './seventh-releas
 import {seventhHistoricalArticles,seventhHistoricalSources} from './seventh-release-historical-services.mjs';
 import {seventhRecentArticles,seventhRecentSources} from './seventh-release-recent-services.mjs';
 import {seventhFamilyArticles,seventhFamilySources,registerSeventhReleaseFamilies} from './seventh-release-families.mjs';
+import {eighthOpeningArticles,eighthOpeningSources} from './eighth-release-opening.mjs';
+import {eighthArtArticles,eighthArtSources} from './eighth-release-arts.mjs';
+import {eighthLetterArticles,eighthLetterSources} from './eighth-release-letters.mjs';
+import {eighthFamilyArticles,eighthFamilySources,registerEighthReleaseFamilies} from './eighth-release-family.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -249,7 +253,8 @@ registerThirdReleaseSources(source);
 for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocumentSources,fourthPlacesFamilySources,
  fifthOpeningSources,fifthArchitectureSources,fifthEconomySources,fifthFamilySources,
  sixthOpeningSources,sixthFoodSources,sixthEconomySources,sixthSocietySources,sixthFamilySources,
- seventhOpeningSources,seventhEducationSources,seventhHistoricalSources,seventhRecentSources,seventhFamilySources]){
+ seventhOpeningSources,seventhEducationSources,seventhHistoricalSources,seventhRecentSources,seventhFamilySources,
+ eighthOpeningSources,eighthArtSources,eighthLetterSources,eighthFamilySources]){
  for(const row of list)source(...row);
 }
 for(const point of districtPoints)pin(...point);
@@ -291,6 +296,7 @@ registerArticles('4',[...fourthReleaseOpeningArticles,...fourthMedievalArticles,
 registerArticles('5',[...fifthOpeningArticles,...fifthArchitectureArticles,...fifthEconomyArticles,...fifthFamilyArticles]);
 registerArticles('6',[...sixthOpeningArticles,...sixthFoodArticles,...sixthEconomyArticles,...sixthSocietyArticles,...sixthFamilyArticles]);
 registerArticles('7',[...seventhOpeningArticles,...seventhEducationArticles,...seventhHistoricalArticles,...seventhRecentArticles,...seventhFamilyArticles]);
+registerArticles('8',[...eighthOpeningArticles,...eighthArtArticles,...eighthLetterArticles,...eighthFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -313,6 +319,7 @@ registerFourthReleaseFamilies(records,eras);
 registerFifthReleaseFamilies(records,eras);
 registerSixthReleaseFamilies(records,eras);
 registerSeventhReleaseFamilies(records,eras);
+registerEighthReleaseFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.wakil.related.push('wakil-courtyard-life-1976');
 for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
@@ -385,6 +392,14 @@ insertEvent('٢٠١٧','٢٣ أيلول ٢٠١٦','بيان عن انقطاع ا
 insertEvent('٢٠٢١–٢٠٢٢','تشرين الثاني ٢٠٢١','تأهيل شبكة الماء الرئيسية في حي الجزماتي','jazmati-main-water-pipes','b7-jazmati-pipes',4);
 insertEvent('٦ شباط ٢٠٢٣','٢٠٢٢','استئناف الدراسة في مدرسة عربستان','arabistan-school-reopening-2022','b7-arabistan-school',4);
 ev('آذار ٢٠٢٦','تأهيل شبكة الصرف في جبرين','jibreen-sewer-network-2026','b7-jibreen-sewage',4);
+insertEvent('١١٢٤','٣٣٧–٣٤٦ هـ','إقامة المتنبي في بلاط سيف الدولة بحلب','mutanabbi-recitation-at-sayf-court','b8-mutannabi-aleppo-court',1,'citadel');
+insertEvent('١١٥١ هـ','١٦٩٨','نشر منظر حلب بلوحتين في رحلة كورنيليس دي بروين','aleppo-de-bruyn-panorama-1698','b8-de-bruyn-left',2);
+insertEvent('١١٥١ هـ','١٧٠٦','طباعة كتاب الزبور الشريف بالحروف العربية المتحركة في حلب','aleppo-arabic-printing-1706','b8-aleppo-arabic-print-1706',2);
+insertEvent('١٢٧٥ هـ','١٨٥٧','تأسيس المطبعة المارونية في حلب','maronite-press-aleppo-1857','b8-tabbakh-aleppo-printing',2,'jdayde');
+insertEvent('نحو ١٣٠٧ هـ','٢٥ تموز ١٨٧٩','صدور جريدة الاعتدال','itidal-newspaper-aleppo-1879','b8-itidal-newspaper',2);
+insertEvent('١٩١٩','٦ ربيع الأول ١٣٣٧ هـ','صدور أول عدد من جريدة حلب الرسمية العربية','aleppo-official-gazette-arab-period','b8-armenian-stage-early',3);
+insertEvent('١٩٢٩','١٣٤١ هـ','تأسيس راغب الطباخ وشركائه المطبعة العلمية','tabbakh-ilmiyya-press','b8-tabbakh-aleppo-printing',3);
+insertEvent('٢٠١٧','٢٠١٦','بدء العمل على ملف ترشيح القدود الحلبية','aleppo-qudud-community-dossier','b8-qudud-community-nomination',4);
 
 export {eras};
 
