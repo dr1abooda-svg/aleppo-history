@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 const pages=fs.readdirSync('.').filter(f=>f.endsWith('.html'));
-const text=f=>fs.readFileSync(f,'utf8');
+const htmlByPage=new Map(pages.map(page=>[page,fs.readFileSync(page,'utf8')]));
+const localFiles=new Set([...fs.readdirSync('.'),...fs.readdirSync('assets').map(name=>'assets/'+name)]);
+const text=f=>htmlByPage.get(f)??fs.readFileSync(f,'utf8');
 const seen=new Set(['index.html']), map=text('sitemap.xml');
 const base='https://dr1abooda-svg.github.io/aleppo-history/';
 let total=0;
@@ -42,6 +44,7 @@ for(const r of Object.values(R)){
    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim().replace(/^ال/,'');
   assert(name&&!familyNames.has(name),'Duplicate family name: '+r.name);
   familyNames.add(name);
+  if(r.familyUpdate)assert(['waqf-new','waqf-updated'].includes(r.familyUpdate)&&r.earliest&&r.history?.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
@@ -65,10 +68,11 @@ for(const page of pages){
  if(/^https:\/\//.test(link)){assert(attr==='href'&&['a','link'].includes(tag),link);continue}
  const dest=new URL(link,base+page);assert(dest.href.startsWith(base),link);
  const file=decodeURIComponent(dest.pathname.slice(new URL(base).pathname.length));
- assert(fs.existsSync(file),page+' -> '+link);total++;
+ assert(localFiles.has(file),page+' -> '+link);total++;
  if(file.endsWith('.html'))graph[page].push(file);
  if(dest.hash)assert(text(file).includes('id="'+dest.hash.slice(1)+'"'),link);
  if(dest.searchParams.has('place'))assert(P[dest.searchParams.get('place')]);
+ if(dest.searchParams.has('edition'))assert(file==='families.html'&&Object.values(R).some(r=>r.familyUpdate===dest.searchParams.get('edition')),link);
  for(const key of ['a','b'])if(dest.searchParams.has(key))assert(S[dest.searchParams.get(key)]);
  }
 }
