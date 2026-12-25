@@ -55,6 +55,7 @@ for(const r of Object.values(R)){
   if(r.familyReview)assert(['city-new','city-updated'].includes(r.familyReview)&&r.witnesses?.length&&r.history?.length,r.id);
   if(r.familyDocumentary)assert(['documentary-new','documentary-updated'].includes(r.familyDocumentary)&&r.earliest&&r.history?.length,r.id);
   if(r.familyProfessions)assert(['professions-new','professions-updated'].includes(r.familyProfessions)&&r.earliest&&r.history?.length,r.id);
+  if(r.familyYearbook)assert(['yearbook-new','yearbook-updated'].includes(r.familyYearbook)&&r.earliest&&r.history?.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));

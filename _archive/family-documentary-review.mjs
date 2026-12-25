@@ -1,7 +1,8 @@
 export const unique=values=>[...new Set(values)];
 export const witness=(ref,date,note)=>({ref,date,note});
 export const section=(heading,text,...refs)=>({heading,text,refs:unique(refs)});
-export const familyEditions=record=>[record.familyProfessions,record.familyDocumentary,record.familyReview,record.familyUpdate].filter(Boolean);
+const editionLabels={familyYearbook:'yearbook',familyProfessions:'professions',familyDocumentary:'documentary'};
+export const familyEditions=record=>[record.familyYearbook,record.familyProfessions,record.familyDocumentary,record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
  const record=records[id];
@@ -19,7 +20,7 @@ export function reviseFamily(records,id,profile,edition='familyDocumentary'){
  record.relatedFamilies=unique([...(record.relatedFamilies||[]),...(profile.relatedFamilies||[])]);
  record.occupation=unique([...(record.occupation||[]),...(profile.occupation||[])]);
  if(profile.limits)record.limits=profile.limits;
- record[edition]=edition==='familyProfessions'?'professions-updated':'documentary-updated';
+ record[edition]=editionLabels[edition]+'-updated';
 }
 
 export function addDocumentedFamily(records,eras,profile,edition='familyDocumentary'){
@@ -30,5 +31,5 @@ export function addDocumentedFamily(records,eras,profile,edition='familyDocument
   aliases:unique(['آل '+name,...profile.aliases]),desc:profile.desc,witnesses,
   earliest:witnesses[0],history,limits:profile.limits,occupation:profile.occupation||[],
   refs,related:profile.related||[],relatedFamilies:profile.relatedFamilies||[],
-  [edition]:edition==='familyProfessions'?'professions-new':'documentary-new'};
+  [edition]:editionLabels[edition]+'-new'};
 }

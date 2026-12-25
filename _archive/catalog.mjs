@@ -57,6 +57,10 @@ import {addCityDateSources,cityDateAdditions,cityDateCorrections} from './family
 import {addMedicalSources,medicalAdditions,medicalCorrections} from './family-medical-sources.mjs';
 import {addTradePostingSources,tradePostingAdditions,tradePostingCorrections} from './family-trade-postings.mjs';
 import {addIndustryDateSources,industryDateAdditions,industryDateCorrections} from './family-industry-dates.mjs';
+import {addYearbookSources} from './family-yearbook-sources.mjs';
+import {yearbookNotableAdditions} from './family-yearbook-notables.mjs';
+import {yearbookInstitutionAdditions} from './family-yearbook-institutions.mjs';
+import {yearbookCorrections} from './family-yearbook-corrections.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -292,6 +296,7 @@ addCityDateSources(source);
 addMedicalSources(source);
 addTradePostingSources(source);
 addIndustryDateSources(source);
+addYearbookSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -375,6 +380,8 @@ for(const family of [...albumAdditions,...merchantAdditions,...cityDateAdditions
 for(const [id,profile] of Object.entries({...albumCorrections,...merchantCorrections,...cityDateCorrections}))reviseFamily(records,id,profile);
 for(const family of [...medicalAdditions,...tradePostingAdditions,...industryDateAdditions])addDocumentedFamily(records,eras,family,'familyProfessions');
 for(const [id,profile] of Object.entries({...medicalCorrections,...tradePostingCorrections,...industryDateCorrections}))reviseFamily(records,id,profile,'familyProfessions');
+for(const family of [...yearbookNotableAdditions,...yearbookInstitutionAdditions])addDocumentedFamily(records,eras,family,'familyYearbook');
+for(const [id,profile] of Object.entries(yearbookCorrections))reviseFamily(records,id,profile,'familyYearbook');
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
