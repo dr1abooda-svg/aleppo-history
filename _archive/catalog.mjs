@@ -40,6 +40,11 @@ import {ninthDailyArticles,ninthDailySources} from './ninth-release-daily.mjs';
 import {ninthEducationArticles,ninthEducationSources} from './ninth-release-education.mjs';
 import {ninthLetterArticles,ninthLetterSources} from './ninth-release-letters.mjs';
 import {ninthFamilyArticles,ninthFamilySources,registerNinthReleaseFamilies} from './ninth-release-family.mjs';
+import {tenthOpeningArticles,tenthOpeningSources} from './tenth-release-opening.mjs';
+import {tenthRecoveryArticles,tenthRecoverySources} from './tenth-release-recovery.mjs';
+import {tenthCityArticles,tenthCitySources} from './tenth-release-city.mjs';
+import {tenthDocumentArticles,tenthDocumentSources} from './tenth-release-documents.mjs';
+import {tenthFamilyArticles,tenthFamilySources,registerTenthReleaseFamilies} from './tenth-release-family.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -261,7 +266,8 @@ for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocume
  sixthOpeningSources,sixthFoodSources,sixthEconomySources,sixthSocietySources,sixthFamilySources,
  seventhOpeningSources,seventhEducationSources,seventhHistoricalSources,seventhRecentSources,seventhFamilySources,
  eighthOpeningSources,eighthArtSources,eighthLetterSources,eighthFamilySources,
- ninthOpeningSources,ninthCustomSources,ninthDailySources,ninthEducationSources,ninthLetterSources,ninthFamilySources]){
+ ninthOpeningSources,ninthCustomSources,ninthDailySources,ninthEducationSources,ninthLetterSources,ninthFamilySources,
+ tenthOpeningSources,tenthRecoverySources,tenthCitySources,tenthDocumentSources,tenthFamilySources]){
  for(const row of list)source(...row);
 }
 for(const point of districtPoints)pin(...point);
@@ -305,6 +311,7 @@ registerArticles('6',[...sixthOpeningArticles,...sixthFoodArticles,...sixthEcono
 registerArticles('7',[...seventhOpeningArticles,...seventhEducationArticles,...seventhHistoricalArticles,...seventhRecentArticles,...seventhFamilyArticles]);
 registerArticles('8',[...eighthOpeningArticles,...eighthArtArticles,...eighthLetterArticles,...eighthFamilyArticles]);
 registerArticles('9',[...ninthOpeningArticles,...ninthCustomArticles,...ninthDailyArticles,...ninthEducationArticles,...ninthLetterArticles,...ninthFamilyArticles]);
+registerArticles('10',[...tenthOpeningArticles,...tenthRecoveryArticles,...tenthCityArticles,...tenthDocumentArticles,...tenthFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -329,10 +336,21 @@ registerSixthReleaseFamilies(records,eras);
 registerSeventhReleaseFamilies(records,eras);
 registerEighthReleaseFamilies(records,eras);
 registerNinthReleaseFamilies(records,eras);
+registerTenthReleaseFamilies(records,eras);
+for(const id of ['salahiya','hammami','abaji','abu-dan','fattal','khayyata']) records[id].aliases.push('آل '+records[id].name);
+records.abaji.aliases.push('العبجي','أحمد العبجي');
+records.abaji.witnesses.unshift({ref:'b10-aqqad-teaching-students',date:'القرن الثالث عشر الهجري، بحسب سياق الترجمة',note:'يذكر الطباخ أحمد العبجي ضمن من تلقوا العلم على مدرّس المدرسة العثمانية بحلب.'});
+records.abaji.refs.push('b10-aqqad-teaching-students');
+records.abaji.related.push('uthmaniyya-learning-residence');
+records.abaji.era.push(eras[2]);
+records.abaji.occupation.push('التعليم');
+records.abaji.limits='يتعلق الشاهد الأول بأحمد العبجي، وتذكر دراسة الصابون الاسم أيضًا. تظل القرابة بين أصحاب النسبة في الشاهدين غير محققة.';
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
+records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
 records.wakil.related.push('wakil-courtyard-life-1976');
 records.topdjian.related.push('armenian-catholic-school-telal-teacher');
+records.topalian.related.push('kambourian-topalian-objects-aleppo');
 for(const id of ['deyirmendjian','djebedjian'])records[id].related.push('grtasirats-school-picnic-1935','sebil-family-outing-1934');
 for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
 
@@ -421,6 +439,16 @@ insertEvent('١٩٦٣','أيّار ١٩٣٥','رحلة مدرسة غرتاسير
 insertEvent('١٩٦٣','١٩٤٧','افتتاح ثانوية كارين يب في الميدان','karen-jeppe-school-shelter-1947','b9-karen-jeppe-site',3,'maydan');
 insertEvent('١٩٨٦','١٩٨٥','توثيق مدرسة هايكازيان في دار غزالة','haygazian-school-ghazaleh-1985','b9-haygazian-kunz',3,'jdayde');
 ev('٩ حزيران ٢٠٢٦','زيارة مجمع الكفاح المدرسي خلال أعمال تأهيله','al-kifah-school-rehabilitation-2026','b9-kifah-rehabilitation',4);
+insertEvent('١٩٢٧','١٦ أيلول ١٩٢٥','إذن زواج آرتين كتابجيان وبياتريس ماتوسيان في حلب','kitabjian-aleppo-marriage-and-work','b10-kitabjian-marriage-license',3);
+insertEvent('٢٠٢١','٢٠١٧–٢٠٢٠','أعمال توثيق المباني والأضرار في مشروع أرشيف التراث السوري','aleppo-heritage-damage-documentation-2017-2020','b10-archive-damage-recording',4);
+insertEvent('٢٠٢١–٢٠٢٢','آب ٢٠٢١','نشر خبر عودة الإنتاج إلى مخبز الصاخور','sakhour-bakery-reopening-2021','b10-sakhour-bakery-2021',4);
+insertEvent('آذار ٢٠٢٦','٢٠٢٤','تأهيل سوق المحمص قرب الجامع الكبير','al-mahmas-market-rehabilitation-2024','b10-mahmas-market-2024',4,'great suq');
+insertEvent('آذار ٢٠٢٦','تشرين الأول ٢٠٢٥','بعثة متابعة التراث العالمي إلى حلب القديمة','aleppo-world-heritage-monitoring-2025-2026','b10-wh-48com-aleppo',4,'citadel suq');
+insertEvent('آذار ٢٠٢٦','١٨ تشرين الثاني ٢٠٢٥','بداية مشروع يضم إعادة تأهيل متحف حلب الوطني','aleppo-national-museum-workplan-2025-2027','b10-national-museum-project',4);
+insertEvent('آذار ٢٠٢٦','١٢ كانون الثاني ٢٠٢٦','موجز احتياجات الخدمات في الشيخ مقصود والأشرفية','sheikh-maqsoud-ashrafiyeh-basic-services-january-2026','b10-sheikh-ashrafiyeh-recovery-needs',4,'sheikh-maqsoud ashrafiyeh');
+ev('١٥ حزيران ٢٠٢٦','إعلان ختام المرحلة الأولى من مبادرة التعافي في حلب','aleppo-revive-phase-one-june-2026','b10-revive-june-2026',4);
+ev('٢٥ آب ٢٠٢٦','إعلان المرحلة الثانية من مبادرة التعافي التي تشمل حلب','aleppo-revive-second-phase-2026','b10-revive-phase-two',4);
+ev('١٧ كانون الأول ٢٠٢٦','افتتاح مخبزي قاضي عسكر والأتارب بعد تأهيلهما','qadi-askar-and-atareb-bakeries-2026','b10-qadi-askar-bakery',4,'qadi-askar');
 
 export {eras};
 
