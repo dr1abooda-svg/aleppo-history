@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dr1abooda-svg.github.io/aleppo-history/sitemap.xml

@@ -1,0 +1,53 @@
+import {articles as A, points as P, media as M, sources as S, records as R, events, gaps, pairs, testimonies} from './catalog.mjs';
+import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+process.chdir(fileURLToPath(new URL('..',import.meta.url)));
+const pages=fs.readdirSync('.').filter(f=>f.endsWith('.html'));
+const text=f=>fs.readFileSync(f,'utf8');
+const seen=new Set(['index.html']), map=text('sitemap.xml');
+const base='https://dr1abooda-svg.github.io/aleppo-history/';
+let total=0;
+const related=new Set();
+for(const a of Object.values(A)){
+ assert(a.paras.length>=3&&a.photos.length>0&&a.paras[0].refs.length>0);
+ const comparison=text('article-'+a.id+'.html').match(/compare\.html\?a=([\w-]+)&amp;b=([\w-]+)/);
+ assert(comparison&&S[comparison[1]]&&S[comparison[2]]&&comparison[1]!==comparison[2],a.id);
+ for(const p of a.paras){assert(p.refs.length&&p.text);for(const ref of p.refs){assert(S[ref],ref);related.add(ref)}}
+ for(const id of a.photos){assert(M[id]);related.add(id)}
+ for(const id of a.place)assert(P[id]);
+}
+for(const p of Object.keys(P))assert(Object.values(A).some(a=>a.place.includes(p)),p);
+for(const r of Object.values(R)){assert(r.refs.every(x=>S[x])&&r.related.every(x=>A[x]))}
+for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
+for(const [x,a,b] of pairs)assert(S[a]&&S[b]&&a!==b,x);
+for(const [id] of gaps)assert(A[id]);
+for(const [,,s,a] of testimonies)assert(S[s]&&A[a]);
+for(const [id,m] of Object.entries(M)){
+ assert(m.author&&m.date&&m.rights&&m.width>0&&related.has(id));
+ for(const size of ['','-sm']){const buf=fs.readFileSync('assets/'+id+size+'.webp');assert.equal(buf.toString('ascii',8,12),'WEBP')}
+}
+for(const s of Object.values(S))assert(s.url.startsWith('https://')&&s.where&&s.summary);
+const graph={};
+for(const page of pages){
+ const html=text(page);graph[page]=[];const url=base+(page==='index.html'?'':page);
+ assert(html.includes('lang="ar" dir="rtl"')&&html.includes('rel="canonical" href="'+url+'"'),page);
+ if(!['search.html','saved.html'].includes(page))assert(map.includes('<loc>'+url+'</loc>'),page);
+ assert(!/analytics|cloudflareinsights|googletagmanager|douma-history|al-tal-minin-history|ariha-history|undefined|@\{/.test(html),page);
+ const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,page);
+ for(const [,tag,attr,raw] of html.matchAll(/<(\w+)\s[^<>]*?\b(href|src|action)="([^"]+)"/g)){
+ const link=raw.replaceAll('&amp;','&');
+ if(/^https:\/\//.test(link)){assert(attr==='href'&&['a','link'].includes(tag),link);continue}
+ const dest=new URL(link,base+page);assert(dest.href.startsWith(base),link);
+ const file=decodeURIComponent(dest.pathname.slice(new URL(base).pathname.length));
+ assert(fs.existsSync(file),page+' -> '+link);total++;
+ if(file.endsWith('.html'))graph[page].push(file);
+ if(dest.hash)assert(text(file).includes('id="'+dest.hash.slice(1)+'"'),link);
+ if(dest.searchParams.has('place'))assert(P[dest.searchParams.get('place')]);
+ for(const key of ['a','b'])if(dest.searchParams.has(key))assert(S[dest.searchParams.get(key)]);
+ }
+}
+for(const page of seen)for(const p of graph[page])seen.add(p);
+assert.deepEqual(pages.filter(p=>!seen.has(p)),[]);
+for(const [,local] of text('assets/site.css').matchAll(/url\(([^)]+)\)/g))assert(fs.existsSync('assets/'+local));
+console.log(JSON.stringify({pages:seen.size,links:total,articles:Object.keys(A).length,sources:Object.keys(S).length,records:Object.keys(R).length,events:events.length,locations:Object.keys(P).length,media:Object.keys(M).length,pairs:pairs.length,investigations:gaps.length,stories:testimonies.length}));

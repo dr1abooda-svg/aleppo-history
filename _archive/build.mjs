@@ -1,0 +1,172 @@
+import {articles as A, points as P, media as M, sources as S, records as R, events, gaps, eras, pairs, testimonies} from './catalog.mjs';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('..',import.meta.url)));
+const base='https://dr1abooda-svg.github.io/aleppo-history/', V=Object.values,K=Object.keys,all=new Set(),idx=[];
+const num=v=>String(v).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[Number(x)]);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const write=(file,value)=>{if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8')!==value)throw Error(file+' differs')}else fs.writeFileSync(file,value)};
+const icons={
+ search:'M20.8 21l-5.5-5.5 M17.3 10a7.3 7.3 0 1 1-14.6 0 7.3 7.3 0 1 1 14.6 0Z',
+ left:'M20 12H4m7 7-7-7 7-7',right:'M4 12h16m-7-7 7 7-7 7', down:'m6 9 6 6 6-6',menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M5 19 19 5',
+ mark:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z',
+ map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17',
+ history:'M3 5v5h5 M3 10a9 9 0 1 1 2 8 M12 7v5l4 3',
+ pin:'M12 22s8-8.4 8-13a8 8 0 1 0-16 0c0 4.6 8 13 8 13Zm3-13a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ book:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5Q17 2 12 6v14',
+ people:'M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM3 21v-2a7 5 0 0 1 14 0v2M18 4q6 4 0 7m1 4q3 1 3 6',
+ photo:'M3 4h18v16H3ZM3 17l5-6 4 5 4-4 5 5M16 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
+ copy:'M9 8h11v13H9z M15 4V2H4v13h2',expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
+ ext:'M14 4h6v6m0-6L10 14M10 5H4v15h15v-6',compare:'M2 5h8v14H2zM14 5h8v14h-8z',doc:'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5',
+};
+const icon=i=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[i]}"/></svg>`;
+const logo=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 54" fill="none" stroke="#164941" stroke-width="2.3" stroke-linejoin="round"><path d="M2 48h70M6 44h62M8 41l5-7h20l5-4h18l7 11M13 34V14h4v3h5v-3h4v3h6v-3h5v3h5v-3h4v16M16 20h27M19 34V24h12v10m-9 0v-5q3-5 6 0v5m7-4v-6m5 5v-5M53 30V18h3v3h5v-3h4v22m-8-15v3M46 23l7 3M33 33l18 8m-15-6v6m6-3v3" /><path stroke="#ad7936" d="M29 11V2q5 4 12 1v5q-7 3-12-1"/></svg>`;
+write('assets/mark.svg',logo);
+const brand=`<a href="index.html" class="brand"><img width="69" height="50" src="assets/mark.svg" alt=""><span>أرشيف حلب</span></a>`;
+const routes={index:'الرئيسية',archive:'الموسوعة',map:'الخريطة',timeline:'الخط الزمني',records:'الأعلام والأسر',memory:'ذاكرة حلب',documents:'الوثائق والمصادر',compare:'المقارنات',research:'قيد التحقيق',about:'عن الأرشيف',search:'البحث المتقدم',saved:'محفوظاتي'};
+const link=(id,label,cls='')=>`<a class="${cls}" href="${id}.html">${label||routes[id]}</a>`;
+const sourceLink=id=>link('source-'+id,S[id].title,'tag');
+const art=id=>link('article-'+id,A[id].title,'tag');
+const slug=(id,prefix)=>prefix+'-'+id;
+const pg=(file,title,content,section=file,desc='',photo='07217')=>{
+ const full=title?title+' | أرشيف مدينة حلب':'أرشيف مدينة حلب';
+ const nav=(id)=>`<a href="${id}.html" ${section===id?'aria-current="page"':''}>${routes[id]}</a>`;
+ const path=file==='index'?'':file+'.html';
+ const info=desc||'موسوعة عربية موثّقة عن تاريخ حلب وأحيائها وأسواقها وأعلامها، بالصور والخرائط والوثائق.';
+ const html=`<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(full)}</title>
+<meta name="description" content="${esc(info)}"><meta name="theme-color" content="#123b38">
+<link rel="canonical" href="${base+path}"><link rel="icon" href="assets/mark.svg">
+<meta property="og:locale" content="ar_SY"><meta property="og:type" content="${file.startsWith('article-')?'article':'website'}"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(info)}"><meta property="og:image" content="${base}assets/${photo}.webp"><meta property="og:url" content="${base+path}">
+<link rel="preload" href="assets/amiri.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css"><script defer src="assets/index.js"></script><script defer src="assets/site.js"></script></head>
+<body data-page="${file}"><a class="skip" href="#content">انتقل إلى المحتوى</a>
+<header><div class="wrap head">${brand}<nav aria-label="الأقسام الرئيسية" id="nav">${['index','archive','map','timeline','memory','records','documents'].map(nav).join('')}<details><summary>المزيد ${icon('down')}</summary><div>${['compare','research','about','search'].map(nav).join('')}</div></details></nav>
+<div class="tools"><a href="search.html" aria-label="البحث المتقدم">${icon('search')}</a><a class="saved" href="saved.html" aria-label="محفوظاتي">${icon('mark')}<span>محفوظاتي</span></a><button class="hamb" aria-label="القائمة" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></div></header>
+<main id="content">${file==='index'?content:`<div class="wrap interior"><div class="crumb">${link('index')}<span> / </span>${section!==file?link(section):routes[section]}${section!==file?' <span>/</span> '+title:''}</div>${content}</div>`}</main>
+<footer><div class="wrap"><div>${brand}<p>موسوعة مفتوحة للقراءة في تاريخ مدينة حلب السورية.</p></div><div>${['archive','map','timeline','memory','records','documents','compare','research','about','search','saved'].map(id=>link(id)).join('')}</div></div>
+<div class="wrap colophon"><span>أرشيف مدينة حلب · الإصدار ٥٫٠</span><a href="about.html#rights">المنهج وحقوق المواد</a><a href="#content">العودة إلى الأعلى ↑</a></div></footer>
+<dialog id="viewer" aria-label="معاينة الصورة"><div class="bar"><button id="shut" aria-label="إغلاق">${icon('close')}</button><a id="credit" href="memory.html"></a><button id="enlarge">تكبير</button></div><div class="screen"></div></dialog>
+<div id="notice" role="status"></div></body></html>`;
+ if(all.has(file))throw Error('duplicate '+file);
+ all.add(file);write(file+'.html',html)
+}
+const photo=(id,small=false,lazy=true)=>`<img src="assets/${id}${small?'-sm':''}.webp" alt="${esc(M[id].title)}" width="${M[id].width}" height="${M[id].height}" ${lazy?'loading="lazy"':'fetchpriority="high"'}>`;
+const fig=(id,small=false)=>`<figure><button class="open" data-view="${id}" aria-label="تكبير صورة ${M[id].title}">${photo(id,small)}${icon('expand')}</button><figcaption>${link('source-'+id,M[id].title)}<span>${M[id].date}</span></figcaption></figure>`;
+const marks=file=>`<button data-save="${file}" aria-pressed="false">${icon('mark')}<span>حفظ</span></button><button data-share>${icon('copy')}نسخ الرابط</button>`;
+const heading=(h,p='')=>`<div class="title"><h1>${h}</h1>${p?'<p>'+p+'</p>':''}</div>`;
+const section=(h,more='',text='')=>`<div class="section"><h2>${h}</h2>${more?link(more,(text||routes[more])+icon('left'),'more'):''}</div>`;
+const chips=arr=>`<div class="tags">${arr.join('')}</div>`;
+const card=a=>`<a class="card" href="article-${a.id}.html"><div>${photo(a.photos[0],true)}</div><small>${a.topic}</small><h3>${a.title}</h3><p>${a.lead}</p></a>`;
+const collection=list=>`<div class="grid">${list.map(id=>card(A[id])).join('')}</div>`;
+const ids=(id)=>K(A).filter(key=>A[key].paras.some(p=>p.refs.includes(id))||A[key].photos.includes(id));
+const spot=p=>`<a class="tag" href="map.html?place=${p}">${icon('pin')}${P[p].title}</a>`;
+const field=(id,name,items)=>`<label>${name}<select name="${id}"><option value="">الكل</option>${Object.entries(items).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
+const options=items=>Object.fromEntries([...new Set(items)].map(t=>[t,t]));
+const placeField=field('place','المكان',Object.fromEntries(V(P).map(p=>[p.id,p.title])));
+const periodField=field('era','الفترة',options(eras)),topicField=field('topic','الموضوع',options(V(A).map(a=>a.topic)));
+const form=`<form class="query" action="search.html" role="search"><label for="q" class="sr">كلمات البحث</label>${icon('search')}<input type="search" name="q" id="q" placeholder="ابحث عن حيّ، معلم، شخصية أو وثيقة…" maxlength="180"><button>بحث</button></form>`;
+const slides=['07217','03556','engraving','window','map29'];
+pg('index','',`<section class="hero">
+<div class="slide" id="plate">${photo(slides[0],false,false)}</div>
+<div class="wrap hero-body"><div class="intro">
+<div class="ornament" aria-hidden="true"><b>✧</b></div>
+<h1>أرشيف مدينة حلب</h1>
+<p>تاريخ المدينة في صورها ووثائقها وحكايات أهلها،<br>من أسوار القلعة إلى أزقّة الأحياء.</p>
+${form}
+<div class="quick"><span>جرّب البحث عن</span>${['قلعة حلب','الجديدة','الكواكبي'].map(x=>`<a href="search.html?q=${encodeURIComponent(x)}">${x}</a>`).join('')}</div></div>
+<div class="slide-nav"><div><button aria-label="الصورة السابقة" data-turn="-1">${icon('right')}</button><span dir="ltr" id="counter">١ / ٥</span><button aria-label="الصورة التالية" data-turn="1">${icon('left')}</button></div><a id="caption" aria-live="polite" href="source-07217.html">${M['07217'].title}، ${M['07217'].date}</a></div></div></section>
+<div class="wrap home">
+${section('مختارات من الموسوعة','archive','تصفّح الموسوعة')}
+${collection(['markets','jdayde','mosque'])}
+<div class="mapstrip"><div><h2>حلب على الخريطة</h2><p>من باب أنطاكية إلى القلعة، اختر موضعًا واقرأ ما جرى فيه.</p>${link('map','استكشف الخريطة '+icon('left'),'btn')}</div><a href="map.html">${photo('map29',true)}</a></div>
+${section('من ذاكرة المدينة','memory','شاهد المجموعة')}
+<div class="grid">${['clock','03556','engraving'].map(id=>fig(id,true)).join('')}</div>
+${section('مسارات أخرى')}<div class="paths">${[['timeline','history'],['records','people'],['documents','doc'],['compare','compare']].map(([id,i])=>link(id,icon(i)+routes[id]+icon('left'))).join('')}</div></div>`);
+function catalog(title,content,extra=''){return heading(title,content)+extra}
+const filter=(inputs)=>`<form class="filter">${inputs}<button type="reset">مسح المرشحات</button></form><p id="total" role="status"></p><div id="empty" hidden><h2>لم نعثر على نتائج</h2><p>جرّب كلمة أقصر أو أزل أحد المرشّحات.</p><button type="button" class="btn" data-clear>عرض الكل</button></div>`;
+const refRow=s=>`<a class="row" href="source-${s.id}.html">${M[s.id]?photo(s.id,true):icon('doc')}<div><small>${s.kind}</small><h3>${s.title}</h3><p>${s.author} · ${s.where}</p></div>${icon('left')}</a>`;
+const wrapItems=(items,key,fn)=>items.map(it=>`<div data-item="${key+it.id}">${fn(it)}</div>`).join('');
+for(const a of V(A)){
+ const key='article-'+a.id, refs=[...new Set(a.paras.flatMap(p=>p.refs))], rec=V(R).filter(r=>r.related.includes(a.id)),related=gaps.filter(g=>g[0]===a.id);
+ const rest=V(A).filter(b=>a.id!==b.id).sort((b,c)=>weight(c)-weight(b)).slice(0,3);
+ function weight(b){return 3*Number(b.topic===a.topic)+b.place.filter(p=>a.place.includes(p)).length+Number(b.paras.some(p=>p.refs.some(v=>refs.includes(v))))}
+ idx.push({key,title:a.title,type:'مقالة',topic:[a.topic],era:a.era,place:a.place,pic:a.photos[0],desc:a.lead,terms:[...a.paras.map(p=>p.text),...rec.map(r=>r.title)].join(' ')});
+ pg(key,a.title,`<div class="columns"><article><small>${a.topic}</small>${heading(a.title,a.lead)}<div class="buttons">${marks(key)}</div>
+ ${fig(a.photos[0])}<div class="prose">${a.paras.map((p,i)=>`<p id="p${i+1}">${p.text} <sup>${p.refs.map(s=>link('source-'+s,'['+num(refs.indexOf(s)+1)+']')).join(' ')}</sup></p>`).join('')}</div>
+ ${related.length?`<aside class="note"><h3>قيد التحقيق</h3>${related.map(g=>`<p><b>${g[1]}</b> ${g[2]}</p>`).join('')}</aside>`:''}
+ <h2>شواهد المقالة</h2><ol class="cites">${refs.map(s=>`<li>${link('source-'+s,S[s].title)} <span>· ${S[s].where}</span></li>`).join('')}</ol></article>
+ <aside class="side">${a.place.length?'<h2>على الخريطة</h2>'+chips(a.place.map(spot)):''}
+ ${rec.length?'<h2>أعلام وأسر</h2>'+chips(rec.map(r=>link('record-'+r.id,r.title,'tag'))):''}
+ ${events.some(e=>e.id===a.id)?`<h2>محطات زمنية</h2>${events.filter(e=>e.id===a.id).map(e=>`<p><b>${e.date}</b><br>${link('source-'+e.ref,e.title)}</p>`).join('')}`:''}
+ <h2>مواد مرتبطة</h2>${a.photos.length>1?a.photos.slice(1).map(id=>fig(id,true)).join(''):chips(refs.map(sourceLink))}
+ <a class="more" href="compare.html?a=${a.photos[0]}&amp;b=${a.photos[1]||refs[0]}">${icon('compare')} ${a.photos[1]?"مقارنة الصور":"مقارنة الصورة بالمصدر"}</a></aside></div>
+ ${section('اقرأ أيضًا','archive')}${collection(rest.map(b=>b.id))}`,'archive',a.lead,a.photos[0])
+}
+pg('archive',routes.archive,catalog('موسوعة حلب','اقرأ في تاريخ الأحياء والعمارة والحرف والحياة العامة، وتتبّع مصادر كل مقالة.')+filter(topicField+periodField+placeField)+`<div class="grid">${wrapItems(V(A),'article-',card)}</div>`);
+const unique=arr=>[...new Set(arr)];
+function connects(list){return {topic:unique(list.map(k=>A[k].topic)),era:unique(list.flatMap(k=>A[k].era)),place:unique(list.flatMap(k=>A[k].place))}}
+for(const r of V(R)){
+ const key='record-'+r.id;
+ idx.push({key,title:r.title,type:r.kind,...connects(r.related),desc:r.desc,terms:r.related.map(i=>A[i].title).join(' ')});
+ const others=V(R).filter(o=>o!==r&&o.related.some(i=>r.related.includes(i)));
+ pg(key,r.title,`<div class="reading"><small>${r.kind}</small>${heading(r.title)}<div class="buttons">${marks(key)}</div><p class="prose">${r.desc}</p><h2>مصادر البطاقة</h2>${chips(r.refs.map(sourceLink))}${others.length?'<h2>أسماء ترد في المواد نفسها</h2>'+chips(others.map(o=>link('record-'+o.id,o.title,'tag'))):''}</div>
+ ${section('في الموسوعة','archive')}${collection(r.related)}`,'records',r.desc,A[r.related[0]].photos[0])
+}
+pg('records',routes.records,heading(routes.records,'تدل كل بطاقة على صلة موثّقة بحدث أو نص أو مكان. اجتماع اسمين في مادة واحدة لا يثبت قرابة.')+filter(field('type','نوع البطاقة',options(['شخصية','أسرة']))+topicField)+`<div class="grid">${wrapItems(V(R),'record-',r=>link('record-'+r.id,`<small>${r.kind}</small><h3>${r.title}</h3><p>${r.desc}</p>`,'panel'))}</div>`);
+function license(m){
+ const url={'CC BY-SA 3.0':'by-sa/3.0/','CC BY-SA 4.0':'by-sa/4.0/','CC BY 2.0':'by/2.0/'}[m.rights];
+ return url?`<a href="https://creativecommons.org/licenses/${url}">${m.rights}</a>`:m.rights
+}
+const shortRef=s=>[s.author,'«'+s.title+'»',s.where,s.url].join('، ');
+for(const s of V(S)){
+ const key='source-'+s.id,m=M[s.id],list=ids(s.id),relations=V(R).filter(r=>r.refs.includes(s.id));
+ const archnet=s.url.includes('archnet.org'),loc=s.url.includes('loc.gov');
+ const also=K(S).find(x=>x!==s.id&&S[x].kind===s.kind)||(m?'07217':'wh');
+ const context=connects(list);
+ if(m){const [from,to]=m.date.match(/[٠-٩]{4}/g)?.map(t=>Number(t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))))||[];
+ if(from)context.era=unique([from,to].filter(Boolean).map(y=>eras[y>=2001?4:y>1900?3:2]))}
+ idx.push({key,title:s.title,type:s.kind,...context,pic:m?.id,desc:s.author+' · '+s.where,terms:s.summary+' '+s.url+' '+(m?.rights||'')});
+ pg(key,s.title,`<div class="reading wide"><small>${s.kind}</small>${heading(s.title)}<div class="buttons">${marks(key)}</div>
+ ${m?fig(s.id):''}<p class="prose">${s.summary}</p><dl><dt>الجهة أو المؤلف</dt><dd>${s.author}</dd><dt>موضع الشاهد</dt><dd>${s.where}</dd>${m?`<dt>حقوق الاستخدام</dt><dd>${license(m)} · نسخة ويب مضغوطة، وقد يظهر جزء من الإطار في المعاينة.</dd>`:''}</dl>
+ <div class="buttons"><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">فتح المصدر ${icon('ext')}</a>
+ ${loc?`<a href="https://tile.loc.gov/storage-services/service/pnp/matpc/${s.id.slice(0,3)}00/${s.id}v.jpg">الملف الأصلي ${icon('ext')}</a>`:''}
+ <a href="compare.html?a=${s.id}&amp;b=${also}">${icon('compare')} قارن مع مادة أخرى</a></div>
+ ${archnet||loc?'<p class="muted">قد يطلب موقع الفهرس التحقّق من المتصفّح. يمكنك استخدام معرّف الشاهد أعلاه للبحث في فهرسه.</p>':''}
+ <h2>الإحالة العلمية</h2><p class="reference" id="citation">${esc(shortRef(s))}</p><button data-cite>${icon('copy')} نسخ الإحالة</button>
+ ${list.length?'<h2>في الموسوعة</h2>'+chips(list.map(art)):''}
+ ${relations.length?'<h2>في الأعلام والأسر</h2>'+chips(relations.map(r=>link('record-'+r.id,r.title,'tag'))):''}
+ ${s.id==='osm'?link('map','افتح الخريطة','more'):''}</div>`,'documents',s.summary,m?.id||'map12')
+}
+pg('documents',routes.documents,heading('مكتبة الوثائق والمصادر','تضمّ المكتبة صورًا وخرائط وكتبًا وشهادات وسجلّات معمارية. افتح البطاقة لمعرفة موضع الشاهد ونسخ إحالته.')+link('compare',icon('compare')+' مقارنة شاهدين','more')+filter(field('type','نوع المادة',options(V(S).map(s=>s.kind)))+topicField+placeField)+`<div class="rows">${wrapItems(V(S).reverse(),'source-',refRow)}</div>`);
+pg('timeline',routes.timeline,heading(routes.timeline,'من شواهد التل القديمة إلى ذاكرة المدينة الحديثة. تفتح كل محطة مقالتها والمرجع الذي استندت إليه.')+filter(periodField+placeField+topicField)+`<div class="line">${events.map((e,i)=>`<article data-item="event-${i}"><time>${e.date}</time><div><h3>${link('article-'+e.id,e.title)}</h3><p>${link('source-'+e.ref,'الشاهد · '+S[e.ref].title)}</p></div></article>`).join('')}</div>`);
+pg('map',routes.map,heading('خريطة حلب','اختر موضعًا من الرسم أو من قائمة الأماكن لتصل إلى المقالات والأحداث المرتبطة به.')+`<div class="map-layout"><div><div class="atlas" role="region" aria-label="خريطة شوارع وسط حلب">
+<div id="canvas"><img alt="رسم لشوارع حلب ومجرى نهر قويق" src="assets/streets.svg" draggable="false">
+${V(P).map((p,i)=>`<button class="pin" aria-label="${p.title}" title="${p.title}" data-pin="${p.id}" style="left:${(p.lon-37.134)*25000/12}%;top:${(36.222-p.lat)*31000/12}%">${num(i+1)}</button>`).join('')}</div>
+<div class="zoom"><button data-zoom="1" aria-label="تكبير">+</button><button data-zoom="-1" aria-label="تصغير">−</button><button data-zoom="0" aria-label="إظهار الكل">${icon('expand')}</button></div>
+<div class="north">↑ ش</div><span class="osm">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div>
+<p class="muted">اسحب الخريطة للتحريك. تمثّل النقاط مواضع تقريبية على شبكة شوارع معاصرة. ${sourceLink('osm')}</p></div>
+<div id="location" aria-live="polite"></div></div>
+${section('دليل الأماكن','timeline')}<div class="places">${V(P).map((p,i)=>`<a href="map.html?place=${p.id}" data-loc="${p.id}"><b>${num(i+1)}</b>${p.title}</a>`).join('')}</div>
+${section('خرائط تاريخية','compare','قارن بين خريطتين')}<div class="duo">${fig('map12',true)}${fig('map29',true)}</div>`.replace('compare.html','compare.html?a=map12&amp;b=map29'));
+pg('memory',routes.memory,heading('ذاكرة حلب','صور وخرائط ورسوم محفوظة مع مصادرها، ومختارات من شهادات سبق نشرها.')+`<div class="buttons"><a href="#stories">شهادات منشورة</a>${link('compare','مقارنة الصور '+icon('compare'))}</div>`+filter(field('type','نوع المادة',options(['صورة','رسم','خريطة']))+periodField+placeField)+`<div class="grid gallery">${wrapItems(V(M),'source-',m=>fig(m.id,true))}</div><div id="stories">${section('شهادات منشورة')}<p>ملخّصات تحريرية لتجارب شخصية. تحافظ الإحالات على سياق الرواية لدى ناشرها.</p><div class="grid">${testimonies.map(([h,t,s,a,d])=>`<article class="panel"><small>${d}</small><h3>${h}</h3><p>${t}</p>${chips([art(a),sourceLink(s),spot(A[a].place[0])])}</article>`).join('')}</div></div>`);
+pg('compare',routes.compare,heading('مقارنة شاهدين','اختر مثالًا جاهزًا أو اجمع مادتين من المكتبة. يمكنك تكبير الصور ونسخ رابط المقارنة.')+`<div class="tags presets">${pairs.map(([label,a,b])=>`<a class="tag" href="compare.html?a=${a}&amp;b=${b}">${label}</a>`).join('')}</div><p id="reading" role="status"></p>
+<div class="duo comparison">${['a','b'].map((name,i)=>`<div><label>الشاهد ${i?'الثاني':'الأول'}<select name="${name}">${V(S).map(s=>`<option value="${s.id}">${s.title}</option>`).join('')}</select></label><div id="${name}"></div></div>`).join('')}</div>
+<div class="buttons"><button data-share>${icon('copy')}نسخ رابط المقارنة</button></div>`);
+pg('research',routes.research,heading('قيد التحقيق','أسئلة مفتوحة توضّح ما نعرفه وما نحتاج إلى مراجعته قبل تثبيت تاريخ أو نسبة.')+`<div class="grid">${gaps.map(([id,h,p])=>`<article class="panel"><h3>${h}</h3><p>${p}</p>${chips([art(id)])}</article>`).join('')}</div>`);
+pg('search',routes.search,heading('البحث في أرشيف حلب')+form+filter(field('type','نوع المادة',options(idx.map(x=>x.type)))+placeField+periodField+topicField)+'<div id="results" class="rows"></div>');
+pg('saved',routes.saved,heading('محفوظاتي','تُحفظ هذه القائمة في متصفّحك على هذا الجهاز. يمكنك حذف أي مادة من بطاقتها.')+'<div id="results" class="rows"></div>');
+pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class="reading"><p class="prose">موسوعة عربية مستقلة تجمع شواهد من تاريخ مدينة حلب السورية. تضمّ هذه النسخة ${num(K(A).length)} مقالة و${num(K(S).length)} بطاقة مصدر و${num(K(R).length)} بطاقة للأعلام والأسر. وهي مجموعة منتقاة قابلة للتوسّع.</p>
+<h2>كيف تقرأ المقالات؟</h2><p>أُعدّت المواد بمساعدة الذكاء الاصطناعي اعتمادًا على المراجع المبيّنة. يفتح الرقم بعد الفقرة بطاقة الشاهد لتستطيع مراجعة الأصل. تُنسب الرواية الشخصية إلى صاحبها، وتُعرض الاختلافات في ${link('research')}، ولا يُعتمد على تطابق الأسماء لإثبات نسب.</p>
+<p>قد تتناول المقالة مكانًا آخر في سياق المقارنة. ترتبط المرشّحات بموضوع المقالة ومواضعها، ويشير تاريخ المادة البصرية إلى ما ورد بفهرسها. تُعرض النقاط على خريطة معاصرة تقريبية. تختلف زاوية الصور وأزمنتها، وبعض صور المقالات تمثّل سياق المدينة، ويظهر وصف الصورة تحتها.</p>
+<h2 id="rights">حقوق المواد</h2><p>لكل صورة بطاقة تذكر صانعها ومصدرها وشروط استخدامها. تحتفظ المواد بتراخيصها الأصلية. استُخدمت نسخ ويب مصغّرة أو مضغوطة، ويُقتطع إطار المعاينة بصريًا ليلائم الشاشة. يمكن فتح النسخة الكاملة من البطاقة. مواد ماتسون مدرجة وفق بيان مكتبة الكونغرس عن القيود المعروفة. تحقّق من بطاقة المصدر قبل إعادة الاستخدام.</p>
+<p>الشوارع © <a href="https://www.openstreetmap.org/copyright">مساهمو OpenStreetMap</a> بترخيص <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> من <a href="https://download.geofabrik.de/asia/syria.html">Geofabrik</a>. الخطوط محلية بترخيص SIL OFL لكلّ من <a href="assets/Amiri-OFL.txt">Amiri</a> و<a href="assets/Noto-OFL.txt">Noto Sans Arabic</a>.</p>
+<h2>الخصوصية والتشغيل</h2><p>البحث والخرائط يعملان في المتصفّح. لا يجمع الأرشيف طلبات أو مساهمات، ولا يضيف أدوات تتبّع. تنطبق <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">سياسة خصوصية GitHub</a> على الاستضافة. تخضع الروابط الخارجية لسياسة كلّ موقع.</p>
+<h2 id="versions">سجلّ الإصدارات</h2><p>جُمعت المراحل الخمس في نشر واحد بالإصدار ٥٫٠.</p>
+<ol><li>الموسوعة وبطاقات المصادر وأسئلة التحقيق.</li><li>الخريطة والخط الزمني.</li><li>البحث العربي والأعلام والأسر.</li><li>مكتبة الوثائق والمقارنات والإحالات.</li><li>الصور والخرائط التاريخية والشهادات المنشورة.</li></ol>
+<p>${link('documents','راجع فهرس المصادر','more')}</p></div>`);
+write('assets/index.js','window.HALAB='+JSON.stringify({idx,points:P,sources:S,events:events.map((e,i)=>({...e,key:'event-'+i,topic:[A[e.id].topic],era:[e.era]})),pairs,slides})+';');
+write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...all].filter(x=>!['saved','search'].includes(x)).map(x=>'<url><loc>'+base+(x==='index'?'':x+'.html')+'</loc></url>').join('\n')+'\n</urlset>');
+write('.nojekyll','');
+console.log(all.size,'pages,',idx.length,'indexed records');
