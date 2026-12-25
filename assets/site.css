@@ -124,3 +124,17 @@ footer>.wrap>div:last-child{grid-template-columns:1fr 1fr}footer>.wrap{padding-b
 .pin:focus-visible{z-index:4}
 @media(max-width:1070px){nav.opened details{display:block;grid-column:1/-1}nav.opened details div{display:grid;position:static;box-shadow:none;grid-template-columns:1fr 1fr;gap:0 25px;padding:0;border:0}nav.opened details a{padding:12px 0;border-bottom:1px solid var(--line)}}
 @media(min-width:581px){.atlas{aspect-ratio:1.08}}
+
+.reading-summary{margin-block:2rem;padding:1.05rem 1.25rem;background:var(--paper,#fbfaf5);border-inline-start:3px solid #ad7936}
+.reading-summary h2{margin-block:0 .4rem}
+.reading-summary p{font-size:1.16rem;line-height:1.9;margin:0}
+#reading,#study,[data-family-group] h2{scroll-margin-block-start:7rem}
+.family-feature{margin-block:2rem}
+.family-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin-block-end:1.75rem}
+.family-list .panel{display:block;height:100%}
+.family-list h3{margin-block-start:0}
+.family-letters{margin-block:1.5rem}
+.family-witnesses{padding-inline-start:1.4rem}
+.family-witnesses li{padding-block:0 .9rem;margin-block:.7rem;border-block-end:1px solid var(--line)}
+.family-witnesses p{margin-block:.3rem .6rem}
+.family-letters [hidden],[data-family-group][hidden]{display:none}

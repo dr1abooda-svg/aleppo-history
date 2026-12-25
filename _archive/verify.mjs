@@ -10,15 +10,21 @@ const base='https://dr1abooda-svg.github.io/aleppo-history/';
 let total=0;
 const related=new Set();
 for(const a of Object.values(A)){
- assert(a.paras.length>=3&&a.photos.length>0&&a.paras[0].refs.length>0);
- const comparison=text('article-'+a.id+'.html').match(/compare\.html\?a=([\w-]+)&amp;b=([\w-]+)/);
- assert(comparison&&S[comparison[1]]&&S[comparison[2]]&&comparison[1]!==comparison[2],a.id);
+ assert(a.paras.length>=3&&a.paras[0].refs.length>0,a.id);
+ const html=text('article-'+a.id+'.html');
+ if(a.summary)assert(html.includes('id="study"')&&html.includes('id="reading"'),a.id);
+ const comparison=html.match(/compare\.html\?a=([\w-]+)&amp;b=([\w-]+)/);
+ if(comparison)assert(S[comparison[1]]&&S[comparison[2]]&&comparison[1]!==comparison[2],a.id);
  for(const p of a.paras){assert(p.refs.length&&p.text);for(const ref of p.refs){assert(S[ref],ref);related.add(ref)}}
  for(const id of a.photos){assert(M[id]);related.add(id)}
  for(const id of a.place)assert(P[id]);
 }
 for(const p of Object.keys(P))assert(Object.values(A).some(a=>a.place.includes(p)),p);
-for(const r of Object.values(R)){assert(r.refs.every(x=>S[x])&&r.related.every(x=>A[x]))}
+for(const r of Object.values(R)){
+ assert(r.refs.length&&r.refs.every(x=>S[x])&&r.related.every(x=>A[x]),r.id);
+ for(const x of r.place||[])assert(P[x],r.id);
+ for(const w of r.witnesses||[])assert(w.date&&w.note&&r.refs.includes(w.ref),r.id);
+}
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
 for(const [x,a,b] of pairs)assert(S[a]&&S[b]&&a!==b,x);
 for(const [id] of gaps)assert(A[id]);

@@ -64,19 +64,43 @@ if(page==='index'){
  })
 }
 if($('.filter')){
- const controls=$$('.filter select'),q=page==='search'?$('#q'):null;
+ const controls=$$('.filter select'),q=['search','families'].includes(page)?$('#q'):null;
  const items=new Map([...idx,...events].map(x=>[x.key,x]));
- const rich=idx.map(x=>({...x,body:normalize([x.title,x.desc,x.terms,...x.topic,...x.era,...x.place.map(i=>points[i].title)].join(' '))}));
+ const titles=new Map(idx.map(x=>[x.key,normalize([x.title,x.desc,...x.topic,...x.era,...x.place.map(i=>points[i].title)].join(' '))]));
+ let fullText=new Map(), request;
  const accepted=x=>controls.every(c=>!c.value||[x[c.name]].flat().includes(c.value));
+ const matches=(x,tokens)=>{
+  const body=[titles.get(x.key),fullText.get(x.key)].join(' ');
+  return tokens.every(t=>body.includes(t));
+ };
  const boxes=$$('[data-item]');
  function apply(){
  const term=normalize(q?.value),tokens=term.split(' ').filter(Boolean);
+ if(tokens.length&&!request){
+  request=fetch('assets/search-text.json').then(response=>{
+   if(!response.ok)throw Error('search index '+response.status);
+   return response.json();
+  }).then(entries=>{
+   fullText=new Map(Object.entries(entries).map(([key,body])=>[key,normalize(body)]));
+   apply();
+  }).catch(()=>{
+   const help=document.createElement('p');
+   help.className='muted';
+   help.textContent='تعذّر تحميل فهرس النصوص. البحث في العناوين والملخّصات متاح.';
+   $('#total').after(help);
+  });
+ }
  let count=0;
- if(q){
+ if(page==='search'){
  const rank=x=>{const t=normalize(x.title);return (t===term?100:t.startsWith(term)?40:t.includes(term)?20:0)+tokens.filter(z=>t.includes(z)).length*4+(x.type==='مقالة'?1:0)};
- const out=rich.filter(x=>accepted(x)&&tokens.every(t=>x.body.includes(t))).sort((a,b)=>rank(b)-rank(a));
+ const out=idx.filter(x=>accepted(x)&&matches(x,tokens)).sort((a,b)=>rank(b)-rank(a));
  $('#results').innerHTML=out.map(row).join('');count=out.length;
- }else for(const el of boxes){const ok=accepted(items.get(el.dataset.item));el.hidden=!ok;if(ok)count++}
+ }else for(const el of boxes){const x=items.get(el.dataset.item),ok=accepted(x)&&matches(x,tokens);el.hidden=!ok;if(ok)count++}
+ for(const group of $$('[data-family-group]')){
+  group.hidden=!group.querySelector('[data-item]:not([hidden])');
+  const anchor=$(`a[href="#${group.querySelector('h2').id}"]`);
+  anchor.hidden=group.hidden;
+ }
  $('#total').textContent='عدد النتائج '+ar(count);$('#empty').hidden=count>0;
  }
  function update(){if(q)put('q',q.value.trim());for(const c of controls)put(c.name,c.value);sync();apply()}

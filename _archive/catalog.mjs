@@ -1,4 +1,8 @@
 import {readFileSync} from 'node:fs';
+import {expandedHeldArticles} from './expanded-held-articles.mjs';
+import {firstReleaseArticles} from './first-release-articles.mjs';
+import {registerFirstReleaseSources} from './first-release-sources.mjs';
+import {registerFirstReleaseFamilies} from './first-release-families.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -38,7 +42,7 @@ source('minaret','تضرّر الجامع الكبير وسقوط المئذنة
 const ar=(id,no,title,where,summary)=>source(id,title,arch,'https://www.archnet.org/sites/'+no,'سجل '+no+'، '+where,summary);
 ar('gate',16775,'مدخل قلعة حلب','وصف المدخل ونقش البرج السفلي','قراءة عناصر المدخل المتعاقبة ومراحل العمل بين العصرين الأيوبي والمملوكي.');
 ar('citmos',4248,'الجامع الكبير داخل القلعة','الموقع والتأسيس','موقع الجامع على التل وطريق الوصول إليه وتاريخ إنشائه في زمن الظاهر غازي.');
-ar('market',17027,'أسواق حلب','مسار الأسواق ووصف ابن جبير','يعرض تنظيم السوق بحسب الحرفة وتحوّل سقفه من الخشب إلى الأقبية الحجرية.');
+ar('market',17027,'أسواق حلب','مسار الأسواق ووصف ابن جبير سنة ١١٨٤','ينقل وصف ابن جبير سنة ١١٨٤، ويعرض تنظيم السوق بحسب الحرفة وتحوّل سقفه من الخشب إلى الأقبية الحجرية.');
 ar('saq',20464,'إعادة تأهيل سوق السقطية','ملخص مشروع برنامج المدن التاريخية','توثيق لحدود القطاع التجريبي وعدد الدكاكين والفترة الزمنية للأعمال.');
 ar('custom',2154,'خان الجمرك','تاريخ المنشأة وتوزّع الطوابق','سجل معماري للخان يميّز غرف الإقامة من المتاجر والمصلّى.');
 ar('minister',2865,'خان الوزير','التكليف والمخطط والمدخل','قراءة انحراف جدران الخان تبعًا للشوارع المحيطة وتوزّع وظائفه.');
@@ -212,5 +216,65 @@ export const testimonies=[
 ['أحمد أنيس وعقارب البرج','يروي الساعاتي كيف قادته زيارات دكان خاله إلى التساؤل عن أعطال ساعة باب الفرج، وكيف انتظر في الساحة سماعها بعد إتمام عمله في ٢٠١٧.','mem','clock','تشرين الأول ٢٠١٩'],
 ['الأقمشة قرب السور','يستعيد تاجر من حلب مشهد أقمشة مطبوعة كثيرة الألوان قرب القلعة. وردت الذاكرة في افتتاحية مادة عن الطباعة اليدوية دون تحديد سنة المشهد.','dye','textiles','مشهد غير مؤرّخ']
 ];
+registerFirstReleaseSources(source);
+
+const revisedTopics={
+ citadel:'المعالم والعمارة الدينية والمدنية',markets:'الاقتصاد والأسواق والصناعات',
+ jdayde:'الأحياء والجغرافيا والعمران',hadad:'تاريخ حلب وآثارها',
+ mosque:'المعالم والعمارة الدينية والمدنية',halawiyya:'التعليم والمعرفة',
+ gates:'المعالم والعمارة الدينية والمدنية',firdaws:'التعليم والمعرفة',
+ hospital:'الصحة والخدمات والنقل',khans:'الاقتصاد والأسواق والصناعات',
+ wakil:'الموسيقى والفنون والمسرح',soap:'الاقتصاد والأسواق والصناعات',
+ textiles:'الاقتصاد والأسواق والصناعات',clock:'الصحة والخدمات والنقل',
+ poets:'الأدب والصحافة والنشر',press:'الأدب والصحافة والنشر',
+ atlas:'الأحياء والجغرافيا والعمران',quwayq:'الأحياء والجغرافيا والعمران',city:'تاريخ حلب وآثارها'
+};
+
+function citedParagraph([heading,ids,text]){
+ return {heading,refs:ids.split(' '),text};
+}
+for(const [id,{summary,additions}] of Object.entries(expandedHeldArticles)){
+ const entry=articles[id];
+ entry.topic=revisedTopics[id];
+ entry.summary=summary;
+ entry.paras.push(...additions.map(citedParagraph));
+}
+for(const [id,title,topic,period,place,photos,summary,...body] of firstReleaseArticles){
+ if(articles[id])throw Error('Duplicate article '+id);
+ articles[id]={id,title,topic,era:[...period].map(i=>eras[i]),place:place.split(' ').filter(Boolean),
+  photos:photos.split(' ').filter(Boolean),lead:summary,summary,paras:body.map(citedParagraph)};
+}
+const documentedPeoplePeriods={
+ sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
+ yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
+};
+for(const [id,period] of Object.entries(documentedPeoplePeriods)){
+ records[id].era=[...period].map(i=>eras[i]);
+}
+registerFirstReleaseFamilies(records,eras);
+records.ghazala.related.push('ghazala-house-family');
+records['kawakibi-family'].related.push('kawakibi-family-history');
+records.kazandjian.related.push('kazandjian-in-aleppo');
+records.topalian.related.push('topalian-journey');
+for(const id of ['deyirmendjian','djebedjian'])records[id].related.push('deyirmendjian-djebedjian-photos');
+records.matossian.related.push('school-memory-aleppo');
+records.jbeili.related.push('soapworkshops');
+records.zanabili.related.push('soapworkshops');
+
+function insertEvent(before,...args){
+ const position=events.findIndex(e=>e.date===before);
+ if(position<0)throw Error('Unknown timeline marker '+before);
+ ev(...args);
+ events.splice(position,0,events.pop());
+}
+insertEvent('٦٣٣ هـ','١٢٢٣','اكتمال بناء المدرسة السلطانية','sultaniyya-school','sultaniyya',1);
+insertEvent('٦٣٣ هـ','١٢٣٠','إنشاء باب المقام','bab-al-maqam','bab-maqam',1);
+insertEvent('١٢٥٦','١٢٣٧','بناء خانقاه الفرافرة','farafira-khanqah','farafira-khanqah',1);
+const tramEvent=events.find(e=>e.date==='١٩٦٣');
+tramEvent.id='tram-quwwatli';
+insertEvent('٢٠٢٤','٢٠٢١','إدراج القدود الحلبية في القائمة التمثيلية','qudud-halabiya','qudud',4);
+insertEvent('٢٠٢٤','٦ شباط ٢٠٢٣','زلزال وأعمال طوارئ لصون المدينة القديمة','earthquake-2023','after-quake',4);
+ev('٢ كانون الأول ٢٠٢٥','مؤتمر إحياء المكتبة الوقفية','waqf-library','waqf-library',4);
+
 export {eras};
 

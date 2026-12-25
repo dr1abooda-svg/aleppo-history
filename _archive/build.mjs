@@ -23,7 +23,7 @@ const icon=i=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="
 const logo=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 54" fill="none" stroke="#164941" stroke-width="2.3" stroke-linejoin="round"><path d="M2 48h70M6 44h62M8 41l5-7h20l5-4h18l7 11M13 34V14h4v3h5v-3h4v3h6v-3h5v3h5v-3h4v16M16 20h27M19 34V24h12v10m-9 0v-5q3-5 6 0v5m7-4v-6m5 5v-5M53 30V18h3v3h5v-3h4v22m-8-15v3M46 23l7 3M33 33l18 8m-15-6v6m6-3v3" /><path stroke="#ad7936" d="M29 11V2q5 4 12 1v5q-7 3-12-1"/></svg>`;
 write('assets/mark.svg',logo);
 const brand=`<a href="index.html" class="brand"><img width="69" height="50" src="assets/mark.svg" alt=""><span>أرشيف حلب</span></a>`;
-const routes={index:'الرئيسية',archive:'الموسوعة',map:'الخريطة',timeline:'الخط الزمني',records:'الأعلام والأسر',memory:'ذاكرة حلب',documents:'الوثائق والمصادر',compare:'المقارنات',research:'قيد التحقيق',about:'عن الأرشيف',search:'البحث المتقدم',saved:'محفوظاتي'};
+const routes={index:'الرئيسية',archive:'الموسوعة',map:'الخريطة',timeline:'الخط الزمني',records:'الأعلام والأسر',families:'دليل العائلات',memory:'ذاكرة حلب',documents:'الوثائق والمصادر',compare:'المقارنات',research:'قيد التحقيق',about:'عن الأرشيف',search:'البحث المتقدم',saved:'محفوظاتي'};
 const link=(id,label,cls='')=>`<a class="${cls}" href="${id}.html">${label||routes[id]}</a>`;
 const sourceLink=id=>link('source-'+id,S[id].title,'tag');
 const art=id=>link('article-'+id,A[id].title,'tag');
@@ -41,13 +41,13 @@ const pg=(file,title,content,section=file,desc='',photo='07217')=>{
 <link rel="preload" href="assets/amiri.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/site.css"><script defer src="assets/index.js"></script><script defer src="assets/site.js"></script></head>
 <body data-page="${file}"><a class="skip" href="#content">انتقل إلى المحتوى</a>
-<header><div class="wrap head">${brand}<nav aria-label="الأقسام الرئيسية" id="nav">${['index','archive','map','timeline','memory','records','documents'].map(nav).join('')}<details><summary>المزيد ${icon('down')}</summary><div>${['compare','research','about','search'].map(nav).join('')}</div></details></nav>
+<header><div class="wrap head">${brand}<nav aria-label="الأقسام الرئيسية" id="nav">${['index','archive','map','timeline','families','documents'].map(nav).join('')}<details><summary>المزيد ${icon('down')}</summary><div>${['records','memory','compare','research','about','search'].map(nav).join('')}</div></details></nav>
 <div class="tools"><a href="search.html" aria-label="البحث المتقدم">${icon('search')}</a><a class="saved" href="saved.html" aria-label="محفوظاتي">${icon('mark')}<span>محفوظاتي</span></a><button class="hamb" aria-label="القائمة" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></div></header>
 <main id="content">${file==='index'?content:`<div class="wrap interior"><div class="crumb">${link('index')}<span> / </span>${section!==file?link(section):routes[section]}${section!==file?' <span>/</span> '+title:''}</div>${content}</div>`}</main>
-<footer><div class="wrap"><div>${brand}<p>موسوعة مفتوحة للقراءة في تاريخ مدينة حلب السورية.</p></div><div>${['archive','map','timeline','memory','records','documents','compare','research','about','search','saved'].map(id=>link(id)).join('')}</div></div>
-<div class="wrap colophon"><span>أرشيف مدينة حلب · الإصدار ٥٫٠</span><a href="about.html#rights">المنهج وحقوق المواد</a><a href="#content">العودة إلى الأعلى ↑</a></div></footer>
+<footer><div class="wrap"><div>${brand}<p>موسوعة مفتوحة للقراءة في تاريخ مدينة حلب السورية.</p></div><div>${['archive','map','timeline','families','memory','records','documents','compare','research','about','search','saved'].map(id=>link(id)).join('')}</div></div>
+<div class="wrap colophon"><span>أرشيف مدينة حلب</span><a href="about.html#versions">سجلّ الإصدارات</a><a href="about.html#rights">المنهج وحقوق المواد</a><a href="#content">العودة إلى الأعلى ↑</a></div></footer>
 <dialog id="viewer" aria-label="معاينة الصورة"><div class="bar"><button id="shut" aria-label="إغلاق">${icon('close')}</button><a id="credit" href="memory.html"></a><button id="enlarge">تكبير</button></div><div class="screen"></div></dialog>
-<div id="notice" role="status"></div></body></html>`;
+<div id="notice" role="status"></div></body></html>`.replace(/[ \t]+$/gm,'');
  if(all.has(file))throw Error('duplicate '+file);
  all.add(file);write(file+'.html',html)
 }
@@ -57,7 +57,7 @@ const marks=file=>`<button data-save="${file}" aria-pressed="false">${icon('mark
 const heading=(h,p='')=>`<div class="title"><h1>${h}</h1>${p?'<p>'+p+'</p>':''}</div>`;
 const section=(h,more='',text='')=>`<div class="section"><h2>${h}</h2>${more?link(more,(text||routes[more])+icon('left'),'more'):''}</div>`;
 const chips=arr=>`<div class="tags">${arr.join('')}</div>`;
-const card=a=>`<a class="card" href="article-${a.id}.html"><div>${photo(a.photos[0],true)}</div><small>${a.topic}</small><h3>${a.title}</h3><p>${a.lead}</p></a>`;
+const card=a=>`<a class="card" href="article-${a.id}.html">${a.photos.length?`<div>${photo(a.photos[0],true)}</div>`:''}<small>${esc(a.topic)}</small><h3>${esc(a.title)}</h3><p>${esc(a.lead)}</p></a>`;
 const collection=list=>`<div class="grid">${list.map(id=>card(A[id])).join('')}</div>`;
 const ids=(id)=>K(A).filter(key=>A[key].paras.some(p=>p.refs.includes(id))||A[key].photos.includes(id));
 const spot=p=>`<a class="tag" href="map.html?place=${p}">${icon('pin')}${P[p].title}</a>`;
@@ -79,6 +79,7 @@ ${form}
 <div class="wrap home">
 ${section('مختارات من الموسوعة','archive','تصفّح الموسوعة')}
 ${collection(['markets','jdayde','mosque'])}
+<div class="panel family-feature"><h2><a href="families.html">دليل العائلات الحلبية</a></h2><p>ابحث عن اسم عائلة، وتتبّع أقدم ذكر لها في مصادر الدليل وصلاتها بأحياء حلب ومهنها.</p>${link('families','تصفّح الأسماء وأسانيدها '+icon('left'),'more')}</div>
 <div class="mapstrip"><div><h2>حلب على الخريطة</h2><p>من باب أنطاكية إلى القلعة، اختر موضعًا واقرأ ما جرى فيه.</p>${link('map','استكشف الخريطة '+icon('left'),'btn')}</div><a href="map.html">${photo('map29',true)}</a></div>
 ${section('من ذاكرة المدينة','memory','شاهد المجموعة')}
 <div class="grid">${['clock','03556','engraving'].map(id=>fig(id,true)).join('')}</div>
@@ -87,33 +88,56 @@ function catalog(title,content,extra=''){return heading(title,content)+extra}
 const filter=(inputs)=>`<form class="filter">${inputs}<button type="reset">مسح المرشحات</button></form><p id="total" role="status"></p><div id="empty" hidden><h2>لم نعثر على نتائج</h2><p>جرّب كلمة أقصر أو أزل أحد المرشّحات.</p><button type="button" class="btn" data-clear>عرض الكل</button></div>`;
 const refRow=s=>`<a class="row" href="source-${s.id}.html">${M[s.id]?photo(s.id,true):icon('doc')}<div><small>${s.kind}</small><h3>${s.title}</h3><p>${s.author} · ${s.where}</p></div>${icon('left')}</a>`;
 const wrapItems=(items,key,fn)=>items.map(it=>`<div data-item="${key+it.id}">${fn(it)}</div>`).join('');
+const paragraph=(p,refs,i)=>`<p id="p${i+1}">${esc(p.text)} <sup>${p.refs.map(s=>link('source-'+s,'['+num(refs.indexOf(s)+1)+']')).join(' ')}</sup></p>`;
+const articleJump=(target,label)=>`<a class="tag" href="article-${target.id}.html#${label===1?'reading':'study'}">${label===1?'خلاصة للقارئ':'دراسة للباحث'}</a>`;
+const witnessLinks=(refs,pic)=>{const pair=[...new Set([pic,...refs].filter(Boolean))].slice(0,2);return pair.length===2?`<a class="more" href="compare.html?a=${pair[0]}&amp;b=${pair[1]}">${icon('compare')} قارن شاهدين</a>`:''};
 for(const a of V(A)){
  const key='article-'+a.id, refs=[...new Set(a.paras.flatMap(p=>p.refs))], rec=V(R).filter(r=>r.related.includes(a.id)),related=gaps.filter(g=>g[0]===a.id);
  const rest=V(A).filter(b=>a.id!==b.id).sort((b,c)=>weight(c)-weight(b)).slice(0,3);
  function weight(b){return 3*Number(b.topic===a.topic)+b.place.filter(p=>a.place.includes(p)).length+Number(b.paras.some(p=>p.refs.some(v=>refs.includes(v))))}
  idx.push({key,title:a.title,type:'مقالة',topic:[a.topic],era:a.era,place:a.place,pic:a.photos[0],desc:a.lead,terms:[...a.paras.map(p=>p.text),...rec.map(r=>r.title)].join(' ')});
- pg(key,a.title,`<div class="columns"><article><small>${a.topic}</small>${heading(a.title,a.lead)}<div class="buttons">${marks(key)}</div>
- ${fig(a.photos[0])}<div class="prose">${a.paras.map((p,i)=>`<p id="p${i+1}">${p.text} <sup>${p.refs.map(s=>link('source-'+s,'['+num(refs.indexOf(s)+1)+']')).join(' ')}</sup></p>`).join('')}</div>
+ pg(key,a.title,`<div class="columns"><article><small>${esc(a.topic)}</small>${heading(a.title,a.lead===a.summary?'':esc(a.lead))}<div class="buttons">${marks(key)}</div>
+ ${a.summary?chips([articleJump(a,1),articleJump(a,2)]):''}
+ ${a.photos.length?fig(a.photos[0]):''}
+ ${a.summary?`<section class="reading-summary" aria-labelledby="reading"><h2 id="reading">خلاصة للقارئ</h2><p>${esc(a.summary)}</p></section>`:''}
+ <section class="prose" aria-labelledby="study"><h2 id="study">${a.summary?'دراسة للباحث':'متن المقالة'}</h2>${a.paras.map((p,i)=>`${p.heading?`<h3>${esc(p.heading)}</h3>`:''}${paragraph(p,refs,i)}`).join('')}</section>
  ${related.length?`<aside class="note"><h3>قيد التحقيق</h3>${related.map(g=>`<p><b>${g[1]}</b> ${g[2]}</p>`).join('')}</aside>`:''}
  <h2>شواهد المقالة</h2><ol class="cites">${refs.map(s=>`<li>${link('source-'+s,S[s].title)} <span>· ${S[s].where}</span></li>`).join('')}</ol></article>
  <aside class="side">${a.place.length?'<h2>على الخريطة</h2>'+chips(a.place.map(spot)):''}
  ${rec.length?'<h2>أعلام وأسر</h2>'+chips(rec.map(r=>link('record-'+r.id,r.title,'tag'))):''}
  ${events.some(e=>e.id===a.id)?`<h2>محطات زمنية</h2>${events.filter(e=>e.id===a.id).map(e=>`<p><b>${e.date}</b><br>${link('source-'+e.ref,e.title)}</p>`).join('')}`:''}
  <h2>مواد مرتبطة</h2>${a.photos.length>1?a.photos.slice(1).map(id=>fig(id,true)).join(''):chips(refs.map(sourceLink))}
- <a class="more" href="compare.html?a=${a.photos[0]}&amp;b=${a.photos[1]||refs[0]}">${icon('compare')} ${a.photos[1]?"مقارنة الصور":"مقارنة الصورة بالمصدر"}</a></aside></div>
+ ${witnessLinks([...a.photos.slice(1),...refs],a.photos[0])}</aside></div>
  ${section('اقرأ أيضًا','archive')}${collection(rest.map(b=>b.id))}`,'archive',a.lead,a.photos[0])
 }
 pg('archive',routes.archive,catalog('موسوعة حلب','اقرأ في تاريخ الأحياء والعمارة والحرف والحياة العامة، وتتبّع مصادر كل مقالة.')+filter(topicField+periodField+placeField)+`<div class="grid">${wrapItems(V(A),'article-',card)}</div>`);
 const unique=arr=>[...new Set(arr)];
 function connects(list){return {topic:unique(list.map(k=>A[k].topic)),era:unique(list.flatMap(k=>A[k].era)),place:unique(list.flatMap(k=>A[k].place))}}
+const familyLetter=r=>(r.name||r.title).replace(/^ال/,'').replace(/^[أإآ]/,'ا').charAt(0);
+const familyRecords=V(R).filter(r=>r.kind==='أسرة').sort((a,b)=>familyLetter(a).localeCompare(familyLetter(b),'ar')||(a.name||a.title).localeCompare(b.name||b.title,'ar'));
+const familyLetters=unique(familyRecords.map(familyLetter));
+const letterAnchor=l=>'family-'+l.codePointAt(0).toString(16);
+const familySearch=`<form class="query" action="families.html" role="search"><label for="q" class="sr">اسم العائلة أو اللقب</label>${icon('search')}<input type="search" name="q" id="q" placeholder="اسم العائلة أو اللقب" maxlength="180"><button>بحث</button></form>`;
+const familyCard=r=>link('record-'+r.id,`<h3>${esc(r.name||r.title)}</h3><p>${esc(r.desc)}</p>${r.witnesses?.[0]?.date?`<small>أقدم شاهد مدرج · ${esc(r.witnesses[0].date)}</small>`:''}`,'panel');
 for(const r of V(R)){
  const key='record-'+r.id;
- idx.push({key,title:r.title,type:r.kind,...connects(r.related),desc:r.desc,terms:r.related.map(i=>A[i].title).join(' ')});
+ const context=connects(r.related);
+ const witnessed=r.witnesses||[];
+ idx.push({key,title:r.title,type:r.kind,...context,era:r.era||[],place:r.place||context.place,occupation:r.occupation||[],desc:r.desc,terms:[...(r.aliases||[]),...(r.occupation||[]),...witnessed.map(w=>w.date+' '+w.note)].join(' ')});
  const others=V(R).filter(o=>o!==r&&o.related.some(i=>r.related.includes(i)));
- pg(key,r.title,`<div class="reading"><small>${r.kind}</small>${heading(r.title)}<div class="buttons">${marks(key)}</div><p class="prose">${r.desc}</p><h2>مصادر البطاقة</h2>${chips(r.refs.map(sourceLink))}${others.length?'<h2>أسماء ترد في المواد نفسها</h2>'+chips(others.map(o=>link('record-'+o.id,o.title,'tag'))):''}</div>
- ${section('في الموسوعة','archive')}${collection(r.related)}`,'records',r.desc,A[r.related[0]].photos[0])
+ pg(key,r.title,`<div class="reading"><small>${r.kind}</small>${heading(r.title)}<div class="buttons">${marks(key)}</div><p class="prose">${esc(r.desc)}</p>
+ ${r.aliases?.length?`<h2>صيغ الاسم في المراجع</h2><p>${r.aliases.map(esc).join('، ')}</p>`:''}
+ ${r.place?.length?`<h2>الأماكن المرتبطة</h2>${chips(r.place.map(spot))}`:''}
+ ${witnessed.length?`<h2>الشواهد المؤرّخة</h2><ol class="family-witnesses">${witnessed.map(w=>`<li><b>${esc(w.date)}</b><p>${esc(w.note)}</p>${sourceLink(w.ref)}</li>`).join('')}</ol>`:''}
+ ${r.limits?`<aside class="note"><h2>حدود التوثيق</h2><p>${esc(r.limits)}</p></aside>`:''}
+ <h2>مصادر البطاقة</h2>${chips(r.refs.map(sourceLink))}${others.length?'<h2>أسماء ترد في المواد نفسها</h2>'+chips(others.map(o=>link('record-'+o.id,o.title,'tag'))):''}</div>
+ ${r.related.length?section('في الموسوعة','archive')+collection(r.related):''}`,r.kind==='أسرة'?'families':'records',r.desc,A[r.related[0]]?.photos[0])
 }
-pg('records',routes.records,heading(routes.records,'تدل كل بطاقة على صلة موثّقة بحدث أو نص أو مكان. اجتماع اسمين في مادة واحدة لا يثبت قرابة.')+filter(field('type','نوع البطاقة',options(['شخصية','أسرة']))+topicField)+`<div class="grid">${wrapItems(V(R),'record-',r=>link('record-'+r.id,`<small>${r.kind}</small><h3>${r.title}</h3><p>${r.desc}</p>`,'panel'))}</div>`);
+pg('records',routes.records,heading(routes.records,'تدل كل بطاقة على صلة موثّقة بحدث أو نص أو مكان. اجتماع اسمين في مادة واحدة لا يثبت قرابة.')+link('families','افتح دليل العائلات الحلبية','more')+filter(field('type','نوع البطاقة',options(['شخصية','أسرة']))+topicField)+`<div class="grid">${wrapItems(V(R),'record-',r=>link('record-'+r.id,`<small>${r.kind}</small><h3>${r.title}</h3><p>${r.desc}</p>`,'panel'))}</div>`);
+pg('families',routes.families,heading('دليل العائلات الحلبية','أسماء وردت في شواهد موثّقة عن المدينة. تبيّن كل بطاقة زمن الشاهد وحدود ما يثبته عن الأسرة.')+familySearch+
+ filter(periodField+placeField+field('occupation','المهنة أو الصلة',options(familyRecords.flatMap(r=>r.occupation||[]))))+
+ `<nav class="tags family-letters" aria-label="الفهرس الهجائي">${familyLetters.map(l=>`<a class="tag" href="#${letterAnchor(l)}">${esc(l)}</a>`).join('')}</nav>
+ ${familyLetters.map(l=>`<section data-family-group><h2 id="${letterAnchor(l)}">${esc(l)}</h2><div class="family-list">${wrapItems(familyRecords.filter(r=>familyLetter(r)===l),'record-',familyCard)}</div></section>`).join('')}`);
 function license(m){
  const url={'CC BY-SA 3.0':'by-sa/3.0/','CC BY-SA 4.0':'by-sa/4.0/','CC BY 2.0':'by/2.0/'}[m.rights];
  return url?`<a href="https://creativecommons.org/licenses/${url}">${m.rights}</a>`:m.rights
@@ -157,15 +181,22 @@ pg('research',routes.research,heading('قيد التحقيق','أسئلة مفت
 pg('search',routes.search,heading('البحث في أرشيف حلب')+form+filter(field('type','نوع المادة',options(idx.map(x=>x.type)))+placeField+periodField+topicField)+'<div id="results" class="rows"></div>');
 pg('saved',routes.saved,heading('محفوظاتي','تُحفظ هذه القائمة في متصفّحك على هذا الجهاز. يمكنك حذف أي مادة من بطاقتها.')+'<div id="results" class="rows"></div>');
 pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class="reading"><p class="prose">موسوعة عربية مستقلة تجمع شواهد من تاريخ مدينة حلب السورية. تضمّ هذه النسخة ${num(K(A).length)} مقالة و${num(K(S).length)} بطاقة مصدر و${num(K(R).length)} بطاقة للأعلام والأسر. وهي مجموعة منتقاة قابلة للتوسّع.</p>
-<h2>كيف تقرأ المقالات؟</h2><p>أُعدّت المواد بمساعدة الذكاء الاصطناعي اعتمادًا على المراجع المبيّنة. يفتح الرقم بعد الفقرة بطاقة الشاهد لتستطيع مراجعة الأصل. تُنسب الرواية الشخصية إلى صاحبها، وتُعرض الاختلافات في ${link('research')}، ولا يُعتمد على تطابق الأسماء لإثبات نسب.</p>
+<h2>كيف تقرأ المقالات؟</h2><p>تبدأ المقالات الموسّعة بخلاصة للقارئ تليها دراسة للباحث. أُعدّت المواد بمساعدة الذكاء الاصطناعي اعتمادًا على المراجع المبيّنة. يفتح الرقم بعد الفقرة بطاقة الشاهد لتستطيع مراجعة الأصل. تُنسب الرواية الشخصية إلى صاحبها، وتُعرض الاختلافات في ${link('research')}.</p>
+<h2>كيف تُوثّق العائلات؟</h2><p>يُدرج ${link('families')} كل اسم ثبتت صلته بحلب في شاهد يصرّح به. التاريخ المعروض أقدم ما عُثر عليه في المراجع المبيّنة في البطاقة. يُسجّل النسب أو اتصال الفروع عند وجود شاهد صريح على تلك الصلة. يُرتّب الفهرس هجائيًا ويعامل «الـ» في بداية الاسم بوصفها أداة تعريف لأغراض الفهرسة.</p>
 <p>قد تتناول المقالة مكانًا آخر في سياق المقارنة. ترتبط المرشّحات بموضوع المقالة ومواضعها، ويشير تاريخ المادة البصرية إلى ما ورد بفهرسها. تُعرض النقاط على خريطة معاصرة تقريبية. تختلف زاوية الصور وأزمنتها، وبعض صور المقالات تمثّل سياق المدينة، ويظهر وصف الصورة تحتها.</p>
 <h2 id="rights">حقوق المواد</h2><p>لكل صورة بطاقة تذكر صانعها ومصدرها وشروط استخدامها. تحتفظ المواد بتراخيصها الأصلية. استُخدمت نسخ ويب مصغّرة أو مضغوطة، ويُقتطع إطار المعاينة بصريًا ليلائم الشاشة. يمكن فتح النسخة الكاملة من البطاقة. مواد ماتسون مدرجة وفق بيان مكتبة الكونغرس عن القيود المعروفة. تحقّق من بطاقة المصدر قبل إعادة الاستخدام.</p>
 <p>الشوارع © <a href="https://www.openstreetmap.org/copyright">مساهمو OpenStreetMap</a> بترخيص <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> من <a href="https://download.geofabrik.de/asia/syria.html">Geofabrik</a>. الخطوط محلية بترخيص SIL OFL لكلّ من <a href="assets/Amiri-OFL.txt">Amiri</a> و<a href="assets/Noto-OFL.txt">Noto Sans Arabic</a>.</p>
 <h2>الخصوصية والتشغيل</h2><p>البحث والخرائط يعملان في المتصفّح. لا يجمع الأرشيف طلبات أو مساهمات، ولا يضيف أدوات تتبّع. تنطبق <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">سياسة خصوصية GitHub</a> على الاستضافة. تخضع الروابط الخارجية لسياسة كلّ موقع.</p>
-<h2 id="versions">سجلّ الإصدارات</h2><p>جُمعت المراحل الخمس في نشر واحد بالإصدار ٥٫٠.</p>
+<h2 id="versions">سجلّ الإصدارات</h2>
+<h3>الدفعة الأولى من التوسعة</h3><p>بلغت الموسوعة ٥٠ مقالة بمستويين للقراءة، منها ١٩ مقالة مطوّرة و٣١ جديدة. يضم <a href="families.html">دليل العائلات الحلبية</a> ١٩ بطاقة، منها ١٦ بطاقة أُضيفت في هذه الدفعة. وفُصلت الفترات التي تخص الأعلام عن الفترات التي تتناولها المقالات المحيطة بهم.</p>
+<p>شملت شواهد العائلات سجلات دور الجديدة، ومصابن في باب النصر وباب قنسرين، ومواد صحفية وتراجم، ومجموعات عائلية تصوّر الحياة الحلبية من أواخر العهد العثماني إلى القرن العشرين. تتواصل مراجعة الأحياء الأقل تمثيلًا وأسماء الأسر في وثائق الوقف والتجارة والتعليم.</p>
+<h3>الإصدار التأسيسي ٥٫٠</h3><p>جُمعت مراحله الخمس في نشر واحد.</p>
 <ol><li>الموسوعة وبطاقات المصادر وأسئلة التحقيق.</li><li>الخريطة والخط الزمني.</li><li>البحث العربي والأعلام والأسر.</li><li>مكتبة الوثائق والمقارنات والإحالات.</li><li>الصور والخرائط التاريخية والشهادات المنشورة.</li></ol>
 <p>${link('documents','راجع فهرس المصادر','more')}</p></div>`);
-write('assets/index.js','window.HALAB='+JSON.stringify({idx,points:P,sources:S,events:events.map((e,i)=>({...e,key:'event-'+i,topic:[A[e.id].topic],era:[e.era]})),pairs,slides})+';');
+const searchKeys=idx.map(({terms,...entry})=>entry);
+const searchTexts=Object.fromEntries(idx.filter(entry=>entry.terms).map(entry=>[entry.key,entry.terms]));
+write('assets/index.js','window.HALAB='+JSON.stringify({idx:searchKeys,points:P,sources:S,events:events.map((e,i)=>({...e,key:'event-'+i,topic:[A[e.id].topic],era:[e.era]})),pairs,slides})+';');
+write('assets/search-text.json',JSON.stringify(searchTexts));
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...all].filter(x=>!['saved','search'].includes(x)).map(x=>'<url><loc>'+base+(x==='index'?'':x+'.html')+'</loc></url>').join('\n')+'\n</urlset>');
 write('.nojekyll','');
