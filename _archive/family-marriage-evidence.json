@@ -1,0 +1,6094 @@
+{
+ "sources": {
+  "a-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=A&pagesize=50&offset=1",
+  "a-101": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=A&pagesize=50&offset=101",
+  "a-151": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=A&pagesize=50&offset=151",
+  "a-51": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=A&pagesize=50&offset=51",
+  "b-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=B&pagesize=50&offset=1",
+  "b-51": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=B&pagesize=50&offset=51",
+  "c-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=C&pagesize=50&offset=1",
+  "d-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=D&pagesize=50&offset=1",
+  "d-51": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=D&pagesize=50&offset=51",
+  "e-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=E&pagesize=50&offset=1",
+  "f-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=F&pagesize=50&offset=1",
+  "g-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=G&pagesize=50&offset=1",
+  "h-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=H&pagesize=50&offset=1",
+  "h-101": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=H&pagesize=50&offset=101",
+  "h-151": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=H&pagesize=50&offset=151",
+  "h-201": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=H&pagesize=50&offset=201",
+  "h-51": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=H&pagesize=50&offset=51",
+  "j-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=J&pagesize=50&offset=1",
+  "k-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=K&pagesize=50&offset=1",
+  "l-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=L&pagesize=50&offset=1",
+  "l-51": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=L&pagesize=50&offset=51",
+  "m-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=M&pagesize=50&offset=1",
+  "m-101": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=M&pagesize=50&offset=101",
+  "m-151": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=M&pagesize=50&offset=151",
+  "m-201": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=M&pagesize=50&offset=201",
+  "m-51": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=M&pagesize=50&offset=51",
+  "n-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=N&pagesize=50&offset=1",
+  "p-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=P&pagesize=50&offset=1",
+  "r-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=R&pagesize=50&offset=1",
+  "s-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=S&pagesize=50&offset=1",
+  "s-101": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=S&pagesize=50&offset=101",
+  "s-151": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=S&pagesize=50&offset=151",
+  "s-201": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=S&pagesize=50&offset=201",
+  "s-51": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=S&pagesize=50&offset=51",
+  "t-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=T&pagesize=50&offset=1",
+  "y-1": "https://www.sephardicgen.com/databases/AleppoMarriageSrchEngine.php?FatherofGroomSurnameKind=starts&FatherofGroomSurnameMax=Y&pagesize=50&offset=1"
+ },
+ "entries": [
+  {
+   "id": "abadi-marriage-aleppo-family",
+   "name": "عبّادي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Abadi",
+    "Abadi Akivat",
+    "Akviat Abadi",
+    "Abadi Belid",
+    "Abadi Dahab",
+    "Abadi Ezon",
+    "Azun Abadi",
+    "Abadi Nagmia",
+    "Abadi Shayo",
+    "Abadi Bermok",
+    "Abadi Parashi",
+    "عبادي",
+    "آل عبّادي"
+   ],
+   "rows": [
+    {
+     "source": "h-1",
+     "row": 3,
+     "register": "43739",
+     "date": "١٩ شباط ١٨٤٩م",
+     "hebrewDate": "27 Shvat 5609",
+     "side": "bride",
+     "groom": "شاؤول",
+     "groomFather": "هارون",
+     "groomSurname": "Hamui",
+     "bride": "حنّة",
+     "brideFather": "هارون",
+     "brideSurname": "Abadi"
+    },
+    {
+     "source": "e-1",
+     "row": 1,
+     "register": "43738",
+     "date": "٢١ كانون الأول ١٨٥٥م",
+     "hebrewDate": "12 Tevet 5616",
+     "side": "bride",
+     "groom": "يحزقيل",
+     "groomFather": "شاؤول",
+     "groomSurname": "Esses",
+     "bride": "سِمحا",
+     "brideFather": "موشيه",
+     "brideSurname": "Abadi Akivat"
+    },
+    {
+     "source": "a-151",
+     "row": 178,
+     "register": "43737",
+     "date": "٢ أيلول ١٨٨٤م",
+     "hebrewDate": "12 Elul 5644",
+     "side": "groom",
+     "groom": "إلياهو",
+     "groomFather": "عزرا",
+     "groomSurname": "Abadi",
+     "bride": "إستر",
+     "brideFather": "يوم طوف",
+     "brideSurname": "Shalom"
+    }
+   ],
+   "links": [
+    "hamui-marriage-aleppo-family",
+    "esses-marriage-aleppo-family",
+    "shalom-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "aboud-marriage-aleppo-family",
+   "name": "عبّود",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Aboud",
+    "Abud",
+    "Aboud Dalalia",
+    "Aboud Hallaly",
+    "Aboud Madar",
+    "عبود"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 83,
+     "register": "43739",
+     "date": "٢٧ آذار ١٨٥٠م",
+     "hebrewDate": "14 Nissan 5610",
+     "side": "groom",
+     "groom": "حلفون",
+     "groomFather": "يوسف",
+     "groomSurname": "Aboud",
+     "bride": "نِحاما",
+     "brideFather": "عزرا",
+     "brideSurname": "Hafif"
+    },
+    {
+     "source": "a-1",
+     "row": 23,
+     "register": "43738",
+     "date": "٢ أيار ١٨٥٦م",
+     "hebrewDate": "27 Nissan 5616",
+     "side": "groom",
+     "groom": "يوم طوف",
+     "groomFather": "نسيم",
+     "groomSurname": "Aboud",
+     "bride": "إستر",
+     "brideFather": "نسيم",
+     "brideSurname": "Antebi"
+    },
+    {
+     "source": "m-1",
+     "row": 9,
+     "register": "43737",
+     "date": "٢٥ آذار ١٨٧٩م",
+     "hebrewDate": "1 Nissan 5639",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "بنيامين",
+     "groomSurname": "Mizrahi",
+     "bride": "صالحة",
+     "brideFather": "مردخاي",
+     "brideSurname": "Aboud"
+    }
+   ],
+   "links": [
+    "hafif-marriage-aleppo-family",
+    "ayntabi-aleppo-family-index",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "aboudi-marriage-aleppo-family",
+   "name": "عبّودي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Aboudi",
+    "عبودي"
+   ],
+   "rows": [
+    {
+     "source": "g-1",
+     "row": 3,
+     "register": "43737",
+     "date": "٢٤ آذار ١٨٧٤م",
+     "hebrewDate": "6 Nissan 5634",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "صهيون",
+     "groomSurname": "Grazi",
+     "bride": "فرحة",
+     "brideFather": "عوباديا",
+     "brideSurname": "Aboudi"
+    }
+   ],
+   "links": [
+    "garzi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "aboualafia-marriage-aleppo-family",
+   "name": "أبو العافية",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Aboulafia",
+    "أبو عافية",
+    "Abu AlAfia"
+   ],
+   "rows": [
+    {
+     "source": "a-1",
+     "row": 8,
+     "register": "43738",
+     "date": "٢٥ أيار ١٨٥٨م",
+     "hebrewDate": "12 Sivan 5618",
+     "side": "bride",
+     "groom": "رافائيل",
+     "groomFather": "داود",
+     "groomSurname": "Altaras",
+     "bride": "بوليسا",
+     "brideFather": "موشيه",
+     "brideSurname": "Aboulafia"
+    }
+   ],
+   "links": [
+    "altaras-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "abusin-marriage-aleppo-family",
+   "name": "أبو سنّ",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Abu Sin",
+    "أبو سن",
+    "Abu-Sin"
+   ],
+   "rows": [
+    {
+     "source": "m-1",
+     "row": 10,
+     "register": "43739",
+     "date": "٥ تشرين الأول ١٨٤٨م",
+     "hebrewDate": "8 Tishrei 5609",
+     "side": "bride",
+     "groom": "شاؤول",
+     "groomFather": "إسحاق",
+     "groomSurname": "Masri",
+     "bride": "ألتون",
+     "brideFather": "Shabetai",
+     "brideSurname": "Abu Sin"
+    },
+    {
+     "source": "m-1",
+     "row": 11,
+     "register": "43739",
+     "date": "٢٥ كانون الثاني ١٨٥٠م",
+     "hebrewDate": "12 Shvat 5610",
+     "side": "bride",
+     "groom": "شاؤول",
+     "groomFather": "موشيه",
+     "groomSurname": "Mishan",
+     "bride": "ألتون",
+     "brideFather": "Shabetai",
+     "brideSurname": "Abu Sin"
+    }
+   ],
+   "links": [
+    "masri-marriage-aleppo-family",
+    "mishan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "adjmi-marriage-aleppo-family",
+   "name": "عجمي في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Adjmi",
+    "Adjmi Hakim",
+    "Adjmi Halevi",
+    "عجمي",
+    "Ajami"
+   ],
+   "rows": [
+    {
+     "source": "a-1",
+     "row": 47,
+     "register": "43738",
+     "date": "١ كانون الأول ١٨٥٦م",
+     "hebrewDate": "4 Kislev 5617",
+     "side": "groom",
+     "groom": "مردخاي",
+     "groomFather": "شاؤول",
+     "groomSurname": "Adjmi",
+     "bride": "بوليسا",
+     "brideFather": "موشيه",
+     "brideSurname": "Bendayan"
+    },
+    {
+     "source": "a-1",
+     "row": 30,
+     "register": "43738",
+     "date": "١٧ نيسان ١٨٥٩م",
+     "hebrewDate": "13 Nissan 5619",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "يوسف",
+     "groomSurname": "Adjmi Halevi",
+     "bride": "سارة",
+     "brideFather": "إلعازار",
+     "brideSurname": "Antebi Kazez"
+    },
+    {
+     "source": "a-151",
+     "row": 169,
+     "register": "43737",
+     "date": "١٥ أيلول ١٨٧٤م",
+     "hebrewDate": "4 Tishrei 5635",
+     "side": "groom",
+     "groom": "يحزقيل",
+     "groomFather": "موشيه",
+     "groomSurname": "Adjmi Hakim",
+     "bride": "غراز",
+     "brideFather": "إسحاق",
+     "brideSurname": "Salim Yitdash"
+    }
+   ],
+   "links": [
+    "bendayan-marriage-aleppo-family",
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "alfia-marriage-aleppo-family",
+   "name": "ألفيّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Alfia",
+    "ألفية",
+    "Alfieh"
+   ],
+   "rows": [
+    {
+     "source": "a-101",
+     "row": 135,
+     "register": "43739",
+     "date": "٢٩ آذار ١٨٤٩م",
+     "hebrewDate": "6 Nissan 5609",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "يشعيا",
+     "groomSurname": "Alfia",
+     "bride": "سارة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Midamesek"
+    },
+    {
+     "source": "a-101",
+     "row": 103,
+     "register": "43738",
+     "date": "١٤ حزيران ١٨٦١م",
+     "hebrewDate": "6 Tamuz 5621",
+     "side": "groom",
+     "groom": "مناحيم",
+     "groomFather": "يوسف",
+     "groomSurname": "Alfia",
+     "bride": "سارة",
+     "brideFather": "يوسف",
+     "brideSurname": "Kassin"
+    },
+    {
+     "source": "s-1",
+     "row": 13,
+     "register": "43737",
+     "date": "٧ نيسان ١٨٧٣م",
+     "hebrewDate": "10 Nissan 5633",
+     "side": "bride",
+     "groom": "أبراهام حاييم",
+     "groomFather": "إسحاق",
+     "groomSurname": "Sutton",
+     "bride": "راحيل",
+     "brideFather": "إسحاق",
+     "brideSurname": "Alfia"
+    }
+   ],
+   "links": [
+    "midamesek-marriage-aleppo-family",
+    "kassin-aleppo-family",
+    "sitton-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "amiga-marriage-aleppo-family",
+   "name": "أميغا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Amiga",
+    "أميجا"
+   ],
+   "rows": [
+    {
+     "source": "t-1",
+     "row": 2,
+     "register": "43738",
+     "date": "٣ أيلول ١٨٥٧م",
+     "hebrewDate": "14 Elul 5617",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "يوم طوف",
+     "groomSurname": "Tawashi Halevi",
+     "bride": "مزّال",
+     "brideFather": "إسحاق",
+     "brideSurname": "Amiga"
+    },
+    {
+     "source": "a-1",
+     "row": 16,
+     "register": "43738",
+     "date": "٢٧ تشرين الأول ١٨٥٩م",
+     "hebrewDate": "29 Tishrei 5620",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "شاؤول",
+     "groomSurname": "Abadi Nagmia",
+     "bride": "مزّال",
+     "brideFather": "إسحاق",
+     "brideSurname": "Amiga"
+    },
+    {
+     "source": "a-51",
+     "row": 65,
+     "register": "43737",
+     "date": "٢٣ أيلول ١٨٧٢م",
+     "hebrewDate": "20 Elul 5632",
+     "side": "groom",
+     "groom": "",
+     "groomFather": "مردخاي",
+     "groomSurname": "Amiga",
+     "bride": "صالحة",
+     "brideFather": "مئير",
+     "brideSurname": "Dweck Hacohen"
+    }
+   ],
+   "links": [
+    "abadi-marriage-aleppo-family",
+    "dueck-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "amon-marriage-aleppo-family",
+   "name": "آمون",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Amon",
+    "آمون الحلبي"
+   ],
+   "rows": [
+    {
+     "source": "e-1",
+     "row": 2,
+     "register": "43738",
+     "date": "٤ أيلول ١٨٥٦م",
+     "hebrewDate": "4 Elul 5616",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "أبراهام",
+     "groomSurname": "Eid",
+     "bride": "بنّوت",
+     "brideFather": "هارون",
+     "brideSurname": "Amon"
+    },
+    {
+     "source": "a-1",
+     "row": 18,
+     "register": "43738",
+     "date": "٢٤ أيار ١٨٥٩م",
+     "hebrewDate": "20 Iyar 5619",
+     "side": "bride",
+     "groom": "حبيب",
+     "groomFather": "شالوم",
+     "groomSurname": "Ashear Hacohen",
+     "bride": "صالحة",
+     "brideFather": "عوباديا",
+     "brideSurname": "Amon"
+    },
+    {
+     "source": "m-1",
+     "row": 17,
+     "register": "43737",
+     "date": "٧ شباط ١٨٨٤م",
+     "hebrewDate": "11 Shvat 5644",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "موشيه",
+     "groomSurname": "Mishan",
+     "bride": "مزّال",
+     "brideFather": "موشيه",
+     "brideSurname": "Amon"
+    }
+   ],
+   "links": [
+    "eid-marriage-aleppo-family",
+    "mishan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "ancona-marriage-aleppo-family",
+   "name": "أنكونا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Ancona",
+    "أنكونة",
+    "Ankona"
+   ],
+   "rows": [
+    {
+     "source": "s-1",
+     "row": 16,
+     "register": "43739",
+     "date": "٢١ تشرين الأول ١٨٤٩م",
+     "hebrewDate": "5 Heshvan 5610",
+     "side": "bride",
+     "groom": "إليعزر",
+     "groomFather": "شلومو",
+     "groomSurname": "Shimshon Sigiria",
+     "bride": "راحيل",
+     "brideFather": "موشيه",
+     "brideSurname": "Ancona"
+    },
+    {
+     "source": "l-1",
+     "row": 3,
+     "register": "43739",
+     "date": "٢٧ آذار ١٨٥٠م",
+     "hebrewDate": "14 Nissan 5610",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "شلومو",
+     "groomSurname": "Laniado",
+     "bride": "راحيل",
+     "brideFather": "مردخاي",
+     "brideSurname": "Ancona"
+    },
+    {
+     "source": "a-151",
+     "row": 193,
+     "register": "43737",
+     "date": "٦ نيسان ١٨٧٩م",
+     "hebrewDate": "13 Nissan 5639",
+     "side": "groom",
+     "groom": "رافائيل",
+     "groomFather": "إلياهو",
+     "groomSurname": "Ancona",
+     "bride": "سِمحا",
+     "brideFather": "يعقوب",
+     "brideSurname": "Tawashi Halevi"
+    }
+   ],
+   "links": [
+    "laniado-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "ankieh-marriage-aleppo-family",
+   "name": "أنقيّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Ankieh",
+    "Ankieh Hacohen",
+    "أنكية",
+    "Anqieh",
+    "Amqieh"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 54,
+     "register": "43738",
+     "date": "٢٣ آب ١٨٥٩م",
+     "hebrewDate": "23 Av 5619",
+     "side": "groom",
+     "groom": "إلياهو",
+     "groomFather": "يعقوب",
+     "groomSurname": "Ankieh Hacohen",
+     "bride": "سارة",
+     "brideFather": "مناحيم",
+     "brideSurname": "Choueka Dayeh"
+    },
+    {
+     "source": "a-1",
+     "row": 20,
+     "register": "43738",
+     "date": "١٨ شباط ١٨٦٤م",
+     "hebrewDate": "11 Adar I 5624",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "يوسف",
+     "groomSurname": "Adjmi Halevi",
+     "bride": "مريم",
+     "brideFather": "يعقوب",
+     "brideSurname": "Ankieh Hacohen"
+    },
+    {
+     "source": "a-1",
+     "row": 19,
+     "register": "43738",
+     "date": "١٣ تشرين الأول ١٨٦٤م",
+     "hebrewDate": "13 Tishrei 5625",
+     "side": "groom",
+     "groom": "رافائيل",
+     "groomFather": "يعقوب",
+     "groomSurname": "Ankieh Hacohen",
+     "bride": "سِمحا",
+     "brideFather": "يعقوب موشيه",
+     "brideSurname": "Ankieh"
+    }
+   ],
+   "links": [
+    "adjmi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "ashkenazi-marriage-aleppo-family",
+   "name": "أشكنازي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Ashkenazi",
+    "أشكنازي حلب"
+   ],
+   "rows": [
+    {
+     "source": "a-151",
+     "row": 190,
+     "register": "43739",
+     "date": "١٥ شباط ١٨٤٩م",
+     "hebrewDate": "23 Shvat 5609",
+     "side": "groom",
+     "groom": "حاييم",
+     "groomFather": "داود",
+     "groomSurname": "Ashkenazi",
+     "bride": "صالحة",
+     "brideFather": "هارون",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "a-1",
+     "row": 29,
+     "register": "43739",
+     "date": "٢٧ كانون الثاني ١٨٥٠م",
+     "hebrewDate": "14 Shvat 5610",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "شاؤول",
+     "groomSurname": "Ashkenazi",
+     "bride": "رينا",
+     "brideFather": "هارون",
+     "brideSurname": "Antebi"
+    },
+    {
+     "source": "m-1",
+     "row": 28,
+     "register": "43737",
+     "date": "٢٥ حزيران ١٨٨٥م",
+     "hebrewDate": "12 Tamuz 5645",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "شالوم يعقوب",
+     "groomSurname": "Mizrahi",
+     "bride": "ريجينا",
+     "brideFather": "حاييم",
+     "brideSurname": "Ashkenazi"
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "ayntabi-aleppo-family-index",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "attar-marriage-aleppo-family",
+   "name": "عطّار في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Attar",
+    "Atar",
+    "Atar-Tarazi",
+    "Attar Terzi",
+    "العطّار",
+    "عطار"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 91,
+     "register": "43738",
+     "date": "١٨ آذار ١٨٥٦م",
+     "hebrewDate": "11 Adar II 5616",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "يعقوب",
+     "groomSurname": "Attar",
+     "bride": "مزّال",
+     "brideFather": "إسحاق",
+     "brideSurname": "Hamui"
+    },
+    {
+     "source": "f-1",
+     "row": 5,
+     "register": "43738",
+     "date": "١٨ نيسان ١٨٥٩م",
+     "hebrewDate": "14 Nissan 5619",
+     "side": "bride",
+     "groom": "موشيه Tsion",
+     "groomFather": "إلياهو",
+     "groomSurname": "Faina",
+     "bride": "سارة",
+     "brideFather": "هارون",
+     "brideSurname": "Atar"
+    },
+    {
+     "source": "f-1",
+     "row": 6,
+     "register": "43738",
+     "date": "٣ تشرين الأول ١٨٦٥م",
+     "hebrewDate": "13 Tishrei 5626",
+     "side": "bride",
+     "groom": "يهودا",
+     "groomFather": "أبراهام",
+     "groomSurname": "Farhi",
+     "bride": "سارة",
+     "brideFather": "يهودا",
+     "brideSurname": "Atar"
+    }
+   ],
+   "links": [
+    "hamui-marriage-aleppo-family",
+    "faina-marriage-aleppo-family",
+    "farhi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "avigdor-marriage-aleppo-family",
+   "name": "أفيغدور",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Avigdor",
+    "أبيغدور",
+    "Abigdor"
+   ],
+   "rows": [
+    {
+     "source": "a-101",
+     "row": 132,
+     "register": "43738",
+     "date": "٢ أيلول ١٨٥٧م",
+     "hebrewDate": "13 Elul 5617",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "موشيه",
+     "groomSurname": "Avigdor",
+     "bride": "",
+     "brideFather": "داود",
+     "brideSurname": "Matzliah"
+    },
+    {
+     "source": "r-1",
+     "row": 6,
+     "register": "43738",
+     "date": "٢٩ آذار ١٨٥٨م",
+     "hebrewDate": "14 Nissan 5618",
+     "side": "bride",
+     "groom": "يهودا",
+     "groomFather": "شلومو",
+     "groomSurname": "Rawak Hacohen",
+     "bride": "قمر",
+     "brideFather": "داود",
+     "brideSurname": "Avigdor"
+    },
+    {
+     "source": "a-51",
+     "row": 80,
+     "register": "43738",
+     "date": "٣ تموز ١٨٦٧م",
+     "hebrewDate": "30 Sivan 5627",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "موشيه",
+     "groomSurname": "Avigdor",
+     "bride": "سارة",
+     "brideFather": "إسحاق",
+     "brideSurname": "Gazlia-Zayat"
+    }
+   ],
+   "links": [
+    "matzliah-marriage-aleppo-family",
+    "gazlia-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "azizo-marriage-aleppo-family",
+   "name": "عزيزو",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Azizo",
+    "Azizi"
+   ],
+   "rows": [
+    {
+     "source": "a-151",
+     "row": 151,
+     "register": "43738",
+     "date": "٧ أيلول ١٨٦٥م",
+     "hebrewDate": "16 Elul 5625",
+     "side": "groom",
+     "groom": "إلياهو Tsion",
+     "groomFather": "عزرا",
+     "groomSurname": "Azizo",
+     "bride": "راحيل",
+     "brideFather": "يوسف",
+     "brideSurname": "Mizrahi"
+    },
+    {
+     "source": "r-1",
+     "row": 7,
+     "register": "43738",
+     "date": "٤ حزيران ١٨٦٧م",
+     "hebrewDate": "1 Sivan 5627",
+     "side": "bride",
+     "groom": "هارون",
+     "groomFather": "موشيه",
+     "groomSurname": "Rawak Hacohen Kamran",
+     "bride": "إستر",
+     "brideFather": "عزرا",
+     "brideSurname": "Azizo"
+    },
+    {
+     "source": "a-1",
+     "row": 40,
+     "register": "43738",
+     "date": "٨ آذار ١٨٦٨م",
+     "hebrewDate": "14 Adar 5628",
+     "side": "bride",
+     "groom": "مئير",
+     "groomFather": "أبراهام",
+     "groomSurname": "Antebi",
+     "bride": "إشر",
+     "brideFather": "يعقوب",
+     "brideSurname": "Azizo"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family",
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "azrak-marriage-aleppo-family",
+   "name": "أزرق",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Azrak",
+    "Azraq",
+    "أزرق في زواج حلب"
+   ],
+   "rows": [
+    {
+     "source": "d-1",
+     "row": 8,
+     "register": "43737",
+     "date": "١ نيسان ١٨٧٤م",
+     "hebrewDate": "14 Nissan 5634",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "يهودا",
+     "groomSurname": "Dweck Hacohen",
+     "bride": "دِفورا",
+     "brideFather": "مردخاي",
+     "brideSurname": "Azrak"
+    }
+   ],
+   "links": [
+    "dueck-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "baghdadi-marriage-aleppo-family",
+   "name": "بغدادي في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Baghdadi",
+    "البغدادي",
+    "بغدادي"
+   ],
+   "rows": [
+    {
+     "source": "b-1",
+     "row": 18,
+     "register": "43738",
+     "date": "١٨ أيلول ١٨٦٦م",
+     "hebrewDate": "9 Tishrei 5627",
+     "side": "groom",
+     "groom": "عوباديا",
+     "groomFather": "تسيماح",
+     "groomSurname": "Baghdadi",
+     "bride": "ملكا",
+     "brideFather": "شاؤول",
+     "brideSurname": "Halevi"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "baraka-marriage-aleppo-family",
+   "name": "بركة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Baraka",
+    "Barakat",
+    "بركا"
+   ],
+   "rows": [
+    {
+     "source": "s-1",
+     "row": 30,
+     "register": "43739",
+     "date": "١٩ آذار ١٨٥٠م",
+     "hebrewDate": "6 Nissan 5610",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "أبراهام",
+     "groomSurname": "Sasson",
+     "bride": "Savir",
+     "brideFather": "إسحاق",
+     "brideSurname": "Baraka"
+    },
+    {
+     "source": "b-51",
+     "row": 53,
+     "register": "43738",
+     "date": "٥ تشرين الأول ١٨٥٩م",
+     "hebrewDate": "7 Tishrei 5620",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "إسحاق",
+     "groomSurname": "Baraka",
+     "bride": "صالحة",
+     "brideFather": "هارون",
+     "brideSurname": "Terzi Atar"
+    },
+    {
+     "source": "b-1",
+     "row": 46,
+     "register": "43737",
+     "date": "٦ تشرين الأول ١٨٨٦م",
+     "hebrewDate": "7 Tishrei 5647",
+     "side": "groom",
+     "groom": "حبيب",
+     "groomFather": "أبراهام",
+     "groomSurname": "Baraka",
+     "bride": "Nizha",
+     "brideFather": "أبراهام",
+     "brideSurname": "Shabot Halevi"
+    }
+   ],
+   "links": [
+    "sassoon-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "bendayan-marriage-aleppo-family",
+   "name": "ابن ديّان",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Bendayan",
+    "بن ديّان",
+    "Ben Dayan"
+   ],
+   "rows": [
+    {
+     "source": "b-1",
+     "row": 22,
+     "register": "43739",
+     "date": "٢٩ أيار ١٨٤٩م",
+     "hebrewDate": "8 Sivan 5609",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "يعقوب",
+     "groomSurname": "Bendayan",
+     "bride": "سارة",
+     "brideFather": "عزرا",
+     "brideSurname": "Hamui"
+    },
+    {
+     "source": "b-1",
+     "row": 37,
+     "register": "43738",
+     "date": "٢٥ أيلول ١٨٥٥م",
+     "hebrewDate": "13 Tishrei 5616",
+     "side": "groom",
+     "groom": "يوم طوف",
+     "groomFather": "هارون",
+     "groomSurname": "Bendayan",
+     "bride": "صالحة",
+     "brideFather": "عزرا",
+     "brideSurname": "Nehmad"
+    },
+    {
+     "source": "b-51",
+     "row": 51,
+     "register": "43737",
+     "date": "٢٨ آذار ١٨٧٩م",
+     "hebrewDate": "4 Nissan 5639",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "أبراهام",
+     "groomSurname": "Bendayan",
+     "bride": "صالحة",
+     "brideFather": "M.",
+     "brideSurname": "Swed"
+    }
+   ],
+   "links": [
+    "hamui-marriage-aleppo-family",
+    "nehmad-marriage-aleppo-family",
+    "swed-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "bivas-marriage-aleppo-family",
+   "name": "بيفاس",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Bivas",
+    "بيباس"
+   ],
+   "rows": [
+    {
+     "source": "b-1",
+     "row": 48,
+     "register": "43739",
+     "date": "١٣ شباط ١٨٤٩م",
+     "hebrewDate": "21 Shvat 5609",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "إلياهو",
+     "groomSurname": "Bivas",
+     "bride": "مزّال",
+     "brideFather": "إسحاق",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "m-1",
+     "row": 40,
+     "register": "43738",
+     "date": "٦ نيسان ١٨٦٥م",
+     "hebrewDate": "10 Nissan 5625",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "موشيه",
+     "groomSurname": "Mandiba",
+     "bride": "ليئا",
+     "brideFather": "أبراهام",
+     "brideSurname": "Bivas"
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "mandiba-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "bracha-marriage-aleppo-family",
+   "name": "براخا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Bracha",
+    "برخا",
+    "Baracha"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 52,
+     "register": "43739",
+     "date": "١٤ شباط ١٨٥٠م",
+     "hebrewDate": "2 Adar 5610",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "عوباديا",
+     "groomSurname": "Antebi",
+     "bride": "سارة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Bracha"
+    },
+    {
+     "source": "m-1",
+     "row": 42,
+     "register": "43738",
+     "date": "٣٠ آذار ١٨٦٥م",
+     "hebrewDate": "3 Nissan 5625",
+     "side": "bride",
+     "groom": "يعقوب",
+     "groomFather": "عزرا",
+     "groomSurname": "Mizrahi",
+     "bride": "بنّوت",
+     "brideFather": "حبيب",
+     "brideSurname": "Bracha"
+    },
+    {
+     "source": "m-1",
+     "row": 41,
+     "register": "43738",
+     "date": "٦ نيسان ١٨٦٨م",
+     "hebrewDate": "14 Nissan 5628",
+     "side": "bride",
+     "groom": "داود",
+     "groomFather": "موشيه",
+     "groomSurname": "Manidiba Hashamash",
+     "bride": "سارة",
+     "brideFather": "حاييم",
+     "brideSurname": "Bracha"
+    }
+   ],
+   "links": [
+    "ayntabi-aleppo-family-index",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "cattan-marriage-aleppo-family",
+   "name": "قطّان في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Cattan",
+    "Kattan",
+    "القطّان",
+    "قطان"
+   ],
+   "rows": [
+    {
+     "source": "m-1",
+     "row": 43,
+     "register": "43739",
+     "date": "١٠ أيار ١٨٤٩م",
+     "hebrewDate": "18 Iyar 5609",
+     "side": "bride",
+     "groom": "يعقوب",
+     "groomFather": "يهودا",
+     "groomSurname": "Midamesek",
+     "bride": "راحيل",
+     "brideFather": "إلياهو",
+     "brideSurname": "Cattan"
+    },
+    {
+     "source": "c-1",
+     "row": 26,
+     "register": "43738",
+     "date": "١٤ كانون الأول ١٨٥٥م",
+     "hebrewDate": "5 Tevet 5616",
+     "side": "groom",
+     "groom": "إلياهو",
+     "groomFather": "موشيه",
+     "groomSurname": "Cattan",
+     "bride": "",
+     "brideFather": "حاييم",
+     "brideSurname": "Yaves"
+    },
+    {
+     "source": "c-1",
+     "row": 19,
+     "register": "43737",
+     "date": "١٦ حزيران ١٨٨٥م",
+     "hebrewDate": "3 Tamuz 5645",
+     "side": "groom",
+     "groom": "حاييم",
+     "groomFather": "إلياهو",
+     "groomSurname": "Cattan",
+     "bride": "رينا",
+     "brideFather": "موشيه",
+     "brideSurname": "Pinto"
+    }
+   ],
+   "links": [
+    "midamesek-marriage-aleppo-family",
+    "yaves-marriage-aleppo-family",
+    "pinto-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "choueka-marriage-aleppo-family",
+   "name": "شويكة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Choueka",
+    "Shoueka",
+    "شويكه",
+    "Shweka"
+   ],
+   "rows": [
+    {
+     "source": "c-1",
+     "row": 24,
+     "register": "43739",
+     "date": "٦ نيسان ١٨٤٩م",
+     "hebrewDate": "14 Nissan 5609",
+     "side": "groom",
+     "groom": "هارون",
+     "groomFather": "أبراهام",
+     "groomSurname": "Choueka",
+     "bride": "صالحة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "m-1",
+     "row": 44,
+     "register": "43738",
+     "date": "١٢ تشرين الأول ١٨٥٥م",
+     "hebrewDate": "30 Tishrei 5616",
+     "side": "bride",
+     "groom": "رحاميم",
+     "groomFather": "داود",
+     "groomSurname": "Mizrahi",
+     "bride": "بنّوت Halutza",
+     "brideFather": "حلفون",
+     "brideSurname": "Choueka"
+    },
+    {
+     "source": "c-1",
+     "row": 17,
+     "register": "43737",
+     "date": "١ حزيران ١٨٧٩م",
+     "hebrewDate": "10 Sivan 5639",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "أبراهام",
+     "groomSurname": "Choueka",
+     "bride": "غراز",
+     "brideFather": "يوسف",
+     "brideSurname": "Mari"
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "dabah-marriage-aleppo-family",
+   "name": "دبّاح",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Dabah",
+    "Dabbah",
+    "دباح"
+   ],
+   "rows": [
+    {
+     "source": "m-1",
+     "row": 48,
+     "register": "43739",
+     "date": "١٢ شباط ١٨٥٠م",
+     "hebrewDate": "30 Shvat 5610",
+     "side": "bride",
+     "groom": "يونا",
+     "groomFather": "عوباديا",
+     "groomSurname": "Mizrahi",
+     "bride": "سانيار",
+     "brideFather": "موشيه",
+     "brideSurname": "Dabah"
+    },
+    {
+     "source": "d-1",
+     "row": 3,
+     "register": "43738",
+     "date": "١٠ آذار ١٨٥٧م",
+     "hebrewDate": "14 Adar 5617",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "يديديا",
+     "groomSurname": "Dabah",
+     "bride": "صالحة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Antebi"
+    },
+    {
+     "source": "t-1",
+     "row": 4,
+     "register": "43738",
+     "date": "٢٠ أيلول ١٨٧٧م",
+     "hebrewDate": "13 Tishrei 5638",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "يوسف",
+     "groomSurname": "Terzi",
+     "bride": "صالحة",
+     "brideFather": "إلياهو",
+     "brideSurname": "Dabah"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family",
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "debekilia-marriage-aleppo-family",
+   "name": "دبكيليّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Debekilia",
+    "Debekiliya",
+    "دبكيلية"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 59,
+     "register": "43738",
+     "date": "٢٦ تشرين الثاني ١٨٦٠م",
+     "hebrewDate": "12 Kislev 5621",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "رافائيل",
+     "groomSurname": "Attia",
+     "bride": "صالحة",
+     "brideFather": "يسرائيل",
+     "brideSurname": "Debekiliya"
+    },
+    {
+     "source": "d-1",
+     "row": 9,
+     "register": "43738",
+     "date": "٩ تشرين الثاني ١٨٦٥م",
+     "hebrewDate": "20 Heshvan 5626",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "إسحاق",
+     "groomSurname": "Debekilia",
+     "bride": "صالحة",
+     "brideFather": "يسرائيل",
+     "brideSurname": "Cattan"
+    },
+    {
+     "source": "d-51",
+     "row": 70,
+     "register": "43738",
+     "date": "٣٠ أيلول ١٨٦٨م",
+     "hebrewDate": "14 Tishrei 5629",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "إسحاق",
+     "groomSurname": "Debekilia",
+     "bride": "مزّال",
+     "brideFather": "موشيه",
+     "brideSurname": "Mehana Halevi Sisra"
+    }
+   ],
+   "links": [
+    "attia-aleppo-merchant-family",
+    "cattan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "deknish-marriage-aleppo-family",
+   "name": "دقنيش",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Deknish",
+    "Deknish Cohen",
+    "Daknish",
+    "دكنيش"
+   ],
+   "rows": [
+    {
+     "source": "d-51",
+     "row": 66,
+     "register": "43737",
+     "date": "١٥ أيلول ١٨٧٤م",
+     "hebrewDate": "4 Tishrei 5635",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "إلياهو",
+     "groomSurname": "Deknish",
+     "bride": "مريم",
+     "brideFather": "يعقوب",
+     "brideSurname": "MeElli Hacohen"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "diarbakli-marriage-aleppo-family",
+   "name": "ديار بكرلي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Diarbakli",
+    "ديار بكرلي",
+    "Diarbakeli"
+   ],
+   "rows": [
+    {
+     "source": "d-1",
+     "row": 46,
+     "register": "43738",
+     "date": "٢١ أيلول ١٨٥٨م",
+     "hebrewDate": "13 Tishrei 5619",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "Yadi",
+     "groomSurname": "Diarbakli",
+     "bride": "إستر",
+     "brideFather": "أبراهام",
+     "brideSurname": "Hafif"
+    }
+   ],
+   "links": [
+    "hafif-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "eid-marriage-aleppo-family",
+   "name": "عيد في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Eid",
+    "عيد"
+   ],
+   "rows": [
+    {
+     "source": "e-1",
+     "row": 2,
+     "register": "43738",
+     "date": "٤ أيلول ١٨٥٦م",
+     "hebrewDate": "4 Elul 5616",
+     "side": "groom",
+     "groom": "شلومو",
+     "groomFather": "أبراهام",
+     "groomSurname": "Eid",
+     "bride": "بنّوت",
+     "brideFather": "هارون",
+     "brideSurname": "Amon"
+    }
+   ],
+   "links": [
+    "amon-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "esses-marriage-aleppo-family",
+   "name": "إسِس",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Esses",
+    "Esess",
+    "إيسيس"
+   ],
+   "rows": [
+    {
+     "source": "e-1",
+     "row": 1,
+     "register": "43738",
+     "date": "٢١ كانون الأول ١٨٥٥م",
+     "hebrewDate": "12 Tevet 5616",
+     "side": "groom",
+     "groom": "يحزقيل",
+     "groomFather": "شاؤول",
+     "groomSurname": "Esses",
+     "bride": "سِمحا",
+     "brideFather": "موشيه",
+     "brideSurname": "Abadi Akivat"
+    },
+    {
+     "source": "e-1",
+     "row": 26,
+     "register": "43738",
+     "date": "٦ شباط ١٨٥٦م",
+     "hebrewDate": "30 Shvat 5616",
+     "side": "groom",
+     "groom": "يهودا",
+     "groomFather": "إسحاق",
+     "groomSurname": "Esses",
+     "bride": "سارة",
+     "brideFather": "هارون",
+     "brideSurname": "ShamieHacohen"
+    },
+    {
+     "source": "e-1",
+     "row": 29,
+     "register": "43737",
+     "date": "٧ أيلول ١٨٨٧م",
+     "hebrewDate": "18 Elul 5647",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "نسيم",
+     "groomSurname": "Esses",
+     "bride": "Farida",
+     "brideFather": "عزرا إلياهو منشِه",
+     "brideSurname": "Sutton"
+    }
+   ],
+   "links": [
+    "abadi-marriage-aleppo-family",
+    "sitton-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "faina-marriage-aleppo-family",
+   "name": "فاينا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Faina",
+    "Faena",
+    "فاينة"
+   ],
+   "rows": [
+    {
+     "source": "f-1",
+     "row": 5,
+     "register": "43738",
+     "date": "١٨ نيسان ١٨٥٩م",
+     "hebrewDate": "14 Nissan 5619",
+     "side": "groom",
+     "groom": "موشيه Tsion",
+     "groomFather": "إلياهو",
+     "groomSurname": "Faina",
+     "bride": "سارة",
+     "brideFather": "هارون",
+     "brideSurname": "Atar"
+    }
+   ],
+   "links": [
+    "attar-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "farhi-marriage-aleppo-family",
+   "name": "فرحي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Farhi",
+    "فرحي حلب"
+   ],
+   "rows": [
+    {
+     "source": "f-1",
+     "row": 7,
+     "register": "43738",
+     "date": "٣١ آب ١٨٥٨م",
+     "hebrewDate": "21 Elul 5618",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "نسيم",
+     "groomSurname": "Farhi",
+     "bride": "مريم",
+     "brideFather": "مردخاي",
+     "brideSurname": "Husney Halevi"
+    },
+    {
+     "source": "f-1",
+     "row": 1,
+     "register": "43738",
+     "date": "١١ تشرين الأول ١٨٥٩م",
+     "hebrewDate": "13 Tishrei 5620",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "شاؤول",
+     "groomSurname": "Farhi",
+     "bride": "سارة",
+     "brideFather": "إلياهو",
+     "brideSurname": "Abed el Aziz Shakrukat"
+    },
+    {
+     "source": "f-1",
+     "row": 8,
+     "register": "43738",
+     "date": "٢٥ شباط ١٨٦٨م",
+     "hebrewDate": "2 Adar 5628",
+     "side": "groom",
+     "groom": "مردخاي",
+     "groomFather": "أبراهام",
+     "groomSurname": "Farhi",
+     "bride": "سِمحا",
+     "brideFather": "عزرا",
+     "brideSurname": "Masri Hemsani"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "farage-marriage-aleppo-family",
+   "name": "فرج في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Farage",
+    "فرج",
+    "Faraj"
+   ],
+   "rows": [
+    {
+     "source": "b-1",
+     "row": 14,
+     "register": "43737",
+     "date": "٧ آذار ١٨٧٣م",
+     "hebrewDate": "8 Adar 5633",
+     "side": "bride",
+     "groom": "حاييم",
+     "groomFather": "أبراهام صدقة",
+     "groomSurname": "Betessh Halevi",
+     "bride": "رشا",
+     "brideFather": "مئير",
+     "brideSurname": "Farage"
+    }
+   ],
+   "links": [
+    "batis-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "franco-marriage-aleppo-family",
+   "name": "فرانكو",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Franco",
+    "Franko",
+    "فرنكو"
+   ],
+   "rows": [
+    {
+     "source": "h-1",
+     "row": 50,
+     "register": "43738",
+     "date": "١٤ أيار ١٨٦٠م",
+     "hebrewDate": "22 Iyar 5620",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "صدقة",
+     "groomSurname": "Hacohen Lheb",
+     "bride": "أورو",
+     "brideFather": "يعقوب",
+     "brideSurname": "Franco"
+    },
+    {
+     "source": "a-51",
+     "row": 73,
+     "register": "43738",
+     "date": "١٨ تموز ١٨٦٧م",
+     "hebrewDate": "15 Tamuz 5627",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "موشيه",
+     "groomSurname": "Antebi",
+     "bride": "سنبل",
+     "brideFather": "أبراهام",
+     "brideSurname": "Franco"
+    }
+   ],
+   "links": [
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "gaddah-marriage-aleppo-family",
+   "name": "جدّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Gaddah",
+    "Jaddah",
+    "Djeddah",
+    "جَدَّة"
+   ],
+   "rows": [
+    {
+     "source": "g-1",
+     "row": 4,
+     "register": "43738",
+     "date": "٢ كانون الثاني ١٨٦٦م",
+     "hebrewDate": "15 Tevet 5626",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "نسيم يوسف",
+     "groomSurname": "Gaddah",
+     "bride": "سارة",
+     "brideFather": "عزرا",
+     "brideSurname": "Antebi"
+    },
+    {
+     "source": "g-1",
+     "row": 7,
+     "register": "43737",
+     "date": "٧ آذار ١٨٨٤م",
+     "hebrewDate": "10 Adar 5644",
+     "side": "groom",
+     "groom": "Saliah",
+     "groomFather": "Salah Reuven",
+     "groomSurname": "Gaddah",
+     "bride": "راحيل",
+     "brideFather": "جبرائيل",
+     "brideSurname": "Hacohen"
+    }
+   ],
+   "links": [
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "garzi-marriage-aleppo-family",
+   "name": "غَرَزي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Garzi",
+    "Grazi",
+    "Garazi",
+    "غرازي"
+   ],
+   "rows": [
+    {
+     "source": "s-51",
+     "row": 63,
+     "register": "43739",
+     "date": "٢٤ أيلول ١٨٤٩م",
+     "hebrewDate": "8 Tishrei 5610",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "يوسف",
+     "groomSurname": "Shabbot Halevi",
+     "bride": "سنبل",
+     "brideFather": "داود",
+     "brideSurname": "Garzi"
+    },
+    {
+     "source": "g-1",
+     "row": 8,
+     "register": "43738",
+     "date": "٤ أيلول ١٨٥٧م",
+     "hebrewDate": "15 Elul 5617",
+     "side": "groom",
+     "groom": "شلومو",
+     "groomFather": "داود",
+     "groomSurname": "Grazi",
+     "bride": "خانم",
+     "brideFather": "رحاميم",
+     "brideSurname": "Hacohen Habahur"
+    },
+    {
+     "source": "g-1",
+     "row": 1,
+     "register": "43737",
+     "date": "٣١ آذار ١٨٧٤م",
+     "hebrewDate": "13 Nissan 5634",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "حاييم",
+     "groomSurname": "Grazi",
+     "bride": "مزّال",
+     "brideFather": "أبراهام",
+     "brideSurname": "Abadi"
+    }
+   ],
+   "links": [
+    "abadi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "gazlia-marriage-aleppo-family",
+   "name": "غزاليّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Gazlia",
+    "Gazla",
+    "Ghazalie",
+    "Gazlia-Zayat",
+    "Ghazaliyyah",
+    "غزالية"
+   ],
+   "rows": [
+    {
+     "source": "h-51",
+     "row": 51,
+     "register": "43738",
+     "date": "١٨ آذار ١٨٥٧م",
+     "hebrewDate": "22 Adar 5617",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "حاييم",
+     "groomSurname": "Hallaly Hacohen",
+     "bride": "مريم",
+     "brideFather": "إسحاق",
+     "brideSurname": "Gazlia"
+    },
+    {
+     "source": "h-51",
+     "row": 52,
+     "register": "43738",
+     "date": "٢١ أيلول ١٨٥٨م",
+     "hebrewDate": "13 Tishrei 5619",
+     "side": "bride",
+     "groom": "إلياهو حاييم",
+     "groomFather": "يوم طوف",
+     "groomSurname": "Harari",
+     "bride": "ليئا",
+     "brideFather": "إسحاق",
+     "brideSurname": "Gazlia"
+    },
+    {
+     "source": "a-51",
+     "row": 79,
+     "register": "43737",
+     "date": "١٣ حزيران ١٨٨٤م",
+     "hebrewDate": "20 Sivan 5644",
+     "side": "bride",
+     "groom": "حاييم",
+     "groomFather": "Masud",
+     "groomSurname": "Awal",
+     "bride": "غراز",
+     "brideFather": "إسحاق",
+     "brideSurname": "Gazlia"
+    }
+   ],
+   "links": [
+    "hallaly-marriage-aleppo-family",
+    "harari-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "gindi-marriage-aleppo-family",
+   "name": "جندي في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Gindi",
+    "الجندي",
+    "جندي"
+   ],
+   "rows": [
+    {
+     "source": "m-51",
+     "row": 61,
+     "register": "43738",
+     "date": "١٥ آب ١٨٦٧م",
+     "hebrewDate": "14 Av 5627",
+     "side": "bride",
+     "groom": "يعقوب",
+     "groomFather": "أبراهام",
+     "groomSurname": "Marcus",
+     "bride": "صالحة",
+     "brideFather": "شمعون",
+     "brideSurname": "Gindi"
+    }
+   ],
+   "links": [
+    "marcus-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "hafif-marriage-aleppo-family",
+   "name": "خفيف",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hafif",
+    "Hafif Mushon",
+    "Khaffif",
+    "خَفيف"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 83,
+     "register": "43739",
+     "date": "٢٧ آذار ١٨٥٠م",
+     "hebrewDate": "14 Nissan 5610",
+     "side": "bride",
+     "groom": "حلفون",
+     "groomFather": "يوسف",
+     "groomSurname": "Aboud",
+     "bride": "نِحاما",
+     "brideFather": "عزرا",
+     "brideSurname": "Hafif"
+    },
+    {
+     "source": "h-101",
+     "row": 106,
+     "register": "43738",
+     "date": "١٤ نيسان ١٨٥٦م",
+     "hebrewDate": "9 Nissan 5616",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "عزرا",
+     "groomSurname": "Hafif",
+     "bride": "صالحة",
+     "brideFather": "Maatuk",
+     "brideSurname": "Kuchri"
+    },
+    {
+     "source": "h-51",
+     "row": 60,
+     "register": "43738",
+     "date": "٣١ آب ١٨٧٧م",
+     "hebrewDate": "22 Elul 5637",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "يشعيا",
+     "groomSurname": "Hazan",
+     "bride": "رينا",
+     "brideFather": "موشيه",
+     "brideSurname": "Hafif"
+    }
+   ],
+   "links": [
+    "aboud-marriage-aleppo-family",
+    "kuchri-marriage-aleppo-family",
+    "hazan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "haddad-marriage-aleppo-family",
+   "name": "حدّاد في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Haddad",
+    "الحدّاد",
+    "حداد"
+   ],
+   "rows": [
+    {
+     "source": "h-1",
+     "row": 12,
+     "register": "43739",
+     "date": "٢ كانون الأول ١٨٤٩م",
+     "hebrewDate": "17 Kislev 5610",
+     "side": "groom",
+     "groom": "يهودا",
+     "groomFather": "مناحيم",
+     "groomSurname": "Haddad",
+     "bride": "سنبل",
+     "brideFather": "أبراهام",
+     "brideSurname": "Antebi"
+    },
+    {
+     "source": "h-151",
+     "row": 197,
+     "register": "43738",
+     "date": "٢٨ آب ١٨٥٥م",
+     "hebrewDate": "14 Elul 5615",
+     "side": "groom",
+     "groom": "إلياهو",
+     "groomFather": "مناحيم",
+     "groomSurname": "Haddad",
+     "bride": "Rivka",
+     "brideFather": "يعقوب",
+     "brideSurname": "Tawashi Halevi"
+    },
+    {
+     "source": "b-1",
+     "row": 15,
+     "register": "43738",
+     "date": "١٠ آذار ١٨٦٣م",
+     "hebrewDate": "19 Adar 5623",
+     "side": "bride",
+     "groom": "هارون",
+     "groomFather": "إلياهو",
+     "groomSurname": "Ben Yihye",
+     "bride": "ستي",
+     "brideFather": "شلومو",
+     "brideSurname": "Haddad"
+    }
+   ],
+   "links": [
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "halabeh-marriage-aleppo-family",
+   "name": "حلبيّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Halabeh",
+    "Halaba",
+    "Halabie",
+    "حلبية"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 85,
+     "register": "43739",
+     "date": "١٤ كانون الثاني ١٨٤٩م",
+     "hebrewDate": "20 Tevet 5609",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "نسيم",
+     "groomSurname": "Antebi",
+     "bride": "قمر",
+     "brideFather": "إسحاق",
+     "brideSurname": "Halabeh"
+    },
+    {
+     "source": "s-51",
+     "row": 70,
+     "register": "43738",
+     "date": "٢٢ كانون الأول ١٨٥٧م",
+     "hebrewDate": "5 Tevet 5618",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "يوم طوف",
+     "groomSurname": "Safdeye",
+     "bride": "سارة",
+     "brideFather": "شلومو",
+     "brideSurname": "Halabeh"
+    },
+    {
+     "source": "h-51",
+     "row": 62,
+     "register": "43737",
+     "date": "٢٥ أيلول ١٨٧٢م",
+     "hebrewDate": "22 Elul 5632",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "مئير Rawak",
+     "groomSurname": "Hacohen Farak",
+     "bride": "Rosa",
+     "brideFather": "موشيه",
+     "brideSurname": "Halabeh"
+    }
+   ],
+   "links": [
+    "ayntabi-aleppo-family-index",
+    "safdeye-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "hallaly-marriage-aleppo-family",
+   "name": "حلالي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hallaly",
+    "Hallaly Hacohen",
+    "Halala Cohen",
+    "هلالي"
+   ],
+   "rows": [
+    {
+     "source": "h-51",
+     "row": 51,
+     "register": "43738",
+     "date": "١٨ آذار ١٨٥٧م",
+     "hebrewDate": "22 Adar 5617",
+     "side": "groom",
+     "groom": "إلياهو",
+     "groomFather": "حاييم",
+     "groomSurname": "Hallaly Hacohen",
+     "bride": "مريم",
+     "brideFather": "إسحاق",
+     "brideSurname": "Gazlia"
+    },
+    {
+     "source": "b-1",
+     "row": 20,
+     "register": "43738",
+     "date": "٦ نيسان ١٨٦٠م",
+     "hebrewDate": "14 Nissan 5620",
+     "side": "bride",
+     "groom": "Tsion",
+     "groomFather": "شاؤول",
+     "groomSurname": "Betesh",
+     "bride": "راحيل",
+     "brideFather": "إسحاق",
+     "brideSurname": "Hallaly"
+    },
+    {
+     "source": "m-51",
+     "row": 78,
+     "register": "43738",
+     "date": "٢٠ آذار ١٨٦٣م",
+     "hebrewDate": "29 Adar 5623",
+     "side": "bride",
+     "groom": "شمعون",
+     "groomFather": "موشيه",
+     "groomSurname": "Mizrahi",
+     "bride": "سارة",
+     "brideFather": "يوسف",
+     "brideSurname": "Hallaly Hacohen"
+    }
+   ],
+   "links": [
+    "gazlia-marriage-aleppo-family",
+    "batis-aleppo-merchant-family",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "hamui-marriage-aleppo-family",
+   "name": "حموي في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hamui",
+    "Hamui Hacohen",
+    "الحموي",
+    "Hamoui",
+    "Hamawi"
+   ],
+   "rows": [
+    {
+     "source": "h-1",
+     "row": 3,
+     "register": "43739",
+     "date": "١٩ شباط ١٨٤٩م",
+     "hebrewDate": "27 Shvat 5609",
+     "side": "groom",
+     "groom": "شاؤول",
+     "groomFather": "هارون",
+     "groomSurname": "Hamui",
+     "bride": "حنّة",
+     "brideFather": "هارون",
+     "brideSurname": "Abadi"
+    },
+    {
+     "source": "h-1",
+     "row": 43,
+     "register": "43739",
+     "date": "١٢ شباط ١٨٥٠م",
+     "hebrewDate": "30 Shvat 5610",
+     "side": "groom",
+     "groom": "يعقوب",
+     "groomFather": "داود",
+     "groomSurname": "Hamui",
+     "bride": "راحيل",
+     "brideFather": "يوسف",
+     "brideSurname": "Dweck"
+    },
+    {
+     "source": "h-51",
+     "row": 74,
+     "register": "43737",
+     "date": "٦ شباط ١٨٨٤م",
+     "hebrewDate": "10 Shvat 5644",
+     "side": "bride",
+     "groom": "يهودا",
+     "groomFather": "شموئيل",
+     "groomSurname": "Hehaver",
+     "bride": "سارة",
+     "brideFather": "إسحاق",
+     "brideSurname": "Hamui"
+    }
+   ],
+   "links": [
+    "abadi-marriage-aleppo-family",
+    "dueck-aleppo-merchant-family",
+    "hehaver-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "hanan-marriage-aleppo-family",
+   "name": "حنّان",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hanan",
+    "حنان"
+   ],
+   "rows": [
+    {
+     "source": "k-1",
+     "row": 13,
+     "register": "43738",
+     "date": "٣ تموز ١٨٦٧م",
+     "hebrewDate": "30 Sivan 5627",
+     "side": "bride",
+     "groom": "رافائيل",
+     "groomFather": "داود",
+     "groomSurname": "Kassin",
+     "bride": "ستي",
+     "brideFather": "يشعيا",
+     "brideSurname": "Hanan"
+    }
+   ],
+   "links": [
+    "kassin-aleppo-family"
+   ]
+  },
+  {
+   "id": "hanono-marriage-aleppo-family",
+   "name": "حنّونو",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hanono",
+    "حنونو",
+    "حنّونة"
+   ],
+   "rows": [
+    {
+     "source": "h-51",
+     "row": 85,
+     "register": "43737",
+     "date": "٩ شباط ١٨٨٧م",
+     "hebrewDate": "15 Shvat 5647",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "عزرا",
+     "groomSurname": "Hanono",
+     "bride": "Farida",
+     "brideFather": "يعقوب",
+     "brideSurname": "Hanono"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "hara-marriage-aleppo-family",
+   "name": "حارا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hara",
+    "حارة"
+   ],
+   "rows": [
+    {
+     "source": "h-151",
+     "row": 160,
+     "register": "43738",
+     "date": "٣ تشرين الثاني ١٨٦٥م",
+     "hebrewDate": "14 Heshvan 5626",
+     "side": "groom",
+     "groom": "يهودا",
+     "groomFather": "داود",
+     "groomSurname": "Hara",
+     "bride": "",
+     "brideFather": "إسحاق",
+     "brideSurname": "Pinto"
+    },
+    {
+     "source": "s-51",
+     "row": 85,
+     "register": "43737",
+     "date": "٢٤ أيلول ١٨٧٢م",
+     "hebrewDate": "21 Elul 5632",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "شموئيل",
+     "groomSurname": "Sutton Azrak",
+     "bride": "",
+     "brideFather": "داود",
+     "brideSurname": "Hara"
+    }
+   ],
+   "links": [
+    "pinto-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "haver-marriage-aleppo-family",
+   "name": "حافِر",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Haver",
+    "حافر"
+   ],
+   "rows": [
+    {
+     "source": "h-51",
+     "row": 89,
+     "register": "43738",
+     "date": "١١ أيلول ١٨٧٧م",
+     "hebrewDate": "4 Tishrei 5638",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "يعقوب",
+     "groomSurname": "Haver",
+     "bride": "ريجينا",
+     "brideFather": "يهودا",
+     "brideSurname": "Haver"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "hehaver-marriage-aleppo-family",
+   "name": "هَحافِر",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hehaver",
+    "هاحافر",
+    "HaHaver"
+   ],
+   "rows": [
+    {
+     "source": "h-51",
+     "row": 99,
+     "register": "43738",
+     "date": "١٧ تشرين الأول ١٨٥٥م",
+     "hebrewDate": "5 Heshvan 5616",
+     "side": "groom",
+     "groom": "يعقوب",
+     "groomFather": "شموئيل",
+     "groomSurname": "Hehaver",
+     "bride": "صالحة",
+     "brideFather": "رافائيل",
+     "brideSurname": "Kassin"
+    },
+    {
+     "source": "h-101",
+     "row": 140,
+     "register": "43738",
+     "date": "٢٥ حزيران ١٨٥٨م",
+     "hebrewDate": "13 Tamuz 5618",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "شموئيل",
+     "groomSurname": "Hehaver",
+     "bride": "نِحاما",
+     "brideFather": "هارون",
+     "brideSurname": "Misrieh Havus"
+    },
+    {
+     "source": "h-51",
+     "row": 74,
+     "register": "43737",
+     "date": "٦ شباط ١٨٨٤م",
+     "hebrewDate": "10 Shvat 5644",
+     "side": "groom",
+     "groom": "يهودا",
+     "groomFather": "شموئيل",
+     "groomSurname": "Hehaver",
+     "bride": "سارة",
+     "brideFather": "إسحاق",
+     "brideSurname": "Hamui"
+    }
+   ],
+   "links": [
+    "kassin-aleppo-family",
+    "hamui-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "hazan-marriage-aleppo-family",
+   "name": "حزّان",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hazan",
+    "خزّان",
+    "حزان"
+   ],
+   "rows": [
+    {
+     "source": "h-51",
+     "row": 73,
+     "register": "43738",
+     "date": "١٨ نيسان ١٨٥٩م",
+     "hebrewDate": "14 Nissan 5619",
+     "side": "groom",
+     "groom": "Yishaya",
+     "groomFather": "يوسف",
+     "groomSurname": "Hazan",
+     "bride": "صالحة",
+     "brideFather": "حبيب",
+     "brideSurname": "Hamui"
+    },
+    {
+     "source": "h-51",
+     "row": 90,
+     "register": "43738",
+     "date": "١٢ آذار ١٨٦٥م",
+     "hebrewDate": "14 Adar 5625",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "--",
+     "groomSurname": "Harari",
+     "bride": "صالحة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Hazan"
+    },
+    {
+     "source": "h-51",
+     "row": 60,
+     "register": "43738",
+     "date": "٣١ آب ١٨٧٧م",
+     "hebrewDate": "22 Elul 5637",
+     "side": "groom",
+     "groom": "شلومو",
+     "groomFather": "يشعيا",
+     "groomSurname": "Hazan",
+     "bride": "رينا",
+     "brideFather": "موشيه",
+     "brideSurname": "Hafif"
+    }
+   ],
+   "links": [
+    "hamui-marriage-aleppo-family",
+    "harari-aleppo-merchant-family",
+    "hafif-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "hefetz-marriage-aleppo-family",
+   "name": "حيفتس",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Hefetz",
+    "خيفتس"
+   ],
+   "rows": [
+    {
+     "source": "h-151",
+     "row": 190,
+     "register": "43739",
+     "date": "٥ شباط ١٨٤٩م",
+     "hebrewDate": "13 Shvat 5609",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "Yeshiyau",
+     "groomSurname": "Hefetz",
+     "bride": "إستر",
+     "brideFather": "داود",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "m-51",
+     "row": 93,
+     "register": "43739",
+     "date": "٢٢ آذار ١٨٥٠م",
+     "hebrewDate": "9 Nissan 5610",
+     "side": "bride",
+     "groom": "شالوم",
+     "groomFather": "يعقوب",
+     "groomSurname": "Mizrahi",
+     "bride": "مزّال",
+     "brideFather": "يوسف",
+     "brideSurname": "Hefetz"
+    },
+    {
+     "source": "j-1",
+     "row": 7,
+     "register": "43737",
+     "date": "١ نيسان ١٨٧٤م",
+     "hebrewDate": "14 Nissan 5634",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "رافائيل",
+     "groomSurname": "Jemal",
+     "bride": "رينا",
+     "brideFather": "عزرا",
+     "brideSurname": "Hefetz"
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "mizrahi-marriage-aleppo-family",
+    "jemal-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "jemal-marriage-aleppo-family",
+   "name": "جمال في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Jemal",
+    "جمال",
+    "Djemal"
+   ],
+   "rows": [
+    {
+     "source": "j-1",
+     "row": 8,
+     "register": "43738",
+     "date": "٢٥ أيلول ١٨٥٥م",
+     "hebrewDate": "13 Tishrei 5616",
+     "side": "groom",
+     "groom": "هارون",
+     "groomFather": "موشيه",
+     "groomSurname": "Jemal",
+     "bride": "روشا",
+     "brideFather": "داود",
+     "brideSurname": "Laniado"
+    },
+    {
+     "source": "j-1",
+     "row": 3,
+     "register": "43738",
+     "date": "٢٤ شباط ١٨٥٨م",
+     "hebrewDate": "10 Adar 5618",
+     "side": "groom",
+     "groom": "يوم طوف",
+     "groomFather": "شاؤول",
+     "groomSurname": "Jemal",
+     "bride": "راحيل",
+     "brideFather": "إسحاق",
+     "brideSurname": "Hafif Fannan"
+    },
+    {
+     "source": "j-1",
+     "row": 7,
+     "register": "43737",
+     "date": "١ نيسان ١٨٧٤م",
+     "hebrewDate": "14 Nissan 5634",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "رافائيل",
+     "groomSurname": "Jemal",
+     "bride": "رينا",
+     "brideFather": "عزرا",
+     "brideSurname": "Hefetz"
+    }
+   ],
+   "links": [
+    "laniado-aleppo-merchant-family",
+    "hefetz-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "jamus-marriage-aleppo-family",
+   "name": "جاموس",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Jamus",
+    "جاموس في سجل الزيجات",
+    "Jamūs"
+   ],
+   "rows": [
+    {
+     "source": "s-51",
+     "row": 94,
+     "register": "43738",
+     "date": "٢٣ كانون الثاني ١٨٦١م",
+     "hebrewDate": "12 Shvat 5621",
+     "side": "bride",
+     "groom": "هارون",
+     "groomFather": "إلياهو",
+     "groomSurname": "Sabbagh",
+     "bride": "مرحبا",
+     "brideFather": "نسيم",
+     "brideSurname": "Jamus"
+    },
+    {
+     "source": "m-51",
+     "row": 98,
+     "register": "43738",
+     "date": "٢ نيسان ١٨٦٣م",
+     "hebrewDate": "13 Nissan 5623",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "هارون",
+     "groomSurname": "MeElli Hacohen",
+     "bride": "مينيا",
+     "brideFather": "شاؤول",
+     "brideSurname": "Jamus"
+    }
+   ],
+   "links": [
+    "sabbagh-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "khasky-marriage-aleppo-family",
+   "name": "خاصكي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Khasky",
+    "Khaski",
+    "خاسكي"
+   ],
+   "rows": [
+    {
+     "source": "m-101",
+     "row": 102,
+     "register": "43739",
+     "date": "٣ تموز ١٨٤٩م",
+     "hebrewDate": "13 Tamuz 5609",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "رحاميم",
+     "groomSurname": "Masri",
+     "bride": "سنبل",
+     "brideFather": "إلياهو",
+     "brideSurname": "Khasky"
+    },
+    {
+     "source": "a-101",
+     "row": 107,
+     "register": "43738",
+     "date": "٢٦ أيلول ١٨٥٥م",
+     "hebrewDate": "14 Tishrei 5616",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "أفنير",
+     "groomSurname": "Anchuan",
+     "bride": "قمر",
+     "brideFather": "حلفون",
+     "brideSurname": "Khasky"
+    },
+    {
+     "source": "k-1",
+     "row": 15,
+     "register": "43737",
+     "date": "٣١ كانون الأول ١٨٧٨م",
+     "hebrewDate": "5 Tevet 5639",
+     "side": "groom",
+     "groom": "إلياهو داود",
+     "groomFather": "شالوم",
+     "groomSurname": "Khasky",
+     "bride": "مزّال",
+     "brideFather": "شلومو",
+     "brideSurname": "Harari Raful"
+    }
+   ],
+   "links": [
+    "masri-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "kikia-marriage-aleppo-family",
+   "name": "كيكيا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Kikia",
+    "كيكية"
+   ],
+   "rows": [
+    {
+     "source": "k-1",
+     "row": 26,
+     "register": "43738",
+     "date": "٨ حزيران ١٨٥٦م",
+     "hebrewDate": "5 Sivan 5616",
+     "side": "groom",
+     "groom": "شلومو",
+     "groomFather": "يوسف",
+     "groomSurname": "Kikia",
+     "bride": "سِمحا",
+     "brideFather": "يوسف",
+     "brideSurname": "Safdeye"
+    }
+   ],
+   "links": [
+    "safdeye-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "kuchri-marriage-aleppo-family",
+   "name": "كُشري",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Kuchri",
+    "كوشري"
+   ],
+   "rows": [
+    {
+     "source": "h-101",
+     "row": 106,
+     "register": "43738",
+     "date": "١٤ نيسان ١٨٥٦م",
+     "hebrewDate": "9 Nissan 5616",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "عزرا",
+     "groomSurname": "Hafif",
+     "bride": "صالحة",
+     "brideFather": "Maatuk",
+     "brideSurname": "Kuchri"
+    }
+   ],
+   "links": [
+    "hafif-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "laham-marriage-aleppo-family",
+   "name": "لحّام في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Laham",
+    "Lahham",
+    "Lahmi",
+    "لحّام",
+    "لحمي"
+   ],
+   "rows": [
+    {
+     "source": "s-101",
+     "row": 105,
+     "register": "43739",
+     "date": "٢٥ كانون الأول ١٨٤٩م",
+     "hebrewDate": "10 Tevet 5610",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "هارون",
+     "groomSurname": "Sutton",
+     "bride": "قمر",
+     "brideFather": "إسحاق",
+     "brideSurname": "Laham"
+    },
+    {
+     "source": "m-101",
+     "row": 108,
+     "register": "43739",
+     "date": "٢٧ آذار ١٨٥٠م",
+     "hebrewDate": "14 Nissan 5610",
+     "side": "bride",
+     "groom": "نسيم",
+     "groomFather": "إسحاق",
+     "groomSurname": "Maaravi",
+     "bride": "روشا",
+     "brideFather": "يهودا",
+     "brideSurname": "Laham"
+    },
+    {
+     "source": "l-1",
+     "row": 45,
+     "register": "43738",
+     "date": "١٥ شباط ١٨٦٦م",
+     "hebrewDate": "30 Shvat 5626",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "شلومو",
+     "groomSurname": "Laham",
+     "bride": "سارة",
+     "brideFather": "عزرا",
+     "brideSurname": "Sushi"
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "maaravi-marriage-aleppo-family",
+    "sushi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "lehi-marriage-aleppo-family",
+   "name": "لاوي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Levy",
+    "ليفي",
+    "Lawi"
+   ],
+   "rows": [
+    {
+     "source": "l-1",
+     "row": 36,
+     "register": "43737",
+     "date": "١ نيسان ١٨٧٤م",
+     "hebrewDate": "14 Nissan 5634",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "عزرا",
+     "groomSurname": "Levy",
+     "bride": "رينا",
+     "brideFather": "موشيه",
+     "brideSurname": "Mizrahi Shaab"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "lisbona-marriage-aleppo-family",
+   "name": "لِسبونا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Lisbona",
+    "ليسبونا"
+   ],
+   "rows": [
+    {
+     "source": "l-1",
+     "row": 4,
+     "register": "43738",
+     "date": "٢٣ أيلول ١٨٥٧م",
+     "hebrewDate": "5 Tishrei 5618",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "رافائيل",
+     "groomSurname": "Lisbona",
+     "bride": "غراز",
+     "brideFather": "موشيه",
+     "brideSurname": "Ancona"
+    },
+    {
+     "source": "l-1",
+     "row": 35,
+     "register": "43738",
+     "date": "٩ شباط ١٨٥٩م",
+     "hebrewDate": "5 Adar I 5619",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "رافائيل",
+     "groomSurname": "Lisbona",
+     "bride": "مزّال",
+     "brideFather": "بخور Reuven",
+     "brideSurname": "Mizrahi"
+    }
+   ],
+   "links": [
+    "ancona-marriage-aleppo-family",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "maaravi-marriage-aleppo-family",
+   "name": "معارافي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Maaravi",
+    "معارَفي"
+   ],
+   "rows": [
+    {
+     "source": "m-101",
+     "row": 108,
+     "register": "43739",
+     "date": "٢٧ آذار ١٨٥٠م",
+     "hebrewDate": "14 Nissan 5610",
+     "side": "groom",
+     "groom": "نسيم",
+     "groomFather": "إسحاق",
+     "groomSurname": "Maaravi",
+     "bride": "روشا",
+     "brideFather": "يهودا",
+     "brideSurname": "Laham"
+    },
+    {
+     "source": "d-51",
+     "row": 57,
+     "register": "43738",
+     "date": "٢٥ تشرين الأول ١٨٥٧م",
+     "hebrewDate": "7 Heshvan 5618",
+     "side": "bride",
+     "groom": "يوم طوف",
+     "groomFather": "يسرائيل",
+     "groomSurname": "Debekayrie",
+     "bride": "غراز",
+     "brideFather": "شلومو",
+     "brideSurname": "Maaravi"
+    },
+    {
+     "source": "a-101",
+     "row": 119,
+     "register": "43737",
+     "date": "٩ تموز ١٨٨٥م",
+     "hebrewDate": "26 Tamuz 5645",
+     "side": "bride",
+     "groom": "حلفون",
+     "groomFather": "شالوم",
+     "groomSurname": "Antebi",
+     "bride": "إستر",
+     "brideFather": "نسيم",
+     "brideSurname": "Maaravi"
+    }
+   ],
+   "links": [
+    "laham-marriage-aleppo-family",
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "mahalalel-marriage-aleppo-family",
+   "name": "مهللئيل",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Mahalelel",
+    "مهلل إيل"
+   ],
+   "rows": [
+    {
+     "source": "m-151",
+     "row": 153,
+     "register": "43739",
+     "date": "١٩ شباط ١٨٥٠م",
+     "hebrewDate": "7 Adar 5610",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "يوسف",
+     "groomSurname": "Mahalelel",
+     "bride": "سارة",
+     "brideFather": "يوسف",
+     "brideSurname": "Mizrahi Afir"
+    },
+    {
+     "source": "m-1",
+     "row": 47,
+     "register": "43738",
+     "date": "٣ شباط ١٨٦٣م",
+     "hebrewDate": "14 Shvat 5623",
+     "side": "groom",
+     "groom": "يعقوب",
+     "groomFather": "يوسف",
+     "groomSurname": "Mahalelel",
+     "bride": "صالحة",
+     "brideFather": "شلومو",
+     "brideSurname": "Cohen Habuba"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "maleh-marriage-aleppo-family",
+   "name": "مالح في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Maleh",
+    "مالح",
+    "Malih"
+   ],
+   "rows": [
+    {
+     "source": "m-151",
+     "row": 157,
+     "register": "43738",
+     "date": "٢٧ آب ١٨٦٢م",
+     "hebrewDate": "1 Elul 5622",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "عزرا",
+     "groomSurname": "Maleh",
+     "bride": "راحيل",
+     "brideFather": "شموئيل",
+     "brideSurname": "Mizrahi Khawaja"
+    },
+    {
+     "source": "h-101",
+     "row": 120,
+     "register": "43738",
+     "date": "١٥ أيلول ١٨٦٥م",
+     "hebrewDate": "24 Elul 5625",
+     "side": "bride",
+     "groom": "يسرائيل",
+     "groomFather": "إسحاق",
+     "groomSurname": "Hacohen Mizrahi",
+     "bride": "",
+     "brideFather": "عزرا",
+     "brideSurname": "Maleh"
+    },
+    {
+     "source": "m-101",
+     "row": 116,
+     "register": "43737",
+     "date": "٢٦ آب ١٨٧٢م",
+     "hebrewDate": "22 Av 5632",
+     "side": "bride",
+     "groom": "يهودا موشيه",
+     "groomFather": "عبود",
+     "groomSurname": "Mashta",
+     "bride": "صالحة",
+     "brideFather": "عزرا",
+     "brideSurname": "Maleh"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "mandiba-marriage-aleppo-family",
+   "name": "مانديبا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Mandiba",
+    "مندِيبا"
+   ],
+   "rows": [
+    {
+     "source": "m-1",
+     "row": 40,
+     "register": "43738",
+     "date": "٦ نيسان ١٨٦٥م",
+     "hebrewDate": "10 Nissan 5625",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "موشيه",
+     "groomSurname": "Mandiba",
+     "bride": "ليئا",
+     "brideFather": "أبراهام",
+     "brideSurname": "Bivas"
+    },
+    {
+     "source": "a-101",
+     "row": 121,
+     "register": "43738",
+     "date": "٦ تشرين الثاني ١٨٦٥م",
+     "hebrewDate": "17 Heshvan 5626",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "إسحاق",
+     "groomSurname": "Aboud Hallaly",
+     "bride": "سارة",
+     "brideFather": "مناحيم",
+     "brideSurname": "Mandiba"
+    }
+   ],
+   "links": [
+    "bivas-marriage-aleppo-family",
+    "aboud-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "manobla-marriage-aleppo-family",
+   "name": "مانوبلا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Manobla",
+    "منوبلا"
+   ],
+   "rows": [
+    {
+     "source": "a-101",
+     "row": 123,
+     "register": "43738",
+     "date": "١ تموز ١٨٦٢م",
+     "hebrewDate": "3 Tamuz 5622",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "موشيه",
+     "groomSurname": "Abed el Aziz",
+     "bride": "راحيل",
+     "brideFather": "يعقوب",
+     "brideSurname": "Manobla"
+    },
+    {
+     "source": "n-1",
+     "row": 11,
+     "register": "43738",
+     "date": "١٢ أيار ١٨٦٣م",
+     "hebrewDate": "23 Iyar 5623",
+     "side": "bride",
+     "groom": "عوباديا",
+     "groomFather": "شالوم",
+     "groomSurname": "Nahem",
+     "bride": "صالحة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Manobla"
+    },
+    {
+     "source": "m-101",
+     "row": 142,
+     "register": "43738",
+     "date": "٢٨ شباط ١٨٦٧م",
+     "hebrewDate": "23 Adar I 5627",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "يعقوب",
+     "groomSurname": "Manobla",
+     "bride": "مرحبا",
+     "brideFather": "بنيامين",
+     "brideSurname": "Mizrahi"
+    }
+   ],
+   "links": [
+    "nahem-marriage-aleppo-family",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "marcus-marriage-aleppo-family",
+   "name": "ماركوس في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Marcus",
+    "ماركوس",
+    "مركوس"
+   ],
+   "rows": [
+    {
+     "source": "s-101",
+     "row": 116,
+     "register": "43739",
+     "date": "٣١ أيار ١٨٤٩م",
+     "hebrewDate": "10 Sivan 5609",
+     "side": "bride",
+     "groom": "يوم طوف",
+     "groomFather": "إسحاق",
+     "groomSurname": "Shalom",
+     "bride": "صالحة",
+     "brideFather": "مناحيم",
+     "brideSurname": "Marcus"
+    },
+    {
+     "source": "m-101",
+     "row": 131,
+     "register": "43738",
+     "date": "٨ تشرين الأول ١٨٦٢م",
+     "hebrewDate": "14 Tishrei 5623",
+     "side": "groom",
+     "groom": "يعقوب",
+     "groomFather": "يوسف",
+     "groomSurname": "Marcus",
+     "bride": "مزّال",
+     "brideFather": "شاؤول",
+     "brideSurname": "MeEli Hacohen"
+    },
+    {
+     "source": "m-201",
+     "row": 212,
+     "register": "43737",
+     "date": "٦ نيسان ١٨٧٩م",
+     "hebrewDate": "13 Nissan 5639",
+     "side": "groom",
+     "groom": "يعقوب",
+     "groomFather": "يوسف",
+     "groomSurname": "Marcus",
+     "bride": "رشا",
+     "brideFather": "داود",
+     "brideSurname": "Tawashi Halevi"
+    }
+   ],
+   "links": [
+    "shalom-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "masri-marriage-aleppo-family",
+   "name": "مصري في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Masri",
+    "Misrie",
+    "Misrieh",
+    "Missry",
+    "المصري",
+    "مصري"
+   ],
+   "rows": [
+    {
+     "source": "m-1",
+     "row": 10,
+     "register": "43739",
+     "date": "٥ تشرين الأول ١٨٤٨م",
+     "hebrewDate": "8 Tishrei 5609",
+     "side": "groom",
+     "groom": "شاؤول",
+     "groomFather": "إسحاق",
+     "groomSurname": "Masri",
+     "bride": "ألتون",
+     "brideFather": "Shabetai",
+     "brideSurname": "Abu Sin"
+    },
+    {
+     "source": "m-51",
+     "row": 74,
+     "register": "43739",
+     "date": "٢٠ آذار ١٨٤٩م",
+     "hebrewDate": "26 Adar 5609",
+     "side": "groom",
+     "groom": "رحاميم",
+     "groomFather": "إلياهو",
+     "groomSurname": "Masri",
+     "bride": "مرحبا",
+     "brideFather": "يشعيا",
+     "brideSurname": "Halabeh"
+    },
+    {
+     "source": "m-201",
+     "row": 203,
+     "register": "43737",
+     "date": "٦ نيسان ١٨٧٩م",
+     "hebrewDate": "13 Nissan 5639",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "يشعيا",
+     "groomSurname": "Masri",
+     "bride": "ساباتيا",
+     "brideFather": "رافائيل",
+     "brideSurname": "Shaul"
+    }
+   ],
+   "links": [
+    "abusin-marriage-aleppo-family",
+    "halabeh-marriage-aleppo-family",
+    "shaul-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "matalon-marriage-aleppo-family",
+   "name": "ماتالون",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Matalon",
+    "متالون"
+   ],
+   "rows": [
+    {
+     "source": "h-101",
+     "row": 129,
+     "register": "43738",
+     "date": "١٨ أيلول ١٨٦٣م",
+     "hebrewDate": "5 Tishrei 5624",
+     "side": "bride",
+     "groom": "عوباديا",
+     "groomFather": "إسحاق",
+     "groomSurname": "Harari",
+     "bride": "Lulu",
+     "brideFather": "شلومو",
+     "brideSurname": "Matalon"
+    },
+    {
+     "source": "a-101",
+     "row": 131,
+     "register": "43737",
+     "date": "٢٦ آذار ١٨٧٤م",
+     "hebrewDate": "8 Nissan 5634",
+     "side": "bride",
+     "groom": "مردخاي",
+     "groomFather": "إسحاق",
+     "groomSurname": "Antebi",
+     "bride": "رينا",
+     "brideFather": "شلومو",
+     "brideSurname": "Matalon"
+    }
+   ],
+   "links": [
+    "harari-aleppo-merchant-family",
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "matzliah-marriage-aleppo-family",
+   "name": "متسلياح",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Matzliah",
+    "متصلياح",
+    "Masliah"
+   ],
+   "rows": [
+    {
+     "source": "a-101",
+     "row": 132,
+     "register": "43738",
+     "date": "٢ أيلول ١٨٥٧م",
+     "hebrewDate": "13 Elul 5617",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "موشيه",
+     "groomSurname": "Avigdor",
+     "bride": "",
+     "brideFather": "داود",
+     "brideSurname": "Matzliah"
+    },
+    {
+     "source": "b-1",
+     "row": 31,
+     "register": "43738",
+     "date": "٢٤ آذار ١٨٦٣م",
+     "hebrewDate": "4 Nissan 5623",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "يعقوب",
+     "groomSurname": "Ben Yihye",
+     "bride": "سارة",
+     "brideFather": "داود",
+     "brideSurname": "Matzliah"
+    },
+    {
+     "source": "d-51",
+     "row": 64,
+     "register": "43738",
+     "date": "٣ نيسان ١٨٦٣م",
+     "hebrewDate": "14 Nissan 5623",
+     "side": "bride",
+     "groom": "شالوم",
+     "groomFather": "إسحاق",
+     "groomSurname": "Dayan",
+     "bride": "مزّال",
+     "brideFather": "داود",
+     "brideSurname": "Matzliah"
+    }
+   ],
+   "links": [
+    "avigdor-marriage-aleppo-family",
+    "dayan-aleppo-family"
+   ]
+  },
+  {
+   "id": "menashe-marriage-aleppo-family",
+   "name": "منشِه",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Menashe",
+    "مناشيه",
+    "منشّى"
+   ],
+   "rows": [
+    {
+     "source": "m-151",
+     "row": 192,
+     "register": "43738",
+     "date": "١٠ تشرين الأول ١٨٥٦م",
+     "hebrewDate": "11 Tishrei 5617",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "يعقوب",
+     "groomSurname": "Menashe",
+     "bride": "إستر",
+     "brideFather": "حلفون",
+     "brideSurname": "Shabbot Halevi"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "midamesek-marriage-aleppo-family",
+   "name": "مِدامِسِك",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Midamesek",
+    "مدامسك"
+   ],
+   "rows": [
+    {
+     "source": "a-101",
+     "row": 135,
+     "register": "43739",
+     "date": "٢٩ آذار ١٨٤٩م",
+     "hebrewDate": "6 Nissan 5609",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "يشعيا",
+     "groomSurname": "Alfia",
+     "bride": "سارة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Midamesek"
+    },
+    {
+     "source": "m-1",
+     "row": 1,
+     "register": "43738",
+     "date": "٧ كانون الأول ١٨٥٩م",
+     "hebrewDate": "11 Kislev 5620",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "رافائيل",
+     "groomSurname": "Midamesek",
+     "bride": "صالحة",
+     "brideFather": "عزرا",
+     "brideSurname": "Abadi"
+    },
+    {
+     "source": "h-101",
+     "row": 131,
+     "register": "43738",
+     "date": "٢٢ كانون الثاني ١٨٦٨م",
+     "hebrewDate": "27 Tevet 5628",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "يوم طوف",
+     "groomSurname": "Hafif Fenan",
+     "bride": "قمر",
+     "brideFather": "يعقوب",
+     "brideSurname": "Midamesek"
+    }
+   ],
+   "links": [
+    "alfia-marriage-aleppo-family",
+    "abadi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "mishan-marriage-aleppo-family",
+   "name": "ميشان",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Mishan",
+    "Mishaan",
+    "مِشعان"
+   ],
+   "rows": [
+    {
+     "source": "m-101",
+     "row": 140,
+     "register": "43739",
+     "date": "٢٣ كانون الثاني ١٨٥٠م",
+     "hebrewDate": "10 Shvat 5610",
+     "side": "bride",
+     "groom": "رحاميم",
+     "groomFather": "حيّا",
+     "groomSurname": "Mizrahi",
+     "bride": "",
+     "brideFather": "موشيه",
+     "brideSurname": "Mishan"
+    },
+    {
+     "source": "m-151",
+     "row": 171,
+     "register": "43738",
+     "date": "٦ كانون الثاني ١٨٥٧م",
+     "hebrewDate": "10 Tevet 5617",
+     "side": "groom",
+     "groom": "شاؤول",
+     "groomFather": "موشيه",
+     "groomSurname": "Mishan",
+     "bride": "حنّة",
+     "brideFather": "مئير",
+     "brideSurname": "Rawak Hacohen"
+    },
+    {
+     "source": "m-201",
+     "row": 221,
+     "register": "43737",
+     "date": "١٧ شباط ١٨٨٤م",
+     "hebrewDate": "21 Shvat 5644",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "--",
+     "groomSurname": "Mishan",
+     "bride": "ألتون",
+     "brideFather": "يهودا",
+     "brideSurname": ""
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "mishania-marriage-aleppo-family",
+   "name": "ميشانيّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Mishania",
+    "Mishaanieh",
+    "مشعانية"
+   ],
+   "rows": [
+    {
+     "source": "h-101",
+     "row": 139,
+     "register": "43738",
+     "date": "٧ تشرين الأول ١٨٥٦م",
+     "hebrewDate": "8 Tishrei 5617",
+     "side": "bride",
+     "groom": "فنحاس",
+     "groomFather": "فنحاس",
+     "groomSurname": "Halevi",
+     "bride": "إستر",
+     "brideFather": "أبراهام",
+     "brideSurname": "Mishania"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "mizreb-marriage-aleppo-family",
+   "name": "مزرب",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Mizreb",
+    "مِزرب"
+   ],
+   "rows": [
+    {
+     "source": "m-101",
+     "row": 105,
+     "register": "43737",
+     "date": "٢٣ آب ١٨٧٢م",
+     "hebrewDate": "19 Av 5632",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "عزرا",
+     "groomSurname": "Mizreb",
+     "bride": "سانيار",
+     "brideFather": "عزرا",
+     "brideSurname": "Koss"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "mizrahi-marriage-aleppo-family",
+   "name": "مزراحي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Mizrahi",
+    "Mizrahi Shriti",
+    "Mizrahi Shaab",
+    "مِزراحي"
+   ],
+   "rows": [
+    {
+     "source": "m-151",
+     "row": 162,
+     "register": "43739",
+     "date": "٢ آذار ١٨٤٩م",
+     "hebrewDate": "8 Adar 5609",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "إسحاق",
+     "groomSurname": "Mizrahi",
+     "bride": "إستر",
+     "brideFather": "رحاميم",
+     "brideSurname": "Mohadeb Halevi"
+    },
+    {
+     "source": "m-101",
+     "row": 140,
+     "register": "43739",
+     "date": "٢٣ كانون الثاني ١٨٥٠م",
+     "hebrewDate": "10 Shvat 5610",
+     "side": "groom",
+     "groom": "رحاميم",
+     "groomFather": "حيّا",
+     "groomSurname": "Mizrahi",
+     "bride": "",
+     "brideFather": "موشيه",
+     "brideSurname": "Mishan"
+    },
+    {
+     "source": "m-1",
+     "row": 28,
+     "register": "43737",
+     "date": "٢٥ حزيران ١٨٨٥م",
+     "hebrewDate": "12 Tamuz 5645",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "شالوم يعقوب",
+     "groomSurname": "Mizrahi",
+     "bride": "ريجينا",
+     "brideFather": "حاييم",
+     "brideSurname": "Ashkenazi"
+    }
+   ],
+   "links": [
+    "mishan-marriage-aleppo-family",
+    "ashkenazi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "molho-marriage-aleppo-family",
+   "name": "مولخو",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Molho",
+    "مولهو"
+   ],
+   "rows": [
+    {
+     "source": "m-201",
+     "row": 217,
+     "register": "43738",
+     "date": "١٧ أيلول ١٨٥٦م",
+     "hebrewDate": "17 Elul 5616",
+     "side": "groom",
+     "groom": "يعقوب",
+     "groomFather": "حاييم",
+     "groomSurname": "Molho",
+     "bride": "سانيار",
+     "brideFather": "حاييم",
+     "brideSurname": "Yaves"
+    },
+    {
+     "source": "m-101",
+     "row": 107,
+     "register": "43738",
+     "date": "١٣ أيلول ١٨٥٩م",
+     "hebrewDate": "14 Elul 5619",
+     "side": "groom",
+     "groom": "يهودا",
+     "groomFather": "أبراهام حاييم",
+     "groomSurname": "Molho",
+     "bride": "صالحة",
+     "brideFather": "إليعزر",
+     "brideSurname": "Labaton"
+    },
+    {
+     "source": "m-101",
+     "row": 126,
+     "register": "43738",
+     "date": "١٧ نيسان ١٨٦٧م",
+     "hebrewDate": "12 Nissan 5627",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "حاييم",
+     "groomSurname": "Molho",
+     "bride": "Reika",
+     "brideFather": "Saliah",
+     "brideSurname": "Masri"
+    }
+   ],
+   "links": [
+    "yaves-marriage-aleppo-family",
+    "labaton-aleppo-family",
+    "masri-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "morsia-marriage-aleppo-family",
+   "name": "مورسيّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Morsia",
+    "Morsiyyah",
+    "مرسيّة"
+   ],
+   "rows": [
+    {
+     "source": "m-1",
+     "row": 25,
+     "register": "43739",
+     "date": "٢٨ أيلول ١٨٤٩م",
+     "hebrewDate": "12 Tishrei 5610",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "أبراهام",
+     "groomSurname": "Morsia",
+     "bride": "حنّة",
+     "brideFather": "حلفون",
+     "brideSurname": "Antebi"
+    },
+    {
+     "source": "m-51",
+     "row": 59,
+     "register": "43738",
+     "date": "٧ كانون الأول ١٨٥٨م",
+     "hebrewDate": "30 Kislev 5619",
+     "side": "groom",
+     "groom": "داود",
+     "groomFather": "شموئيل",
+     "groomSurname": "Morsia",
+     "bride": "Tzipora",
+     "brideFather": "موشيه",
+     "brideSurname": "Gazla"
+    }
+   ],
+   "links": [
+    "ayntabi-aleppo-family-index",
+    "gazlia-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "mosseri-marriage-aleppo-family",
+   "name": "موصيري",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Mosseri",
+    "Moseiri",
+    "موسيري"
+   ],
+   "rows": [
+    {
+     "source": "h-151",
+     "row": 152,
+     "register": "43738",
+     "date": "٢٩ آذار ١٨٥٩م",
+     "hebrewDate": "23 Adar II 5619",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "أبراهام",
+     "groomSurname": "Hamui",
+     "bride": "إستر",
+     "brideFather": "إسحاق",
+     "brideSurname": "Mosseri"
+    },
+    {
+     "source": "m-51",
+     "row": 54,
+     "register": "43738",
+     "date": "٨ أيلول ١٨٦٣م",
+     "hebrewDate": "24 Elul 5623",
+     "side": "groom",
+     "groom": "يشوع",
+     "groomFather": "عزرا",
+     "groomSurname": "Mosseri",
+     "bride": "غراز",
+     "brideFather": "ميخائيل",
+     "brideSurname": "Dweck Hacohen"
+    },
+    {
+     "source": "m-151",
+     "row": 181,
+     "register": "43738",
+     "date": "٦ أيلول ١٨٧٧م",
+     "hebrewDate": "28 Elul 5637",
+     "side": "groom",
+     "groom": "شاؤول",
+     "groomFather": "عزرا",
+     "groomSurname": "Mosseri",
+     "bride": "راحيل",
+     "brideFather": "إسحاق",
+     "brideSurname": "Salem"
+    }
+   ],
+   "links": [
+    "hamui-marriage-aleppo-family",
+    "dueck-aleppo-merchant-family",
+    "salem-jewish-family-aleppo"
+   ]
+  },
+  {
+   "id": "moussafi-marriage-aleppo-family",
+   "name": "موسافي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Moussafi",
+    "مُصافي"
+   ],
+   "rows": [
+    {
+     "source": "m-201",
+     "row": 210,
+     "register": "43738",
+     "date": "٢٠ حزيران ١٨٥٦م",
+     "hebrewDate": "17 Sivan 5616",
+     "side": "groom",
+     "groom": "Yehoshua",
+     "groomFather": "حاييم",
+     "groomSurname": "Moussafi",
+     "bride": "مزّال",
+     "brideFather": "عزرا رافائيل حاييم",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "m-51",
+     "row": 55,
+     "register": "43738",
+     "date": "١٥ كانون الأول ١٨٦٣م",
+     "hebrewDate": "5 Tevet 5624",
+     "side": "groom",
+     "groom": "Yehoshua حاييم يوسف",
+     "groomFather": "حاييم",
+     "groomSurname": "Moussafi",
+     "bride": "Kachun",
+     "brideFather": "إلياهو",
+     "brideSurname": "Dweck Hacohen"
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "dueck-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "naftali-marriage-aleppo-family",
+   "name": "نفتالي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Naftali",
+    "نفتلي"
+   ],
+   "rows": [
+    {
+     "source": "a-151",
+     "row": 159,
+     "register": "43738",
+     "date": "٢٥ آذار ١٨٥٦م",
+     "hebrewDate": "18 Adar II 5616",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "يعقوب",
+     "groomSurname": "Attar",
+     "bride": "نِحاما",
+     "brideFather": "شاؤول",
+     "brideSurname": "Naftali"
+    },
+    {
+     "source": "s-101",
+     "row": 150,
+     "register": "43738",
+     "date": "٢٤ آذار ١٨٥٨م",
+     "hebrewDate": "9 Nissan 5618",
+     "side": "bride",
+     "groom": "يحزقيل",
+     "groomFather": "داود",
+     "groomSurname": "Swed Salama",
+     "bride": "راحيل",
+     "brideFather": "شاؤول",
+     "brideSurname": "Naftali"
+    },
+    {
+     "source": "a-151",
+     "row": 157,
+     "register": "43738",
+     "date": "٢٦ شباط ١٨٦٧م",
+     "hebrewDate": "21 Adar I 5627",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "رحاميم",
+     "groomSurname": "Abadi Dahab",
+     "bride": "راحيل",
+     "brideFather": "شاؤول",
+     "brideSurname": "Naftali"
+    }
+   ],
+   "links": [
+    "attar-marriage-aleppo-family",
+    "abadi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "nahem-marriage-aleppo-family",
+   "name": "ناحِم",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Nahem",
+    "ناهم"
+   ],
+   "rows": [
+    {
+     "source": "n-1",
+     "row": 11,
+     "register": "43738",
+     "date": "١٢ أيار ١٨٦٣م",
+     "hebrewDate": "23 Iyar 5623",
+     "side": "groom",
+     "groom": "عوباديا",
+     "groomFather": "شالوم",
+     "groomSurname": "Nahem",
+     "bride": "صالحة",
+     "brideFather": "يعقوب",
+     "brideSurname": "Manobla"
+    },
+    {
+     "source": "d-51",
+     "row": 77,
+     "register": "43737",
+     "date": "٧ نيسان ١٨٧٩م",
+     "hebrewDate": "14 Nissan 5639",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "M.",
+     "groomSurname": "Dayan",
+     "bride": "راحيل",
+     "brideFather": "ميخائيل",
+     "brideSurname": "Nahem"
+    }
+   ],
+   "links": [
+    "manobla-marriage-aleppo-family",
+    "dayan-aleppo-family"
+   ]
+  },
+  {
+   "id": "nehmad-marriage-aleppo-family",
+   "name": "نحماد",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Nehmad",
+    "Nahmad",
+    "نِحماد"
+   ],
+   "rows": [
+    {
+     "source": "n-1",
+     "row": 9,
+     "register": "43739",
+     "date": "٩ آذار ١٨٤٩م",
+     "hebrewDate": "15 Adar 5609",
+     "side": "groom",
+     "groom": "شلومو",
+     "groomFather": "هارون",
+     "groomSurname": "Nehmad",
+     "bride": "Rinna",
+     "brideFather": "أبراهام",
+     "brideSurname": "Haluf Hacohen"
+    },
+    {
+     "source": "b-1",
+     "row": 37,
+     "register": "43738",
+     "date": "٢٥ أيلول ١٨٥٥م",
+     "hebrewDate": "13 Tishrei 5616",
+     "side": "bride",
+     "groom": "يوم طوف",
+     "groomFather": "هارون",
+     "groomSurname": "Bendayan",
+     "bride": "صالحة",
+     "brideFather": "عزرا",
+     "brideSurname": "Nehmad"
+    },
+    {
+     "source": "a-151",
+     "row": 162,
+     "register": "43737",
+     "date": "١٣ أيلول ١٨٨٧م",
+     "hebrewDate": "24 Elul 5647",
+     "side": "bride",
+     "groom": "شاؤول",
+     "groomFather": "موشيه",
+     "groomSurname": "Antebi Antoki",
+     "bride": "Nizha",
+     "brideFather": "عزرا",
+     "brideSurname": "Nehmad"
+    }
+   ],
+   "links": [
+    "bendayan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "roffe-marriage-aleppo-family",
+   "name": "روفيه",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Roffe",
+    "روفِه",
+    "Rofe"
+   ],
+   "rows": [
+    {
+     "source": "r-1",
+     "row": 16,
+     "register": "43739",
+     "date": "٢٢ أيار ١٨٥٠م",
+     "hebrewDate": "11 Sivan 5610",
+     "side": "groom",
+     "groom": "شمعون",
+     "groomFather": "يشوع",
+     "groomSurname": "Roffe",
+     "bride": "سِمحا",
+     "brideFather": "عزرا",
+     "brideSurname": "Salem"
+    },
+    {
+     "source": "r-1",
+     "row": 20,
+     "register": "43738",
+     "date": "٦ آذار ١٨٥٩م",
+     "hebrewDate": "30 Adar I 5619",
+     "side": "groom",
+     "groom": "مئير",
+     "groomFather": "أبراهام",
+     "groomSurname": "Roffe",
+     "bride": "غراز",
+     "brideFather": "إسحاق",
+     "brideSurname": "Shaul"
+    },
+    {
+     "source": "r-1",
+     "row": 19,
+     "register": "43737",
+     "date": "١٦ تموز ١٨٧٢م",
+     "hebrewDate": "10 Tamuz 5632",
+     "side": "groom",
+     "groom": "Yishaya",
+     "groomFather": "إلياهو",
+     "groomSurname": "Roffe",
+     "bride": "راحيل",
+     "brideFather": "يوم طوف",
+     "brideSurname": "Shamah Halevi"
+    }
+   ],
+   "links": [
+    "salem-jewish-family-aleppo",
+    "shaul-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "roza-marriage-aleppo-family",
+   "name": "روزا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Roza",
+    "روزة"
+   ],
+   "rows": [
+    {
+     "source": "r-1",
+     "row": 10,
+     "register": "43738",
+     "date": "٤ أيلول ١٨٦٠م",
+     "hebrewDate": "17 Elul 5620",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "عزرا",
+     "groomSurname": "Roza",
+     "bride": "سارة",
+     "brideFather": "أبراهام",
+     "brideSurname": "Esses"
+    },
+    {
+     "source": "r-1",
+     "row": 21,
+     "register": "43738",
+     "date": "١٩ نيسان ١٨٦٤م",
+     "hebrewDate": "13 Nissan 5624",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "يشعيا",
+     "groomSurname": "Roza",
+     "bride": "سِمحا",
+     "brideFather": "إسحاق",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "r-1",
+     "row": 15,
+     "register": "43738",
+     "date": "٢٠ حزيران ١٨٦٥م",
+     "hebrewDate": "26 Sivan 5625",
+     "side": "groom",
+     "groom": "حبيب",
+     "groomFather": "عزرا",
+     "groomSurname": "Roza",
+     "bride": "إستر",
+     "brideFather": "إسحاق",
+     "brideSurname": "Mizrahi Garzi"
+    }
+   ],
+   "links": [
+    "esses-marriage-aleppo-family",
+    "sitton-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "sabbagh-marriage-aleppo-family",
+   "name": "صبّاغ في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Sabbagh",
+    "الصبّاغ",
+    "صباغ"
+   ],
+   "rows": [
+    {
+     "source": "s-51",
+     "row": 94,
+     "register": "43738",
+     "date": "٢٣ كانون الثاني ١٨٦١م",
+     "hebrewDate": "12 Shvat 5621",
+     "side": "groom",
+     "groom": "هارون",
+     "groomFather": "إلياهو",
+     "groomSurname": "Sabbagh",
+     "bride": "مرحبا",
+     "brideFather": "نسيم",
+     "brideSurname": "Jamus"
+    }
+   ],
+   "links": [
+    "jamus-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "safdeye-marriage-aleppo-family",
+   "name": "صفديّة",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Safdeye",
+    "Safdie",
+    "صفدية"
+   ],
+   "rows": [
+    {
+     "source": "s-151",
+     "row": 159,
+     "register": "43739",
+     "date": "٢٦ كانون الأول ١٨٤٩م",
+     "hebrewDate": "11 Tevet 5610",
+     "side": "bride",
+     "groom": "يهودا",
+     "groomFather": "Seadia",
+     "groomSurname": "Sultan",
+     "bride": "سِمحا",
+     "brideFather": "يوسف",
+     "brideSurname": "Safdeye"
+    },
+    {
+     "source": "s-151",
+     "row": 160,
+     "register": "43738",
+     "date": "١١ أيلول ١٨٥٥م",
+     "hebrewDate": "28 Elul 5615",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "يوم طوف",
+     "groomSurname": "Safdeye",
+     "bride": "مزّال",
+     "brideFather": "داود",
+     "brideSurname": "Salem"
+    },
+    {
+     "source": "s-101",
+     "row": 101,
+     "register": "43738",
+     "date": "٦ أيلول ١٨٧٧م",
+     "hebrewDate": "28 Elul 5637",
+     "side": "groom",
+     "groom": "رافائيل",
+     "groomFather": "أبراهام",
+     "groomSurname": "Safdeye",
+     "bride": "",
+     "brideFather": "إلياهو",
+     "brideSurname": "Khawaja"
+    }
+   ],
+   "links": [
+    "sultan-marriage-aleppo-family",
+    "salem-jewish-family-aleppo"
+   ]
+  },
+  {
+   "id": "sani-marriage-aleppo-family",
+   "name": "ساني",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Sani",
+    "صاني"
+   ],
+   "rows": [
+    {
+     "source": "s-151",
+     "row": 166,
+     "register": "43739",
+     "date": "١١ نيسان ١٨٤٩م",
+     "hebrewDate": "19 Nissan 5609",
+     "side": "bride",
+     "groom": "شالوم",
+     "groomFather": "حاييم",
+     "groomSurname": "Salem",
+     "bride": "سارة",
+     "brideFather": "Kohav",
+     "brideSurname": "Sani"
+    },
+    {
+     "source": "s-1",
+     "row": 42,
+     "register": "43738",
+     "date": "٦ نيسان ١٨٦٠م",
+     "hebrewDate": "14 Nissan 5620",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "كوخاف",
+     "groomSurname": "Sani",
+     "bride": "إستر",
+     "brideFather": "إلياهو",
+     "brideSurname": "Bonia"
+    }
+   ],
+   "links": [
+    "salem-jewish-family-aleppo"
+   ]
+  },
+  {
+   "id": "sardell-marriage-aleppo-family",
+   "name": "سردل",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Sardell",
+    "Sardal",
+    "ساردل"
+   ],
+   "rows": [
+    {
+     "source": "s-151",
+     "row": 167,
+     "register": "43738",
+     "date": "٢١ أيلول ١٨٧٧م",
+     "hebrewDate": "14 Tishrei 5638",
+     "side": "bride",
+     "groom": "يعقوب إلياهو",
+     "groomFather": "",
+     "groomSurname": "Sardell",
+     "bride": "إستر",
+     "brideFather": "عزرا",
+     "brideSurname": "Sardell"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "sayegh-marriage-aleppo-family",
+   "name": "صايغ في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Sayegh",
+    "صايغ",
+    "الصايغ",
+    "صائغ"
+   ],
+   "rows": [
+    {
+     "source": "s-1",
+     "row": 44,
+     "register": "43739",
+     "date": "٣٠ كانون الثاني ١٨٤٩م",
+     "hebrewDate": "7 Shvat 5609",
+     "side": "groom",
+     "groom": "شموئيل",
+     "groomFather": "مردخاي",
+     "groomSurname": "Sayegh",
+     "bride": "مريم",
+     "brideFather": "يهودا",
+     "brideSurname": "Chara"
+    },
+    {
+     "source": "s-101",
+     "row": 138,
+     "register": "43738",
+     "date": "٢٥ آذار ١٨٥٦م",
+     "hebrewDate": "18 Adar II 5616",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "شموئيل",
+     "groomSurname": "Sayegh",
+     "bride": "خاتون",
+     "brideFather": "بنيامين",
+     "brideSurname": "Mizrahi"
+    },
+    {
+     "source": "s-151",
+     "row": 188,
+     "register": "43738",
+     "date": "١٤ أيلول ١٨٧٧م",
+     "hebrewDate": "7 Tishrei 5638",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "كوخاف",
+     "groomSurname": "Sayegh",
+     "bride": "صالحة",
+     "brideFather": "جبرائيل عوباديا",
+     "brideSurname": "Shamah"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family",
+    "shamah-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "seadia-marriage-aleppo-family",
+   "name": "سعديا",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Seadia",
+    "Saadiah",
+    "سعدية"
+   ],
+   "rows": [
+    {
+     "source": "s-51",
+     "row": 53,
+     "register": "43738",
+     "date": "٣٠ نيسان ١٨٥٨م",
+     "hebrewDate": "16 Iyar 5618",
+     "side": "groom",
+     "groom": "شاؤول",
+     "groomFather": "إسحاق Shameh",
+     "groomSurname": "Seadia",
+     "bride": "حنّة",
+     "brideFather": "يوسف",
+     "brideSurname": "Dweck Hacohen"
+    }
+   ],
+   "links": [
+    "dueck-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "shabbot-marriage-aleppo-family",
+   "name": "شبّوت",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Shabbot",
+    "شبوت"
+   ],
+   "rows": [
+    {
+     "source": "s-151",
+     "row": 163,
+     "register": "43739",
+     "date": "١٣ آذار ١٨٤٩م",
+     "hebrewDate": "19 Adar 5609",
+     "side": "groom",
+     "groom": "داود",
+     "groomFather": "يهودا",
+     "groomSurname": "Shabbot",
+     "bride": "مينيا",
+     "brideFather": "فنحاس",
+     "brideSurname": "Salem"
+    },
+    {
+     "source": "s-201",
+     "row": 210,
+     "register": "43739",
+     "date": "٢٤ كانون الأول ١٨٤٩م",
+     "hebrewDate": "9 Tevet 5610",
+     "side": "groom",
+     "groom": "إلياهو",
+     "groomFather": "موشيه",
+     "groomSurname": "Shabbot",
+     "bride": "ستي",
+     "brideFather": "موشيه",
+     "brideSurname": "Shrem"
+    }
+   ],
+   "links": [
+    "salem-jewish-family-aleppo",
+    "shrem-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "shacalo-marriage-aleppo-family",
+   "name": "شقّالو",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Shacalo",
+    "Shaalo",
+    "Shaqalo",
+    "شقالو"
+   ],
+   "rows": [
+    {
+     "source": "a-151",
+     "row": 177,
+     "register": "43738",
+     "date": "١١ تشرين الأول ١٨٥٩م",
+     "hebrewDate": "13 Tishrei 5620",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "عزرا",
+     "groomSurname": "Aini Halevi",
+     "bride": "إستر",
+     "brideFather": "يوم طوف",
+     "brideSurname": "Shacalo"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "shameh-marriage-aleppo-family",
+   "name": "شامِه",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Shameh",
+    "شامه"
+   ],
+   "rows": [
+    {
+     "source": "m-201",
+     "row": 201,
+     "register": "43739",
+     "date": "١٢ كانون الأول ١٨٤٩م",
+     "hebrewDate": "27 Kislev 5610",
+     "side": "bride",
+     "groom": "هارون",
+     "groomFather": "يعقوب",
+     "groomSurname": "Misrie",
+     "bride": "غراز",
+     "brideFather": "إسحاق",
+     "brideSurname": "Shameh"
+    },
+    {
+     "source": "s-201",
+     "row": 201,
+     "register": "43738",
+     "date": "٢٢ آب ١٨٦١م",
+     "hebrewDate": "16 Elul 5621",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "إسحاق",
+     "groomSurname": "Shamah Halevi",
+     "bride": "صالحة",
+     "brideFather": "أبراهام",
+     "brideSurname": "Shameh"
+    },
+    {
+     "source": "e-1",
+     "row": 25,
+     "register": "43737",
+     "date": "٧ نيسان ١٨٧٣م",
+     "hebrewDate": "10 Nissan 5633",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "شموئيل",
+     "groomSurname": "Elli Hacohen",
+     "bride": "غراز",
+     "brideFather": "جبرائيل",
+     "brideSurname": "Shameh"
+    }
+   ],
+   "links": [
+    "masri-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "shaul-marriage-aleppo-family",
+   "name": "شاؤول",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Shaul",
+    "شاول"
+   ],
+   "rows": [
+    {
+     "source": "h-151",
+     "row": 182,
+     "register": "43738",
+     "date": "٢٤ تشرين الثاني ١٨٥٧م",
+     "hebrewDate": "7 Kislev 5618",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "يهودا",
+     "groomSurname": "Hamui",
+     "bride": "Rivka",
+     "brideFather": "يشعيا",
+     "brideSurname": "Shaul"
+    },
+    {
+     "source": "r-1",
+     "row": 20,
+     "register": "43738",
+     "date": "٦ آذار ١٨٥٩م",
+     "hebrewDate": "30 Adar I 5619",
+     "side": "bride",
+     "groom": "مئير",
+     "groomFather": "أبراهام",
+     "groomSurname": "Roffe",
+     "bride": "غراز",
+     "brideFather": "إسحاق",
+     "brideSurname": "Shaul"
+    },
+    {
+     "source": "k-1",
+     "row": 28,
+     "register": "43737",
+     "date": "١٦ حزيران ١٨٨٥م",
+     "hebrewDate": "3 Tamuz 5645",
+     "side": "bride",
+     "groom": "Seadia",
+     "groomFather": "أبراهام",
+     "groomSurname": "Koss Hacohen",
+     "bride": "",
+     "brideFather": "يوسف",
+     "brideSurname": "Shaul"
+    }
+   ],
+   "links": [
+    "hamui-marriage-aleppo-family",
+    "roffe-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "shrem-marriage-aleppo-family",
+   "name": "شريم",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Shrem",
+    "شْريم",
+    "Chrem"
+   ],
+   "rows": [
+    {
+     "source": "s-201",
+     "row": 210,
+     "register": "43739",
+     "date": "٢٤ كانون الأول ١٨٤٩م",
+     "hebrewDate": "9 Tevet 5610",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "موشيه",
+     "groomSurname": "Shabbot",
+     "bride": "ستي",
+     "brideFather": "موشيه",
+     "brideSurname": "Shrem"
+    },
+    {
+     "source": "c-1",
+     "row": 21,
+     "register": "43738",
+     "date": "٥ كانون الأول ١٨٥٦م",
+     "hebrewDate": "8 Kislev 5617",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "مناحيم",
+     "groomSurname": "Choueka Daya",
+     "bride": "روشا",
+     "brideFather": "شاؤول",
+     "brideSurname": "Shrem"
+    },
+    {
+     "source": "s-1",
+     "row": 8,
+     "register": "43737",
+     "date": "٦ نيسان ١٨٧٩م",
+     "hebrewDate": "13 Nissan 5639",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "يوسف",
+     "groomSurname": "Shrem",
+     "bride": "إستر",
+     "brideFather": "حلفون",
+     "brideSurname": "Aboud Sohra"
+    }
+   ],
+   "links": [
+    "shabbot-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "sushi-marriage-aleppo-family",
+   "name": "سوسي في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Sushi",
+    "سوسي",
+    "Soussi"
+   ],
+   "rows": [
+    {
+     "source": "s-201",
+     "row": 222,
+     "register": "43738",
+     "date": "٢٢ أيلول ١٨٥٨م",
+     "hebrewDate": "14 Tishrei 5619",
+     "side": "bride",
+     "groom": "داود",
+     "groomFather": "إسحاق",
+     "groomSurname": "Shrem",
+     "bride": "راحيل",
+     "brideFather": "رحاميم",
+     "brideSurname": "Sushi"
+    },
+    {
+     "source": "s-201",
+     "row": 221,
+     "register": "43738",
+     "date": "١ شباط ١٨٦٠م",
+     "hebrewDate": "8 Shvat 5620",
+     "side": "bride",
+     "groom": "داود",
+     "groomFather": "أبراهام",
+     "groomSurname": "Shalom",
+     "bride": "سنبل",
+     "brideFather": "رحاميم",
+     "brideSurname": "Sushi"
+    },
+    {
+     "source": "h-151",
+     "row": 186,
+     "register": "43738",
+     "date": "٢٠ آذار ١٨٦٦م",
+     "hebrewDate": "4 Nissan 5626",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "أبراهام",
+     "groomSurname": "Hamui",
+     "bride": "Hadaha",
+     "brideFather": "عزرا",
+     "brideSurname": "Sushi"
+    }
+   ],
+   "links": [
+    "shrem-marriage-aleppo-family",
+    "shalom-aleppo-merchant-family",
+    "hamui-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "sultan-marriage-aleppo-family",
+   "name": "سلطان في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Sultan",
+    "سلطان",
+    "السلطان"
+   ],
+   "rows": [
+    {
+     "source": "s-201",
+     "row": 220,
+     "register": "43739",
+     "date": "١٤ شباط ١٨٤٩م",
+     "hebrewDate": "22 Shvat 5609",
+     "side": "groom",
+     "groom": "يهودا",
+     "groomFather": "Seadia",
+     "groomSurname": "Sultan",
+     "bride": "غراز",
+     "brideFather": "عوباديا",
+     "brideSurname": "Sultana"
+    },
+    {
+     "source": "s-101",
+     "row": 127,
+     "register": "43738",
+     "date": "١٠ أيار ١٨٦٠م",
+     "hebrewDate": "18 Iyar 5620",
+     "side": "groom",
+     "groom": "إسحاق Maatuk",
+     "groomFather": "رحاميم",
+     "groomSurname": "Sultan",
+     "bride": "Lulu",
+     "brideFather": "إسحاق",
+     "brideSurname": "Masri Hemsani"
+    },
+    {
+     "source": "s-101",
+     "row": 149,
+     "register": "43738",
+     "date": "١٢ كانون الأول ١٨٦٦م",
+     "hebrewDate": "4 Tevet 5627",
+     "side": "groom",
+     "groom": "شاؤول",
+     "groomFather": "يهودا",
+     "groomSurname": "Sultan",
+     "bride": "سارة",
+     "brideFather": "",
+     "brideSurname": "Mohadeb Halevi"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "swed-marriage-aleppo-family",
+   "name": "سويد في سجلات الزيجات",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Swed",
+    "سويد",
+    "Sweid"
+   ],
+   "rows": [
+    {
+     "source": "s-1",
+     "row": 28,
+     "register": "43739",
+     "date": "٢٨ أيلول ١٨٤٩م",
+     "hebrewDate": "12 Tishrei 5610",
+     "side": "groom",
+     "groom": "رافائيل",
+     "groomFather": "يوسف",
+     "groomSurname": "Swed",
+     "bride": "راحيل",
+     "brideFather": "إسحاق",
+     "brideSurname": "Azvan"
+    },
+    {
+     "source": "s-101",
+     "row": 126,
+     "register": "43738",
+     "date": "١ نيسان ١٨٥٧م",
+     "hebrewDate": "7 Nissan 5617",
+     "side": "groom",
+     "groom": "نسيم",
+     "groomFather": "يوسف",
+     "groomSurname": "Swed",
+     "bride": "مزّال",
+     "brideFather": "نسيم",
+     "brideSurname": "Masri"
+    },
+    {
+     "source": "b-51",
+     "row": 51,
+     "register": "43737",
+     "date": "٢٨ آذار ١٨٧٩م",
+     "hebrewDate": "4 Nissan 5639",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "أبراهام",
+     "groomSurname": "Bendayan",
+     "bride": "صالحة",
+     "brideFather": "M.",
+     "brideSurname": "Swed"
+    }
+   ],
+   "links": [
+    "masri-marriage-aleppo-family",
+    "bendayan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "yakar-marriage-aleppo-family",
+   "name": "ياكار",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Yakar",
+    "يقار"
+   ],
+   "rows": [
+    {
+     "source": "a-151",
+     "row": 195,
+     "register": "43737",
+     "date": "١٧ شباط ١٨٨٧م",
+     "hebrewDate": "23 Shvat 5647",
+     "side": "bride",
+     "groom": "مردخاي",
+     "groomFather": "يوسف",
+     "groomSurname": "Ashkenazi Beeri",
+     "bride": "أورو",
+     "brideFather": "إسحاق",
+     "brideSurname": "Yakar"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "yarhi-marriage-aleppo-family",
+   "name": "يَرحي",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Yarhi",
+    "يرحي"
+   ],
+   "rows": [
+    {
+     "source": "a-151",
+     "row": 196,
+     "register": "43738",
+     "date": "٣ تشرين الأول ١٨٥٦م",
+     "hebrewDate": "4 Tishrei 5617",
+     "side": "bride",
+     "groom": "",
+     "groomFather": "موشيه",
+     "groomSurname": "Abed el Aziz",
+     "bride": "إستر",
+     "brideFather": "نسيم",
+     "brideSurname": "Yarhi"
+    },
+    {
+     "source": "j-1",
+     "row": 10,
+     "register": "43738",
+     "date": "١٥ حزيران ١٨٦٤م",
+     "hebrewDate": "11 Sivan 5624",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "إلياهو",
+     "groomSurname": "Jemal",
+     "bride": "سارة",
+     "brideFather": "يهودا",
+     "brideSurname": "Yarhi"
+    },
+    {
+     "source": "m-201",
+     "row": 215,
+     "register": "43737",
+     "date": "٢٦ حزيران ١٨٨٤م",
+     "hebrewDate": "3 Tamuz 5644",
+     "side": "bride",
+     "groom": "منشِه",
+     "groomFather": "رحاميم",
+     "groomSurname": "Mizrahi",
+     "bride": "",
+     "brideFather": "عزرا",
+     "brideSurname": "Yarhi"
+    }
+   ],
+   "links": [
+    "jemal-marriage-aleppo-family",
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "yaves-marriage-aleppo-family",
+   "name": "يافِس",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Yaves",
+    "يابِس"
+   ],
+   "rows": [
+    {
+     "source": "c-1",
+     "row": 26,
+     "register": "43738",
+     "date": "١٤ كانون الأول ١٨٥٥م",
+     "hebrewDate": "5 Tevet 5616",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "موشيه",
+     "groomSurname": "Cattan",
+     "bride": "",
+     "brideFather": "حاييم",
+     "brideSurname": "Yaves"
+    },
+    {
+     "source": "m-201",
+     "row": 217,
+     "register": "43738",
+     "date": "١٧ أيلول ١٨٥٦م",
+     "hebrewDate": "17 Elul 5616",
+     "side": "bride",
+     "groom": "يعقوب",
+     "groomFather": "حاييم",
+     "groomSurname": "Molho",
+     "bride": "سانيار",
+     "brideFather": "حاييم",
+     "brideSurname": "Yaves"
+    },
+    {
+     "source": "h-151",
+     "row": 199,
+     "register": "43738",
+     "date": "١٤ نيسان ١٨٦٧م",
+     "hebrewDate": "9 Nissan 5627",
+     "side": "bride",
+     "groom": "جبرائيل",
+     "groomFather": "Jamil",
+     "groomSurname": "Hacohen",
+     "bride": "صالحة",
+     "brideFather": "حاييم",
+     "brideSurname": "Yaves"
+    }
+   ],
+   "links": [
+    "cattan-marriage-aleppo-family",
+    "molho-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "yedid-marriage-aleppo-family",
+   "name": "يديد",
+   "new": true,
+   "earlier": false,
+   "aliases": [
+    "Yedid",
+    "Yedid Halevi",
+    "يَديد"
+   ],
+   "rows": [
+    {
+     "source": "y-1",
+     "row": 10,
+     "register": "43738",
+     "date": "١٧ كانون الأول ١٨٥٦م",
+     "hebrewDate": "20 Kislev 5617",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "إلياهو",
+     "groomSurname": "Yedid",
+     "bride": "ليئا",
+     "brideFather": "يسرائيل",
+     "brideSurname": "Misrieh"
+    },
+    {
+     "source": "y-1",
+     "row": 1,
+     "register": "43737",
+     "date": "٣٠ أيلول ١٨٧٢م",
+     "hebrewDate": "27 Elul 5632",
+     "side": "groom",
+     "groom": "موشيه",
+     "groomFather": "إسحاق",
+     "groomSurname": "Yedid",
+     "bride": "صالحة",
+     "brideFather": "هارون",
+     "brideSurname": "Amon"
+    }
+   ],
+   "links": [
+    "masri-marriage-aleppo-family",
+    "amon-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "ades-aleppo-merchant-family",
+   "name": "عدس",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Ades"
+   ],
+   "rows": [
+    {
+     "source": "a-151",
+     "row": 163,
+     "register": "43738",
+     "date": "١٩ حزيران ١٨٥٦م",
+     "hebrewDate": "16 Sivan 5616",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "أبراهام",
+     "groomSurname": "Ades",
+     "bride": "راحيل",
+     "brideFather": "إلياهو",
+     "brideSurname": "Nissim"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "altaras-aleppo-merchant-family",
+   "name": "ألطراس",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Altaras"
+   ],
+   "rows": [
+    {
+     "source": "a-1",
+     "row": 8,
+     "register": "43738",
+     "date": "٢٥ أيار ١٨٥٨م",
+     "hebrewDate": "12 Sivan 5618",
+     "side": "groom",
+     "groom": "رافائيل",
+     "groomFather": "داود",
+     "groomSurname": "Altaras",
+     "bride": "بوليسا",
+     "brideFather": "موشيه",
+     "brideSurname": "Aboulafia"
+    },
+    {
+     "source": "a-1",
+     "row": 50,
+     "register": "43738",
+     "date": "١٨ آذار ١٨٦٤م",
+     "hebrewDate": "10 Adar II 5624",
+     "side": "groom",
+     "groom": "هلّيل",
+     "groomFather": "عزرا",
+     "groomSurname": "Altaras",
+     "bride": "صالحة",
+     "brideFather": "أبراهام",
+     "brideSurname": "Betesh Halevi"
+    }
+   ],
+   "links": [
+    "aboualafia-marriage-aleppo-family",
+    "batis-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "ayntabi-aleppo-family-index",
+   "name": "العينتابي",
+   "new": false,
+   "earlier": false,
+   "aliases": [
+    "Antebi",
+    "Antebi Kazez",
+    "Antebi-Hashamash"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 85,
+     "register": "43739",
+     "date": "١٤ كانون الثاني ١٨٤٩م",
+     "hebrewDate": "20 Tevet 5609",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "نسيم",
+     "groomSurname": "Antebi",
+     "bride": "قمر",
+     "brideFather": "إسحاق",
+     "brideSurname": "Halabeh"
+    },
+    {
+     "source": "a-1",
+     "row": 29,
+     "register": "43739",
+     "date": "٢٧ كانون الثاني ١٨٥٠م",
+     "hebrewDate": "14 Shvat 5610",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "شاؤول",
+     "groomSurname": "Ashkenazi",
+     "bride": "رينا",
+     "brideFather": "هارون",
+     "brideSurname": "Antebi"
+    },
+    {
+     "source": "a-101",
+     "row": 119,
+     "register": "43737",
+     "date": "٩ تموز ١٨٨٥م",
+     "hebrewDate": "26 Tamuz 5645",
+     "side": "groom",
+     "groom": "حلفون",
+     "groomFather": "شالوم",
+     "groomSurname": "Antebi",
+     "bride": "إستر",
+     "brideFather": "نسيم",
+     "brideSurname": "Maaravi"
+    }
+   ],
+   "links": [
+    "halabeh-marriage-aleppo-family",
+    "ashkenazi-marriage-aleppo-family",
+    "maaravi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "attia-aleppo-merchant-family",
+   "name": "عطية",
+   "new": false,
+   "earlier": false,
+   "aliases": [
+    "Attia"
+   ],
+   "rows": [
+    {
+     "source": "d-1",
+     "row": 7,
+     "register": "43739",
+     "date": "٦ نيسان ١٨٤٩م",
+     "hebrewDate": "14 Nissan 5609",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "يوم طوف",
+     "groomSurname": "Dweck Hacohen",
+     "bride": "سلطانة",
+     "brideFather": "عزرا",
+     "brideSurname": "Attia"
+    },
+    {
+     "source": "a-151",
+     "row": 187,
+     "register": "43738",
+     "date": "٢٦ آب ١٨٥٧م",
+     "hebrewDate": "6 Elul 5617",
+     "side": "groom",
+     "groom": "Yishaya",
+     "groomFather": "إسحاق",
+     "groomSurname": "Attia",
+     "bride": "سارة",
+     "brideFather": "حلفون",
+     "brideSurname": "Shrem"
+    },
+    {
+     "source": "a-1",
+     "row": 32,
+     "register": "43737",
+     "date": "٣٠ آب ١٨٨٧م",
+     "hebrewDate": "10 Elul 5647",
+     "side": "groom",
+     "groom": "عزرا",
+     "groomFather": "حلفون",
+     "groomSurname": "Attia",
+     "bride": "Nizha",
+     "brideFather": "يوسف",
+     "brideSurname": "Antebi Tabush"
+    }
+   ],
+   "links": [
+    "dueck-aleppo-merchant-family",
+    "shrem-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "batis-aleppo-merchant-family",
+   "name": "باتيس",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Betesh",
+    "Betesh Halevi",
+    "Betessh Halevi",
+    "Btesh",
+    "Ptesh",
+    "بتيش"
+   ],
+   "rows": [
+    {
+     "source": "s-1",
+     "row": 40,
+     "register": "43738",
+     "date": "١٥ شباط ١٨٥٩م",
+     "hebrewDate": "11 Adar I 5619",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "يوسف",
+     "groomSurname": "Shamah Halevi",
+     "bride": "غراز",
+     "brideFather": "أبراهام",
+     "brideSurname": "Betesh Halevi"
+    },
+    {
+     "source": "b-1",
+     "row": 20,
+     "register": "43738",
+     "date": "٦ نيسان ١٨٦٠م",
+     "hebrewDate": "14 Nissan 5620",
+     "side": "groom",
+     "groom": "Tsion",
+     "groomFather": "شاؤول",
+     "groomSurname": "Betesh",
+     "bride": "راحيل",
+     "brideFather": "إسحاق",
+     "brideSurname": "Hallaly"
+    },
+    {
+     "source": "b-1",
+     "row": 14,
+     "register": "43737",
+     "date": "٧ آذار ١٨٧٣م",
+     "hebrewDate": "8 Adar 5633",
+     "side": "groom",
+     "groom": "حاييم",
+     "groomFather": "أبراهام صدقة",
+     "groomSurname": "Betessh Halevi",
+     "bride": "رشا",
+     "brideFather": "مئير",
+     "brideSurname": "Farage"
+    }
+   ],
+   "links": [
+    "hallaly-marriage-aleppo-family",
+    "farage-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "bejo-aleppo-merchant-family",
+   "name": "بيجو",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Bijo",
+    "Bejo",
+    "Bigio",
+    "بيجيو"
+   ],
+   "rows": [
+    {
+     "source": "a-51",
+     "row": 51,
+     "register": "43738",
+     "date": "٢٨ أيلول ١٨٦٠م",
+     "hebrewDate": "12 Tishrei 5621",
+     "side": "bride",
+     "groom": "موشيه",
+     "groomFather": "إلياهو",
+     "groomSurname": "Abadi",
+     "bride": "صالحة",
+     "brideFather": "شالوم",
+     "brideSurname": "Bijo"
+    },
+    {
+     "source": "b-1",
+     "row": 12,
+     "register": "43738",
+     "date": "١٨ أيلول ١٨٧٧م",
+     "hebrewDate": "11 Tishrei 5638",
+     "side": "groom",
+     "groom": "Yeshiyau",
+     "groomFather": "داود",
+     "groomSurname": "Bijo",
+     "bride": "Flora",
+     "brideFather": "رافائيل",
+     "brideSurname": "De Picciotto"
+    }
+   ],
+   "links": [
+    "abadi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "cohen-aleppo-merchant-family",
+   "name": "كوهين",
+   "new": false,
+   "earlier": false,
+   "aliases": [
+    "Cohen"
+   ],
+   "rows": [
+    {
+     "source": "h-1",
+     "row": 37,
+     "register": "43739",
+     "date": "٦ نيسان ١٨٤٩م",
+     "hebrewDate": "14 Nissan 5609",
+     "side": "bride",
+     "groom": "إسحاق",
+     "groomFather": "شموئيل",
+     "groomSurname": "Hacohen",
+     "bride": "إستر",
+     "brideFather": "أبراهام",
+     "brideSurname": "Cohen"
+    },
+    {
+     "source": "m-1",
+     "row": 46,
+     "register": "43738",
+     "date": "١٧ كانون الأول ١٨٥٥م",
+     "hebrewDate": "8 Tevet 5616",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "رافائيل",
+     "groomSurname": "Mizrahi",
+     "bride": "سنبل",
+     "brideFather": "إلياهو",
+     "brideSurname": "Cohen"
+    },
+    {
+     "source": "c-1",
+     "row": 5,
+     "register": "43737",
+     "date": "٢٣ نيسان ١٨٧٩م",
+     "hebrewDate": "30 Nissan 5639",
+     "side": "groom",
+     "groom": "شلومو",
+     "groomFather": "أبراهام",
+     "groomSurname": "Cohen",
+     "bride": "إستر",
+     "brideFather": "موشيه إسحاق موشيه",
+     "brideSurname": "Aini Halevi"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "dayan-aleppo-family",
+   "name": "ديّان",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Dayan"
+   ],
+   "rows": [
+    {
+     "source": "t-1",
+     "row": 5,
+     "register": "43738",
+     "date": "٨ تشرين الأول ١٨٥٦م",
+     "hebrewDate": "9 Tishrei 5617",
+     "side": "bride",
+     "groom": "يوم طوف",
+     "groomFather": "إسحاق",
+     "groomSurname": "Tawashi Halevi",
+     "bride": "مزّال",
+     "brideFather": "مردخاي",
+     "brideSurname": "Dayan"
+    },
+    {
+     "source": "m-1",
+     "row": 49,
+     "register": "43738",
+     "date": "٤ تشرين الأول ١٨٥٩م",
+     "hebrewDate": "6 Tishrei 5620",
+     "side": "bride",
+     "groom": "هارون",
+     "groomFather": "مردخاي",
+     "groomSurname": "Mizrahi",
+     "bride": "سارة",
+     "brideFather": "إسحاق",
+     "brideSurname": "Dayan"
+    },
+    {
+     "source": "d-51",
+     "row": 77,
+     "register": "43737",
+     "date": "٧ نيسان ١٨٧٩م",
+     "hebrewDate": "14 Nissan 5639",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "M.",
+     "groomSurname": "Dayan",
+     "bride": "راحيل",
+     "brideFather": "ميخائيل",
+     "brideSurname": "Nahem"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family",
+    "nahem-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "dueck-aleppo-merchant-family",
+   "name": "دويك",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Dweck",
+    "Dweck Hacohen"
+   ],
+   "rows": [
+    {
+     "source": "d-1",
+     "row": 32,
+     "register": "43739",
+     "date": "١٣ آذار ١٨٤٩م",
+     "hebrewDate": "19 Adar 5609",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "عزرا",
+     "groomSurname": "Dweck Hacohen",
+     "bride": "راحيل",
+     "brideFather": "رافائيل",
+     "brideSurname": "Dweck Hacohen"
+    },
+    {
+     "source": "h-1",
+     "row": 43,
+     "register": "43739",
+     "date": "١٢ شباط ١٨٥٠م",
+     "hebrewDate": "30 Shvat 5610",
+     "side": "bride",
+     "groom": "يعقوب",
+     "groomFather": "داود",
+     "groomSurname": "Hamui",
+     "bride": "راحيل",
+     "brideFather": "يوسف",
+     "brideSurname": "Dweck"
+    },
+    {
+     "source": "s-51",
+     "row": 55,
+     "register": "43737",
+     "date": "٧ آذار ١٨٨٤م",
+     "hebrewDate": "10 Adar 5644",
+     "side": "bride",
+     "groom": "شلومو",
+     "groomFather": "يشوع",
+     "groomSurname": "Shamah Halevi",
+     "bride": "رينا",
+     "brideFather": "يعقوب",
+     "brideSurname": "Dweck Hacohen"
+    }
+   ],
+   "links": [
+    "hamui-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "gabbay-aleppo-merchant-family",
+   "name": "غبّاي",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Gabay",
+    "Gabbai",
+    "Gubbay",
+    "جبّاي"
+   ],
+   "rows": [
+    {
+     "source": "s-51",
+     "row": 61,
+     "register": "43738",
+     "date": "١١ أيلول ١٨٦٠م",
+     "hebrewDate": "24 Elul 5620",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "إسحاق",
+     "groomSurname": "Sutton",
+     "bride": "صالحة",
+     "brideFather": "إسحاق",
+     "brideSurname": "Gabay"
+    },
+    {
+     "source": "s-51",
+     "row": 62,
+     "register": "43738",
+     "date": "١٨ آب ١٨٦٣م",
+     "hebrewDate": "3 Elul 5623",
+     "side": "bride",
+     "groom": "نسيم",
+     "groomFather": "يشوع",
+     "groomSurname": "Sutton",
+     "bride": "سارة",
+     "brideFather": "أبراهام",
+     "brideSurname": "Gabay"
+    },
+    {
+     "source": "g-1",
+     "row": 20,
+     "register": "43738",
+     "date": "٢ حزيران ١٨٦٨م",
+     "hebrewDate": "12 Sivan 5628",
+     "side": "groom",
+     "groom": "مردخاي",
+     "groomFather": "هارون",
+     "groomSurname": "Gabay",
+     "bride": "",
+     "brideFather": "",
+     "brideSurname": ""
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "harari-aleppo-merchant-family",
+   "name": "حراري",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Harari"
+   ],
+   "rows": [
+    {
+     "source": "h-151",
+     "row": 188,
+     "register": "43739",
+     "date": "٢٨ كانون الأول ١٨٤٨م",
+     "hebrewDate": "3 Tevet 5609",
+     "side": "groom",
+     "groom": "يوسف",
+     "groomFather": "إلياهو",
+     "groomSurname": "Harari",
+     "bride": "إستر",
+     "brideFather": "عزرا",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "a-51",
+     "row": 96,
+     "register": "43738",
+     "date": "١٦ أيلول ١٨٥٦م",
+     "hebrewDate": "16 Elul 5616",
+     "side": "bride",
+     "groom": "شاؤول",
+     "groomFather": "نسيم",
+     "groomSurname": "Antebi",
+     "bride": "مزّال",
+     "brideFather": "ميخائيل",
+     "brideSurname": "Harari"
+    },
+    {
+     "source": "h-201",
+     "row": 203,
+     "register": "43737",
+     "date": "٦ نيسان ١٨٧٩م",
+     "hebrewDate": "13 Nissan 5639",
+     "side": "groom",
+     "groom": "ميخائيل",
+     "groomFather": "يشوع",
+     "groomSurname": "Harari",
+     "bride": "رينا",
+     "brideFather": "",
+     "brideSurname": ""
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "ayntabi-aleppo-family-index"
+   ]
+  },
+  {
+   "id": "kassin-aleppo-family",
+   "name": "قسّين",
+   "new": false,
+   "earlier": false,
+   "aliases": [
+    "Kassin"
+   ],
+   "rows": [
+    {
+     "source": "k-1",
+     "row": 20,
+     "register": "43739",
+     "date": "١٣ آب ١٨٤٩م",
+     "hebrewDate": "25 Av 5609",
+     "side": "bride",
+     "groom": "منشِه",
+     "groomFather": "إسحاق",
+     "groomSurname": "Kassin",
+     "bride": "ساباتيا",
+     "brideFather": "صدقة",
+     "brideSurname": "Kassin"
+    },
+    {
+     "source": "h-51",
+     "row": 99,
+     "register": "43738",
+     "date": "١٧ تشرين الأول ١٨٥٥م",
+     "hebrewDate": "5 Heshvan 5616",
+     "side": "bride",
+     "groom": "يعقوب",
+     "groomFather": "شموئيل",
+     "groomSurname": "Hehaver",
+     "bride": "صالحة",
+     "brideFather": "رافائيل",
+     "brideSurname": "Kassin"
+    },
+    {
+     "source": "k-1",
+     "row": 13,
+     "register": "43738",
+     "date": "٣ تموز ١٨٦٧م",
+     "hebrewDate": "30 Sivan 5627",
+     "side": "groom",
+     "groom": "رافائيل",
+     "groomFather": "داود",
+     "groomSurname": "Kassin",
+     "bride": "ستي",
+     "brideFather": "يشعيا",
+     "brideSurname": "Hanan"
+    }
+   ],
+   "links": [
+    "hehaver-marriage-aleppo-family",
+    "hanan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "labaton-aleppo-family",
+   "name": "لاباتون",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Labaton"
+   ],
+   "rows": [
+    {
+     "source": "l-1",
+     "row": 28,
+     "register": "43738",
+     "date": "٣٠ كانون الأول ١٨٥٦م",
+     "hebrewDate": "3 Tevet 5617",
+     "side": "groom",
+     "groom": "مردخاي",
+     "groomFather": "حلفون",
+     "groomSurname": "Labaton",
+     "bride": "فيدا",
+     "brideFather": "حلفون",
+     "brideSurname": "Masri"
+    },
+    {
+     "source": "m-101",
+     "row": 107,
+     "register": "43738",
+     "date": "١٣ أيلول ١٨٥٩م",
+     "hebrewDate": "14 Elul 5619",
+     "side": "bride",
+     "groom": "يهودا",
+     "groomFather": "أبراهام حاييم",
+     "groomSurname": "Molho",
+     "bride": "صالحة",
+     "brideFather": "إليعزر",
+     "brideSurname": "Labaton"
+    },
+    {
+     "source": "a-101",
+     "row": 108,
+     "register": "43737",
+     "date": "١٣ شباط ١٨٨٧م",
+     "hebrewDate": "19 Shvat 5647",
+     "side": "bride",
+     "groom": "يشوع",
+     "groomFather": "داود",
+     "groomSurname": "Attia",
+     "bride": "فيدا",
+     "brideFather": "إسحاق",
+     "brideSurname": "Labaton"
+    }
+   ],
+   "links": [
+    "masri-marriage-aleppo-family",
+    "molho-marriage-aleppo-family",
+    "attia-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "laniado-aleppo-merchant-family",
+   "name": "لانيادو",
+   "new": false,
+   "earlier": false,
+   "aliases": [
+    "Laniado"
+   ],
+   "rows": [
+    {
+     "source": "l-51",
+     "row": 51,
+     "register": "43739",
+     "date": "١١ آذار ١٨٤٩م",
+     "hebrewDate": "17 Adar 5609",
+     "side": "groom",
+     "groom": "مردخاي",
+     "groomFather": "شموئيل",
+     "groomSurname": "Laniado",
+     "bride": "",
+     "brideFather": "",
+     "brideSurname": ""
+    },
+    {
+     "source": "l-1",
+     "row": 3,
+     "register": "43739",
+     "date": "٢٧ آذار ١٨٥٠م",
+     "hebrewDate": "14 Nissan 5610",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "شلومو",
+     "groomSurname": "Laniado",
+     "bride": "راحيل",
+     "brideFather": "مردخاي",
+     "brideSurname": "Ancona"
+    },
+    {
+     "source": "c-1",
+     "row": 15,
+     "register": "43737",
+     "date": "٢٠ آذار ١٨٧٤م",
+     "hebrewDate": "2 Nissan 5634",
+     "side": "bride",
+     "groom": "حبيب مئير",
+     "groomFather": "يوسف",
+     "groomSurname": "Choueka",
+     "bride": "مزّال",
+     "brideFather": "شلومو أبراهام",
+     "brideSurname": "Laniado"
+    }
+   ],
+   "links": [
+    "ancona-marriage-aleppo-family",
+    "choueka-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "pinto-aleppo-merchant-family",
+   "name": "بينتو",
+   "new": false,
+   "earlier": false,
+   "aliases": [
+    "Pinto"
+   ],
+   "rows": [
+    {
+     "source": "p-1",
+     "row": 4,
+     "register": "43738",
+     "date": "٢٤ آب ١٨٥٨م",
+     "hebrewDate": "14 Elul 5618",
+     "side": "groom",
+     "groom": "Yeshiyau",
+     "groomFather": "جبرائيل",
+     "groomSurname": "Pinto",
+     "bride": "صالحة",
+     "brideFather": "إلياهو",
+     "brideSurname": "Mizrahi"
+    },
+    {
+     "source": "p-1",
+     "row": 5,
+     "register": "43738",
+     "date": "١٨ نيسان ١٨٥٩م",
+     "hebrewDate": "14 Nissan 5619",
+     "side": "groom",
+     "groom": "يشوع",
+     "groomFather": "جبرائيل",
+     "groomSurname": "Pinto",
+     "bride": "غراز",
+     "brideFather": "أبراهام",
+     "brideSurname": "Shamah Halevi"
+    },
+    {
+     "source": "c-1",
+     "row": 19,
+     "register": "43737",
+     "date": "١٦ حزيران ١٨٨٥م",
+     "hebrewDate": "3 Tamuz 5645",
+     "side": "bride",
+     "groom": "حاييم",
+     "groomFather": "إلياهو",
+     "groomSurname": "Cattan",
+     "bride": "رينا",
+     "brideFather": "موشيه",
+     "brideSurname": "Pinto"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family",
+    "cattan-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "salem-jewish-family-aleppo",
+   "name": "سالم",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Salem"
+   ],
+   "rows": [
+    {
+     "source": "s-1",
+     "row": 5,
+     "register": "43739",
+     "date": "٢٨ تشرين الثاني ١٨٤٨م",
+     "hebrewDate": "3 Kislev 5609",
+     "side": "groom",
+     "groom": "ميخائيل",
+     "groomFather": "إسحاق",
+     "groomSurname": "Salem",
+     "bride": "ألتون",
+     "brideFather": "بنيامين",
+     "brideSurname": "Abadi Mizrahi"
+    },
+    {
+     "source": "s-151",
+     "row": 163,
+     "register": "43739",
+     "date": "١٣ آذار ١٨٤٩م",
+     "hebrewDate": "19 Adar 5609",
+     "side": "bride",
+     "groom": "داود",
+     "groomFather": "يهودا",
+     "groomSurname": "Shabbot",
+     "bride": "مينيا",
+     "brideFather": "فنحاس",
+     "brideSurname": "Salem"
+    },
+    {
+     "source": "s-151",
+     "row": 190,
+     "register": "43737",
+     "date": "١ نيسان ١٨٧٩م",
+     "hebrewDate": "8 Nissan 5639",
+     "side": "groom",
+     "groom": "إسحاق",
+     "groomFather": "يشعيا",
+     "groomSurname": "Salem",
+     "bride": "سارة",
+     "brideFather": "إلياهو",
+     "brideSurname": "Shamah Halevi"
+    }
+   ],
+   "links": [
+    "shabbot-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "sassoon-aleppo-merchant-family",
+   "name": "ساسون",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Sasson",
+    "Sassoun"
+   ],
+   "rows": [
+    {
+     "source": "m-151",
+     "row": 184,
+     "register": "43739",
+     "date": "٢٣ آذار ١٨٤٩م",
+     "hebrewDate": "29 Adar 5609",
+     "side": "bride",
+     "groom": "شمعون",
+     "groomFather": "موشيه",
+     "groomSurname": "Mizrahi",
+     "bride": "سارة",
+     "brideFather": "يسرائيل",
+     "brideSurname": "Sasson"
+    },
+    {
+     "source": "s-1",
+     "row": 30,
+     "register": "43739",
+     "date": "١٩ آذار ١٨٥٠م",
+     "hebrewDate": "6 Nissan 5610",
+     "side": "groom",
+     "groom": "إلياهو",
+     "groomFather": "أبراهام",
+     "groomSurname": "Sasson",
+     "bride": "Savir",
+     "brideFather": "إسحاق",
+     "brideSurname": "Baraka"
+    },
+    {
+     "source": "m-151",
+     "row": 185,
+     "register": "43737",
+     "date": "١٥ أيلول ١٨٨٧م",
+     "hebrewDate": "26 Elul 5647",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "",
+     "groomSurname": "Mizrahi Bijo",
+     "bride": "Farida",
+     "brideFather": "شلومو",
+     "brideSurname": "Sasson"
+    }
+   ],
+   "links": [
+    "mizrahi-marriage-aleppo-family",
+    "baraka-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "shalom-aleppo-merchant-family",
+   "name": "شالوم",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Shalom"
+   ],
+   "rows": [
+    {
+     "source": "s-101",
+     "row": 116,
+     "register": "43739",
+     "date": "٣١ أيار ١٨٤٩م",
+     "hebrewDate": "10 Sivan 5609",
+     "side": "groom",
+     "groom": "يوم طوف",
+     "groomFather": "إسحاق",
+     "groomSurname": "Shalom",
+     "bride": "صالحة",
+     "brideFather": "مناحيم",
+     "brideSurname": "Marcus"
+    },
+    {
+     "source": "s-151",
+     "row": 187,
+     "register": "43739",
+     "date": "٢٩ كانون الثاني ١٨٥٠م",
+     "hebrewDate": "16 Shvat 5610",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "يوسف",
+     "groomSurname": "Sutton",
+     "bride": "سارة",
+     "brideFather": "يوشياهو",
+     "brideSurname": "Shalom"
+    },
+    {
+     "source": "a-151",
+     "row": 178,
+     "register": "43737",
+     "date": "٢ أيلول ١٨٨٤م",
+     "hebrewDate": "12 Elul 5644",
+     "side": "bride",
+     "groom": "إلياهو",
+     "groomFather": "عزرا",
+     "groomSurname": "Abadi",
+     "bride": "إستر",
+     "brideFather": "يوم طوف",
+     "brideSurname": "Shalom"
+    }
+   ],
+   "links": [
+    "marcus-marriage-aleppo-family",
+    "sitton-aleppo-merchant-family",
+    "abadi-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "shamah-aleppo-merchant-family",
+   "name": "شاماح",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Shamah"
+   ],
+   "rows": [
+    {
+     "source": "s-151",
+     "row": 154,
+     "register": "43739",
+     "date": "٣١ كانون الثاني ١٨٤٩م",
+     "hebrewDate": "8 Shvat 5609",
+     "side": "groom",
+     "groom": "أبراهام",
+     "groomFather": "يشوع",
+     "groomSurname": "Shamah",
+     "bride": "إستر",
+     "brideFather": "حبيب",
+     "brideSurname": "Rawak Hacohen"
+    },
+    {
+     "source": "s-151",
+     "row": 189,
+     "register": "43738",
+     "date": "٢ نيسان ١٨٥٧م",
+     "hebrewDate": "8 Nissan 5617",
+     "side": "bride",
+     "groom": "Yeshiyau",
+     "groomFather": "موشيه",
+     "groomSurname": "Sutton",
+     "bride": "راحيل",
+     "brideFather": "عوباديا",
+     "brideSurname": "Shamah"
+    },
+    {
+     "source": "s-151",
+     "row": 188,
+     "register": "43738",
+     "date": "١٤ أيلول ١٨٧٧م",
+     "hebrewDate": "7 Tishrei 5638",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "كوخاف",
+     "groomSurname": "Sayegh",
+     "bride": "صالحة",
+     "brideFather": "جبرائيل عوباديا",
+     "brideSurname": "Shamah"
+    }
+   ],
+   "links": [
+    "sitton-aleppo-merchant-family",
+    "sayegh-marriage-aleppo-family"
+   ]
+  },
+  {
+   "id": "silvera-aleppo-merchant-family",
+   "name": "سيلفيرا",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Silvera"
+   ],
+   "rows": [
+    {
+     "source": "s-201",
+     "row": 214,
+     "register": "43739",
+     "date": "٥ نيسان ١٨٤٩م",
+     "hebrewDate": "13 Nissan 5609",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "إلياهو",
+     "groomSurname": "Sasson",
+     "bride": "نِحاما",
+     "brideFather": "موشيه",
+     "brideSurname": "Silvera"
+    },
+    {
+     "source": "s-201",
+     "row": 218,
+     "register": "43739",
+     "date": "٢٤ أيار ١٨٥٠م",
+     "hebrewDate": "13 Sivan 5610",
+     "side": "bride",
+     "groom": "يحزقيل",
+     "groomFather": "حاييم",
+     "groomSurname": "Sutton",
+     "bride": "مزّال",
+     "brideFather": "هارون",
+     "brideSurname": "Silvera"
+    },
+    {
+     "source": "s-201",
+     "row": 215,
+     "register": "43738",
+     "date": "١٧ أيلول ١٨٦٧م",
+     "hebrewDate": "17 Elul 5627",
+     "side": "bride",
+     "groom": "يشوع",
+     "groomFather": "جبرائيل",
+     "groomSurname": "Shamah Halevi",
+     "bride": "مزّال",
+     "brideFather": "Daniel",
+     "brideSurname": "Silvera"
+    }
+   ],
+   "links": [
+    "sassoon-aleppo-merchant-family",
+    "sitton-aleppo-merchant-family"
+   ]
+  },
+  {
+   "id": "sitton-aleppo-merchant-family",
+   "name": "ستّون",
+   "new": false,
+   "earlier": true,
+   "aliases": [
+    "Sutton",
+    "Sitton",
+    "ستون",
+    "Setton"
+   ],
+   "rows": [
+    {
+     "source": "h-151",
+     "row": 188,
+     "register": "43739",
+     "date": "٢٨ كانون الأول ١٨٤٨م",
+     "hebrewDate": "3 Tevet 5609",
+     "side": "bride",
+     "groom": "يوسف",
+     "groomFather": "إلياهو",
+     "groomSurname": "Harari",
+     "bride": "إستر",
+     "brideFather": "عزرا",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "h-151",
+     "row": 190,
+     "register": "43739",
+     "date": "٥ شباط ١٨٤٩م",
+     "hebrewDate": "13 Shvat 5609",
+     "side": "bride",
+     "groom": "عزرا",
+     "groomFather": "Yeshiyau",
+     "groomSurname": "Hefetz",
+     "bride": "إستر",
+     "brideFather": "داود",
+     "brideSurname": "Sutton"
+    },
+    {
+     "source": "e-1",
+     "row": 29,
+     "register": "43737",
+     "date": "٧ أيلول ١٨٨٧م",
+     "hebrewDate": "18 Elul 5647",
+     "side": "bride",
+     "groom": "أبراهام",
+     "groomFather": "نسيم",
+     "groomSurname": "Esses",
+     "bride": "Farida",
+     "brideFather": "عزرا إلياهو منشِه",
+     "brideSurname": "Sutton"
+    }
+   ],
+   "links": [
+    "harari-aleppo-merchant-family",
+    "hefetz-marriage-aleppo-family",
+    "esses-marriage-aleppo-family"
+   ]
+  }
+ ]
+}

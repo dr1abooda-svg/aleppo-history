@@ -1,7 +1,7 @@
 export const unique=values=>[...new Set(values)];
 export const witness=(ref,date,note)=>({ref,date,note});
 export const section=(heading,text,...refs)=>({heading,text,refs:unique(refs)});
-const editionLabels={familyWorkshops:'workshops',familyCourt:'court',familyCommerce:'commerce',familyYearbook:'yearbook',familyProfessions:'professions',familyDocumentary:'documentary'};
+const editionLabels={familyMarriage:'marriage',familyWorkshops:'workshops',familyCourt:'court',familyCommerce:'commerce',familyYearbook:'yearbook',familyProfessions:'professions',familyDocumentary:'documentary'};
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){

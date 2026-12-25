@@ -70,6 +70,8 @@ import {addWorkshopAlbumSources,workshopAlbumAdditions,workshopAlbumCorrections}
 import {addMusaTradeSources,musaTradeAdditions,musaTradeCorrections} from './family-workshop-musa.mjs';
 import {addWorkshopPressSources,workshopPressAdditions} from './family-workshop-press.mjs';
 import {addWorkshopSchoolSources,workshopSchoolAdditions,workshopSchoolCorrections} from './family-workshop-school.mjs';
+import {addMarriageRegisterSources,marriageRegisterAdditions,marriageRegisterCorrections} from './family-marriage-registers.mjs';
+import {addMarriageCourtSources,marriageCourtAdditions,marriageCourtCorrections} from './family-marriage-court-context.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -313,6 +315,8 @@ addWorkshopAlbumSources(source);
 addMusaTradeSources(source);
 addWorkshopPressSources(source);
 addWorkshopSchoolSources(source);
+addMarriageRegisterSources(source);
+addMarriageCourtSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -407,6 +411,10 @@ for(const family of [...workshopAlbumAdditions,...musaTradeAdditions,...workshop
  addDocumentedFamily(records,eras,family,'familyWorkshops');
 for(const corrections of [workshopAlbumCorrections,musaTradeCorrections,workshopSchoolCorrections])
  for(const [id,profile] of Object.entries(corrections))reviseFamily(records,id,profile,'familyWorkshops');
+for(const family of [...marriageRegisterAdditions,...marriageCourtAdditions])
+ addDocumentedFamily(records,eras,family,'familyMarriage');
+for(const corrections of [marriageRegisterCorrections,marriageCourtCorrections])
+ for(const [id,profile] of Object.entries(corrections))reviseFamily(records,id,profile,'familyMarriage');
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
