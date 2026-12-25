@@ -126,7 +126,8 @@ if(page==='map'){
  const box=$('.atlas'),canvas=$('#canvas'),keys=Object.keys(points);
  let id=Object.hasOwn(points,params.get('place'))?params.get('place'):'citadel';
  let scale=1,cx=.5,cy=.5,drag=null,moved=false;
- const px=p=>(p.lon-37.134)*25000/1200,py=p=>(36.222-p.lat)*31000/1200;
+ const {west,east,south,north}=window.HALAB.mapBounds;
+ const px=p=>(p.lon-west)/(east-west),py=p=>(north-p.lat)/(north-south);
  const pins=$$('.pin'),leaders=document.createElementNS('http://www.w3.org/2000/svg','svg');
  leaders.classList.add('leaders');leaders.setAttribute('aria-hidden','true');canvas.insertBefore(leaders,pins[0]);
  let prevSize=0;
@@ -134,7 +135,7 @@ if(page==='map'){
  const size=pins[0].offsetWidth, margin=size+5;
  const list=pins.map(el=>{const p=points[el.dataset.pin],x=px(p)*sz,y=py(p)*sz;return {x,y,ox:x,oy:y,el}});
  for(let k=0;k<45;k++)for(const [i,a] of list.entries())for(const b of list.slice(i+1)){
- const vx=b.x-a.x,vy=b.y-a.y,d=Math.hypot(vx,vy)||1;
+ const vx=b.x-a.x||0.01,vy=b.y-a.y,d=Math.hypot(vx,vy);
  if(d<margin){const w=(margin-d)/d*.51;a.x-=vx*w;a.y-=vy*w;b.x+=vx*w;b.y+=vy*w}
  }
  leaders.innerHTML=list.map(({el,x,y,ox,oy})=>{
@@ -150,7 +151,7 @@ if(page==='map'){
  }
  function select(p,center=true){
  id=p;const loc=points[p],matched=idx.filter(x=>x.type==='مقالة'&&x.place.includes(p));
- if(center){scale=Math.max(scale,box.clientWidth>530?2.2:4.9);cx=px(loc);cy=py(loc)}
+ if(center){scale=Math.max(scale,box.clientWidth>530?3.5:6);cx=px(loc);cy=py(loc)}
  $$('.pin,[data-loc]').forEach(el=>el.setAttribute('aria-pressed',(el.dataset.pin||el.dataset.loc)===id));
  const ref='https://www.openstreetmap.org/'+(loc.ref[0]==='n'?'node/':'way/')+loc.ref.slice(1);
  const d=events.filter(e=>e.place.includes(p));

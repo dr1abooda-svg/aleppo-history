@@ -7,6 +7,12 @@ import {districtArticles,districtPoints} from './second-release-districts.mjs';
 import {registerSecondReleaseSources} from './second-release-sources.mjs';
 import {secondReleaseHistory} from './second-release-history.mjs';
 import {secondReleaseFamilyArticles,registerSecondReleaseFamilies} from './second-release-families.mjs';
+import {thirdReleaseOpeningArticles} from './third-release-opening.mjs';
+import {registerThirdReleaseSources} from './third-release-sources.mjs';
+import {thirdReleaseNeighbourhoods} from './third-release-neighbourhoods.mjs';
+import {thirdReleaseArchitecture} from './third-release-architecture.mjs';
+import {thirdReleaseFamilyArticles,registerThirdReleaseFamilies} from './third-release-families.mjs';
+import {thirdReleasePoints} from './third-release-points.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -222,7 +228,9 @@ export const testimonies=[
 ];
 registerFirstReleaseSources(source);
 registerSecondReleaseSources(source);
+registerThirdReleaseSources(source);
 for(const point of districtPoints)pin(...point);
+for(const point of thirdReleasePoints)pin(...point);
 
 const revisedTopics={
  citadel:'المعالم والعمارة الدينية والمدنية',markets:'الاقتصاد والأسواق والصناعات',
@@ -255,6 +263,7 @@ function registerArticles(batch,entries){
 }
 registerArticles('1',firstReleaseArticles);
 registerArticles('2',[...districtArticles,...secondReleaseHistory,...secondReleaseFamilyArticles]);
+registerArticles('3',[...thirdReleaseOpeningArticles,...thirdReleaseNeighbourhoods,...thirdReleaseArchitecture,...thirdReleaseFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -272,6 +281,7 @@ records.matossian.related.push('school-memory-aleppo');
 records.jbeili.related.push('soapworkshops');
 records.zanabili.related.push('soapworkshops');
 registerSecondReleaseFamilies(records,eras);
+registerThirdReleaseFamilies(records,eras);
 for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
 
 function insertEvent(before,...args){
@@ -299,6 +309,10 @@ insertEvent('١٨٧٧','١٢٨٣ هـ','تشكيل مجلس حلب البلدي 
 insertEvent('١٩١٢','١٩٠٤','إزالة باب الفرج وتحول موضعه إلى ساحة','bab-al-faraj-square','arch-bab-faraj',3);
 insertEvent('١٩٢٩','١٩١٨','تبدّل الإدارة في حلب بعد الانسحاب العثماني','aleppo-transition-1918','ghazzi-end-ottoman',3);
 insertEvent('١٩٢٩','١٩١٩','زيارة لجنة كينغ وكرين لحلب','king-crane-aleppo-1919','ghazzi-commission',3);
+
+insertEvent('١١٨٤','١١٥٠','تأسيس المدرسة الشعيبية في جوار باب أنطاكية','shuaybiyya-madrasa','arch-shuaybiyya',1);
+insertEvent('١٥٠٧','١٤٠٨','إتمام عمارة الجامع الأطروش','utrush-mosque','arch-utrush',1);
+insertEvent('١٥٠٧','١٤٩١','بناء كنيسة الأربعين شهيدًا في الجديدة','forty-martyrs-cathedral','aleppo-fourty-martyrs',1);
 
 export {eras};
 

@@ -8,6 +8,8 @@
 
 تضيف [الدفعة الثانية](https://dr1abooda-svg.github.io/aleppo-history/archive.html?batch=2) خمسين مقالة، فترفع عدد المقالات إلى ١٠٠ وعدد بطاقات العائلات إلى ٢٧. تحفظ ملفات `_archive/second-release-*.mjs` النصوص والشواهد والمواضع الجديدة.
 
+تضم [الدفعة الثالثة](https://dr1abooda-svg.github.io/aleppo-history/archive.html?batch=3) خمسين مقالة أخرى عن الأحياء والمعالم والأسر، وإضافة تسع بطاقات عائلية جديدة. تولّد أداة `research/roads.cjs` في مساحة العمل رسم الشوارع من مستخرج سوريا المفتوح لمشروع OpenStreetMap عبر Geofabrik. تحدّد `_archive/map-bounds.json` حدود الرسم وتستخدمها الصفحة لحساب مواضع النقاط.
+
 ## بناء الموقع واختباره
 
 يكفي Node.js 22 وإصداراته الأحدث، دون تثبيت حزم للبناء أو التشغيل.

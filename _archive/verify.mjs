@@ -24,7 +24,11 @@ for(const a of Object.values(A)){
 assert.deepEqual([...batches.keys()],Array.from({length:batches.size},(_,i)=>String(i+1)));
 assert([...batches.values()].every(count=>count===50),'Every published batch must have 50 complete articles');
 assert.equal(new Set(Object.values(A).map(a=>a.title)).size,Object.keys(A).length,'Duplicate title');
-for(const p of Object.keys(P))assert(Object.values(A).some(a=>a.place.includes(p)),p);
+const {west,east,south,north}=JSON.parse(text('_archive/map-bounds.json'));
+for(const [id,p] of Object.entries(P)){
+ assert(Object.values(A).some(a=>a.place.includes(id)),id);
+ assert(p.lon>west&&p.lon<east&&p.lat>south&&p.lat<north,'Map point outside coverage: '+id);
+}
 for(const r of Object.values(R)){
  assert(r.refs.length&&r.refs.every(x=>S[x])&&r.related.every(x=>A[x]),r.id);
  for(const x of r.place||[])assert(P[x],r.id);

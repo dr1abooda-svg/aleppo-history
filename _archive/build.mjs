@@ -1,4 +1,5 @@
 import {articles as A, points as P, media as M, sources as S, records as R, events, gaps, eras, pairs, testimonies} from './catalog.mjs';
+import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
@@ -168,9 +169,11 @@ for(const s of V(S)){
 }
 pg('documents',routes.documents,heading('مكتبة الوثائق والمصادر','تضمّ المكتبة صورًا وخرائط وكتبًا وشهادات وسجلّات معمارية. افتح البطاقة لمعرفة موضع الشاهد ونسخ إحالته.')+link('compare',icon('compare')+' مقارنة شاهدين','more')+filter(field('type','نوع المادة',options(V(S).map(s=>s.kind)))+topicField+placeField)+`<div class="rows">${wrapItems(V(S).reverse(),'source-',refRow)}</div>`);
 pg('timeline',routes.timeline,heading(routes.timeline,'من شواهد التل القديمة إلى ذاكرة المدينة الحديثة. تفتح كل محطة مقالتها والمرجع الذي استندت إليه.')+filter(periodField+placeField+topicField)+`<div class="line">${events.map((e,i)=>`<article data-item="event-${i}"><time>${e.date}</time><div><h3>${link('article-'+e.id,e.title)}</h3><p>${link('source-'+e.ref,'الشاهد · '+S[e.ref].title)}</p></div></article>`).join('')}</div>`);
-pg('map',routes.map,heading('خريطة حلب','اختر موضعًا من الرسم أو من قائمة الأماكن لتصل إلى المقالات والأحداث المرتبطة به.')+`<div class="map-layout"><div><div class="atlas" role="region" aria-label="خريطة شوارع وسط حلب">
+const mapBounds=JSON.parse(readFileSync(new URL('map-bounds.json',import.meta.url),'utf8'));
+const {west,east,south,north}=mapBounds;
+pg('map',routes.map,heading('خريطة حلب','اختر موضعًا من الرسم أو من قائمة الأماكن لتصل إلى المقالات والأحداث المرتبطة به.')+`<div class="map-layout"><div><div class="atlas" role="region" aria-label="خريطة شوارع حلب">
 <div id="canvas"><img alt="رسم لشوارع حلب ومجرى نهر قويق" src="assets/streets.svg" draggable="false">
-${V(P).map((p,i)=>`<button class="pin" aria-label="${p.title}" title="${p.title}" data-pin="${p.id}" style="left:${(p.lon-37.134)*25000/12}%;top:${(36.222-p.lat)*31000/12}%">${num(i+1)}</button>`).join('')}</div>
+${V(P).map((p,i)=>`<button class="pin" aria-label="${p.title}" title="${p.title}" data-pin="${p.id}" style="left:${(p.lon-west)*100/(east-west)}%;top:${(north-p.lat)*100/(north-south)}%">${num(i+1)}</button>`).join('')}</div>
 <div class="zoom"><button data-zoom="1" aria-label="تكبير">+</button><button data-zoom="-1" aria-label="تصغير">−</button><button data-zoom="0" aria-label="إظهار الكل">${icon('expand')}</button></div>
 <div class="north">↑ ش</div><span class="osm">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div>
 <p class="muted">اسحب الخريطة للتحريك. تمثّل النقاط مواضع تقريبية على شبكة شوارع معاصرة. ${sourceLink('osm')}</p></div>
@@ -192,6 +195,7 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <p>الشوارع © <a href="https://www.openstreetmap.org/copyright">مساهمو OpenStreetMap</a> بترخيص <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> من <a href="https://download.geofabrik.de/asia/syria.html">Geofabrik</a>. الخطوط محلية بترخيص SIL OFL لكلّ من <a href="assets/Amiri-OFL.txt">Amiri</a> و<a href="assets/Noto-OFL.txt">Noto Sans Arabic</a>.</p>
 <h2>الخصوصية والتشغيل</h2><p>البحث والخرائط يعملان في المتصفّح. لا يجمع الأرشيف طلبات أو مساهمات، ولا يضيف أدوات تتبّع. تنطبق <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">سياسة خصوصية GitHub</a> على الاستضافة. تخضع الروابط الخارجية لسياسة كلّ موقع.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3>الدفعة الثالثة من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=3">٥٠ مقالة</a>، منها ٢٨ عن الأحياء والعمران، و١٧ عن المعالم، و٥ عن العائلات. بلغت الموسوعة ١٥٠ مقالة، وأصبح دليل العائلات يضمّ ٣٦ بطاقة. توسّع رسم الشوارع إلى الأحياء الطرفية وتضمّ الخريطة ٤٦ موضعًا مرتبطًا بالمقالات.</p>
 <h3>الدفعة الثانية من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=2">٥٠ مقالة جديدة</a> عن أحياء حلب وتاريخها وأسرها، فبلغ مجموع الموسوعة ١٠٠ مقالة. أضيفت ٨ بطاقات إلى دليل العائلات ليضم ٢٧ بطاقة، وظهرت ١٦ نقطة إضافية في خريطة المواضع، مع محطات تاريخية جديدة.</p>
 <h3>الدفعة الأولى من التوسعة</h3><p>بلغت الموسوعة ٥٠ مقالة بمستويين للقراءة، منها ١٩ مقالة مطوّرة و٣١ جديدة. يضم <a href="families.html">دليل العائلات الحلبية</a> ١٩ بطاقة، منها ١٦ بطاقة أُضيفت في هذه الدفعة. وفُصلت الفترات التي تخص الأعلام عن الفترات التي تتناولها المقالات المحيطة بهم.</p>
 <p>شملت شواهد العائلات سجلات دور الجديدة، ومصابن في باب النصر وباب قنسرين، ومواد صحفية وتراجم، ومجموعات عائلية تصوّر الحياة الحلبية من أواخر العهد العثماني إلى القرن العشرين. تتواصل مراجعة الأحياء الأقل تمثيلًا وأسماء الأسر في وثائق الوقف والتجارة والتعليم.</p>
@@ -200,7 +204,7 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <p>${link('documents','راجع فهرس المصادر','more')}</p></div>`);
 const searchKeys=idx.map(({terms,...entry})=>entry);
 const searchTexts=Object.fromEntries(idx.filter(entry=>entry.terms).map(entry=>[entry.key,entry.terms]));
-write('assets/index.js','window.HALAB='+JSON.stringify({idx:searchKeys,points:P,sources:S,events:events.map((e,i)=>({...e,key:'event-'+i,topic:[A[e.id].topic],era:[e.era]})),pairs,slides})+';');
+write('assets/index.js','window.HALAB='+JSON.stringify({idx:searchKeys,points:P,mapBounds,sources:S,events:events.map((e,i)=>({...e,key:'event-'+i,topic:[A[e.id].topic],era:[e.era]})),pairs,slides})+';');
 write('assets/search-text.json',JSON.stringify(searchTexts));
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...all].filter(x=>!['saved','search'].includes(x)).map(x=>'<url><loc>'+base+(x==='index'?'':x+'.html')+'</loc></url>').join('\n')+'\n</urlset>');
