@@ -123,23 +123,31 @@ const familyRecords=V(R).filter(r=>r.kind==='أسرة').sort((a,b)=>familyLetter
 const familyLetters=unique(familyRecords.map(familyLetter));
 const letterAnchor=l=>'family-'+l.codePointAt(0).toString(16);
 const familySearch=`<form class="query" action="families.html" role="search"><label for="q" class="sr">اسم العائلة أو اللقب</label>${icon('search')}<input type="search" name="q" id="q" placeholder="اسم العائلة أو اللقب" maxlength="180"><button>بحث</button></form>`;
-const familyCard=r=>link('record-'+r.id,`<h3>${esc(r.name||r.title)}</h3><p>${esc(r.desc)}</p>${r.witnesses?.[0]?.date?`<small>أقدم شاهد مدرج · ${esc(r.witnesses[0].date)}</small>`:''}`,'panel');
+const familyCard=r=>{
+ const witness=r.earliest||r.witnesses?.[0];
+ const label=r.earliest?'أقدم ذكر في الدليل':'تاريخ الشاهد الأول';
+ return link('record-'+r.id,`<h3>${esc(r.name||r.title)}</h3><p>${esc(r.desc)}</p>${witness?`<small>${label} · ${esc(witness.date)}</small>`:''}`,'panel');
+};
 for(const r of V(R)){
  const key='record-'+r.id;
  const context=connects(r.related);
  const witnessed=r.witnesses||[];
- idx.push({key,title:r.title,type:r.kind,...context,era:r.era||[],place:r.place||context.place,occupation:r.occupation||[],desc:r.desc,terms:[...(r.aliases||[]),...(r.occupation||[]),...witnessed.map(w=>w.date+' '+w.note)].join(' ')});
+ const history=r.history||[];
+ idx.push({key,title:r.title,type:r.kind,...context,era:r.era||[],place:r.place||context.place,occupation:r.occupation||[],desc:r.desc,terms:[...(r.aliases||[]),...(r.occupation||[]),...witnessed.map(w=>w.date+' '+w.note),...history.map(h=>h.heading+' '+h.text)].join(' ')});
  const others=V(R).filter(o=>o!==r&&o.related.some(i=>r.related.includes(i)));
  pg(key,r.title,`<div class="reading"><small>${r.kind}</small>${heading(r.title)}<div class="buttons">${marks(key)}</div><p class="prose">${esc(r.desc)}</p>
+ ${r.earliest?`<section class="reading-summary" id="earliest-witness"><h2>أقدم ذكر موثّق في الدليل</h2><p><strong>${esc(r.earliest.date)}</strong></p><p>${esc(r.earliest.note)}</p>${chips([sourceLink(r.earliest.ref)])}</section>`:''}
  ${r.aliases?.length?`<h2>صيغ الاسم في المراجع</h2><p>${r.aliases.map(esc).join('، ')}</p>`:''}
  ${r.place?.length?`<h2>الأماكن المرتبطة</h2>${chips(r.place.map(spot))}`:''}
- ${witnessed.length?`<h2>الشواهد المؤرّخة</h2><ol class="family-witnesses">${witnessed.map(w=>`<li><b>${esc(w.date)}</b><p>${esc(w.note)}</p>${sourceLink(w.ref)}</li>`).join('')}</ol>`:''}
+ ${history.length?`<section id="family-history"><h2>تاريخ العائلة في حلب</h2>${history.map(h=>`<h3>${esc(h.heading)}</h3><p>${esc(h.text)}</p>${chips(h.refs.map(sourceLink))}`).join('')}</section>`:''}
+ ${witnessed.length?`<h2>الشواهد</h2><ol class="family-witnesses">${witnessed.map(w=>`<li><b>${esc(w.date)}</b><p>${esc(w.note)}</p>${sourceLink(w.ref)}</li>`).join('')}</ol>`:''}
  ${r.limits?`<aside class="note"><h2>حدود التوثيق</h2><p>${esc(r.limits)}</p></aside>`:''}
+ ${r.relatedFamilies?.length?'<h2>بطاقات عائلية مرتبطة</h2>'+chips(r.relatedFamilies.map(id=>link('record-'+id,R[id].title,'tag'))):''}
  <h2>مصادر البطاقة</h2>${chips(r.refs.map(sourceLink))}${others.length?'<h2>أسماء ترد في المواد نفسها</h2>'+chips(others.map(o=>link('record-'+o.id,o.title,'tag'))):''}</div>
  ${r.related.length?section('في الموسوعة','archive')+collection(r.related):''}`,r.kind==='أسرة'?'families':'records',r.desc,A[r.related[0]]?.photos[0])
 }
 pg('records',routes.records,heading(routes.records,'تدل كل بطاقة على صلة موثّقة بحدث أو نص أو مكان. اجتماع اسمين في مادة واحدة لا يثبت قرابة.')+link('families','افتح دليل العائلات الحلبية','more')+filter(field('type','نوع البطاقة',options(['شخصية','أسرة']))+topicField)+`<div class="grid">${wrapItems(V(R),'record-',r=>link('record-'+r.id,`<small>${r.kind}</small><h3>${r.title}</h3><p>${r.desc}</p>`,'panel'))}</div>`);
-pg('families',routes.families,heading('دليل العائلات الحلبية','أسماء وردت في شواهد موثّقة عن المدينة. تبيّن كل بطاقة زمن الشاهد وحدود ما يثبته عن الأسرة.')+familySearch+
+pg('families',routes.families,heading('دليل العائلات الحلبية',`${num(familyRecords.length)} بطاقة عائلية. تعرض البطاقات الموسّعة أقدم ذكر موثّق في مواد الدليل، وتربطه بمصدره.`)+familySearch+
  filter(periodField+placeField+field('occupation','المهنة أو الصلة',options(familyRecords.flatMap(r=>r.occupation||[]))))+
  `<nav class="tags family-letters" aria-label="الفهرس الهجائي">${familyLetters.map(l=>`<a class="tag" href="#${letterAnchor(l)}">${esc(l)}</a>`).join('')}</nav>
  ${familyLetters.map(l=>`<section data-family-group><h2 id="${letterAnchor(l)}">${esc(l)}</h2><div class="family-list">${wrapItems(familyRecords.filter(r=>familyLetter(r)===l),'record-',familyCard)}</div></section>`).join('')}`);
@@ -201,6 +209,7 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-edition">توسعة دليل العائلات</h3><p>أُضيفت ١٦٩ بطاقة عائلية ووُسّعت ٤٣ بطاقة سابقة، فبلغ <a href="families.html">دليل العائلات</a> ٣١٦ بطاقة. تربط البطاقات الموسّعة أقدم شواهدها بصفحات المراجع، وتشرح صلة الاسم بحلب من خلال تاريخ الوقف أو التعليم أو التجارة أو الملكية أو الإقامة. تستند التوسعة إلى <a href="source-family-waqf-index-key.html">جدول الغزي لوقفيات حلب</a>، وإلى تراجم راغب الطبّاخ، وفهارس العمارة، والمجموعات العائلية المنشورة.</p>
 <h3>الدفعة العاشرة من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=10">٥٠ مقالة</a>، منها ٢٨ عن حلب المعاصرة، و١٨ عن الذاكرة والوثائق، و٤ دراسات عائلية. أُضيفت ٣٥ بطاقة إلى <a href="families.html">دليل العائلات</a> عن أوقاف وأسر ومهن وتعليم وهجرة موثّقة. وتتناول الدفعة سجلات حلب وخرائطها وصورها التاريخية، وتقارير إعادة تأهيل منشآتها وخدماتها.</p>
 <h3>الدفعة التاسعة من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=9">٥٠ مقالة</a>، منها ٢٩ عن المجتمع والحياة اليومية، و٩ عن التعليم والمعرفة، و٨ عن الأدب والصحافة والنشر، و٤ دراسات عائلية. بلغت الموسوعة ٤٥٠ مقالة، وأضيفت ٢٠ بطاقة موثّقة إلى <a href="families.html">دليل العائلات</a> ليضمّ ١١٢ بطاقة. وتربط الدفعة أوصاف العادات وصور المدارس والأسر بفَهارس الصحف والمطبوعات.</p>
 <h3>الدفعة الثامنة من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=8">٥٠ مقالة</a>، منها ٢٧ عن الموسيقى والفنون والمسرح، و١٩ عن الأدب والصحافة والنشر، و٤ دراسات عائلية. بلغت الموسوعة ٤٠٠ مقالة، وأضيفت ١٢ بطاقة إلى <a href="families.html">دليل العائلات</a> ليضمّ ٩٢ بطاقة. وتوسّع التوثيق في الكتب المطبوعة والمخطوطات ومجموعات التصوير والفنون الزخرفية وتاريخ الأداء في حلب.</p>

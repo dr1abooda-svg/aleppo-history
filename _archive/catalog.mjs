@@ -45,6 +45,8 @@ import {tenthRecoveryArticles,tenthRecoverySources} from './tenth-release-recove
 import {tenthCityArticles,tenthCitySources} from './tenth-release-city.mjs';
 import {tenthDocumentArticles,tenthDocumentSources} from './tenth-release-documents.mjs';
 import {tenthFamilyArticles,tenthFamilySources,registerTenthReleaseFamilies} from './tenth-release-family.mjs';
+import {registerFamilyWaqfRecords,registerFamilyWaqfSources} from './family-waqf-expansion.mjs';
+import {registerFamilyProfileRecords,registerFamilyProfileSources} from './family-profile-expansion.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -270,6 +272,8 @@ for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocume
  tenthOpeningSources,tenthRecoverySources,tenthCitySources,tenthDocumentSources,tenthFamilySources]){
  for(const row of list)source(...row);
 }
+registerFamilyWaqfSources(source);
+registerFamilyProfileSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -345,6 +349,8 @@ records.abaji.related.push('uthmaniyya-learning-residence');
 records.abaji.era.push(eras[2]);
 records.abaji.occupation.push('التعليم');
 records.abaji.limits='يتعلق الشاهد الأول بأحمد العبجي، وتذكر دراسة الصابون الاسم أيضًا. تظل القرابة بين أصحاب النسبة في الشاهدين غير محققة.';
+registerFamilyWaqfRecords(records,eras);
+registerFamilyProfileRecords(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');

@@ -29,10 +29,20 @@ for(const [id,p] of Object.entries(P)){
  assert(Object.values(A).some(a=>a.place.includes(id)),id);
  assert(p.lon>west&&p.lon<east&&p.lat>south&&p.lat<north,'Map point outside coverage: '+id);
 }
+const familyNames=new Set();
 for(const r of Object.values(R)){
  assert(r.refs.length&&r.refs.every(x=>S[x])&&r.related.every(x=>A[x]),r.id);
  for(const x of r.place||[])assert(P[x],r.id);
  for(const w of r.witnesses||[])assert(w.date&&w.note&&r.refs.includes(w.ref),r.id);
+ if(r.earliest)assert(r.witnesses?.some(w=>w.date===r.earliest.date&&w.ref===r.earliest.ref),r.id);
+ for(const section of r.history||[])assert(section.heading&&section.text&&section.refs.length&&section.refs.every(ref=>r.refs.includes(ref)),r.id);
+ for(const id of r.relatedFamilies||[])assert(id!==r.id&&R[id]?.kind==='أسرة',r.id+' -> '+id);
+ if(r.kind==='أسرة'){
+  const name=r.name.normalize('NFKC').replace(/[\u0640\u064b-\u065f\u0670]/g,'')
+   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim().replace(/^ال/,'');
+  assert(name&&!familyNames.has(name),'Duplicate family name: '+r.name);
+  familyNames.add(name);
+ }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
 for(const [x,a,b] of pairs)assert(S[a]&&S[b]&&a!==b,x);
