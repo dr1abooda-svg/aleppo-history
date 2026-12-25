@@ -121,8 +121,9 @@ function connects(list){return {topic:unique(list.map(k=>A[k].topic)),era:unique
 const familyLetter=r=>(r.name||r.title).replace(/^ال/,'').replace(/^[أإآ]/,'ا').charAt(0);
 const familyRecords=V(R).filter(r=>r.kind==='أسرة').sort((a,b)=>familyLetter(a).localeCompare(familyLetter(b),'ar')||(a.name||a.title).localeCompare(b.name||b.title,'ar'));
 const familyLetters=unique(familyRecords.map(familyLetter));
-const familyUpdates={'waqf-new':'أسر أُضيفت في توسعة الوقفيات','waqf-updated':'أسر وُسّعت شواهدها في توسعة الوقفيات'};
-const familyUpdateCount=id=>familyRecords.filter(r=>r.familyUpdate===id).length;
+const familyUpdates={'city-new':'أسر أُضيفت في مراجعة التراجم والأحياء','city-updated':'بطاقات وُسّعت في مراجعة التراجم والأحياء','waqf-new':'أسر أُضيفت في توسعة الوقفيات','waqf-updated':'أسر وُسّعت شواهدها في توسعة الوقفيات'};
+const familyEditions=r=>[r.familyReview,r.familyUpdate].filter(Boolean);
+const familyUpdateCount=id=>familyRecords.filter(r=>familyEditions(r).includes(id)).length;
 const letterAnchor=l=>'family-'+l.codePointAt(0).toString(16);
 const familySearch=`<form class="query" action="families.html" role="search"><label for="q" class="sr">اسم العائلة أو اللقب</label>${icon('search')}<input type="search" name="q" id="q" placeholder="اسم العائلة أو اللقب" maxlength="180"><button>بحث</button></form>`;
 const familyCard=r=>{
@@ -135,7 +136,7 @@ for(const r of V(R)){
  const context=connects(r.related);
  const witnessed=r.witnesses||[];
  const history=r.history||[];
- idx.push({key,title:r.title,type:r.kind,...context,era:r.era||[],place:r.place||context.place,occupation:r.occupation||[],edition:r.familyUpdate,desc:r.desc,terms:[...(r.aliases||[]),...(r.occupation||[]),...witnessed.map(w=>w.date+' '+w.note),...history.map(h=>h.heading+' '+h.text)].join(' ')});
+ idx.push({key,title:r.title,type:r.kind,...context,era:r.era||[],place:r.place||context.place,occupation:r.occupation||[],edition:familyEditions(r),desc:r.desc,terms:[...(r.aliases||[]),...(r.occupation||[]),...witnessed.map(w=>w.date+' '+w.note),...history.map(h=>h.heading+' '+h.text)].join(' ')});
  const others=V(R).filter(o=>o!==r&&o.related.some(i=>r.related.includes(i)));
  pg(key,r.title,`<div class="reading"><small>${r.kind}</small>${heading(r.title)}<div class="buttons">${marks(key)}</div><p class="prose">${esc(r.desc)}</p>
  ${r.earliest?`<section class="reading-summary" id="earliest-witness"><h2>أقدم ذكر موثّق في الدليل</h2><p><strong>${esc(r.earliest.date)}</strong></p><p>${esc(r.earliest.note)}</p>${chips([sourceLink(r.earliest.ref)])}</section>`:''}
@@ -211,7 +212,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
-<h3 id="family-waqf-followup">توسعة الوقفيات وتاريخ العائلات</h3><p>أُضيفت <a href="families.html?edition=waqf-new">${num(familyUpdateCount('waqf-new'))} بطاقة عائلية</a>، وتوسّعت شواهد <a href="families.html?edition=waqf-updated">${num(familyUpdateCount('waqf-updated'))} بطاقة قائمة</a>. يستند التحديث إلى أواخر جدول سجلات المحكمة وما نقله الغزي من <a href="source-family-waqf-index-486.html">سجلات إدارة الأوقاف</a>، ويقابلها مع التراجم وأوصاف المنشآت حيث توافرت. يضمّ الدليل بعد التحديث ${num(familyRecords.length)} بطاقة.</p>
+<h3 id="family-city-review">توسعة التراجم والأحياء والأسر</h3><p>أُضيفت <a href="families.html?edition=city-new">${num(familyUpdateCount('city-new'))} بطاقة عائلية</a>، ووُسّعت <a href="families.html?edition=city-updated">${num(familyUpdateCount('city-updated'))} بطاقة قائمة</a>. تربط التوسعة بين بقية جدول الوقفيات وتراجم الطبّاخ وفهارس العمارة ووثائق الأسرة، وتبيّن طبيعة أقدم شاهد وتاريخ صلته بحلب. يضمّ الدليل بعد التحديث ${num(familyRecords.length)} بطاقة.</p>
+<h3 id="family-waqf-followup">توسعة الوقفيات وتاريخ العائلات</h3><p>أُضيفت <a href="families.html?edition=waqf-new">${num(familyUpdateCount('waqf-new'))} بطاقة عائلية</a>، وتوسّعت شواهد <a href="families.html?edition=waqf-updated">${num(familyUpdateCount('waqf-updated'))} بطاقة قائمة</a>. استندت الدفعة التي رفعت الدليل إلى ٤٠٨ بطاقات إلى أواخر جدول سجلات المحكمة وما نقله الغزي من <a href="source-family-waqf-index-486.html">سجلات إدارة الأوقاف</a>، وقابلتها مع التراجم وأوصاف المنشآت حيث توافرت.</p>
 <h3 id="family-edition">توسعة دليل العائلات</h3><p>أُضيفت ١٦٩ بطاقة عائلية ووُسّعت ٤٣ بطاقة سابقة، فبلغ <a href="families.html">دليل العائلات</a> ٣١٦ بطاقة. تربط البطاقات الموسّعة أقدم شواهدها بصفحات المراجع، وتشرح صلة الاسم بحلب من خلال تاريخ الوقف أو التعليم أو التجارة أو الملكية أو الإقامة. تستند التوسعة إلى <a href="source-family-waqf-index-key.html">جدول الغزي لوقفيات حلب</a>، وإلى تراجم راغب الطبّاخ، وفهارس العمارة، والمجموعات العائلية المنشورة.</p>
 <h3>الدفعة العاشرة من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=10">٥٠ مقالة</a>، منها ٢٨ عن حلب المعاصرة، و١٨ عن الذاكرة والوثائق، و٤ دراسات عائلية. أُضيفت ٣٥ بطاقة إلى <a href="families.html">دليل العائلات</a> عن أوقاف وأسر ومهن وتعليم وهجرة موثّقة. وتتناول الدفعة سجلات حلب وخرائطها وصورها التاريخية، وتقارير إعادة تأهيل منشآتها وخدماتها.</p>
 <h3>الدفعة التاسعة من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=9">٥٠ مقالة</a>، منها ٢٩ عن المجتمع والحياة اليومية، و٩ عن التعليم والمعرفة، و٨ عن الأدب والصحافة والنشر، و٤ دراسات عائلية. بلغت الموسوعة ٤٥٠ مقالة، وأضيفت ٢٠ بطاقة موثّقة إلى <a href="families.html">دليل العائلات</a> ليضمّ ١١٢ بطاقة. وتربط الدفعة أوصاف العادات وصور المدارس والأسر بفَهارس الصحف والمطبوعات.</p>

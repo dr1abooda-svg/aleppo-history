@@ -13,9 +13,8 @@ const unique=items=>[...new Set(items)];
 const joinNames=names=>names.join('، ');
 const property={ع:'مسقّفات',ر:'أراضٍ',عر:'مسقّفات وأراضٍ'};
 
-export function registerWaqfFollowupSources(addSource,sources){
- const pages=unique([...newWaqfFamilies,...followupWaqfFamilies]
-  .flatMap(entry=>entry.rows.flatMap(row=>[row.page,row.through]))).sort((a,b)=>a-b);
+export function registerWaqfIndexPages(addSource,sources,entries){
+ const pages=unique(entries.flatMap(entry=>entry.rows.flatMap(row=>[row.page,row.through]))).sort((a,b)=>a-b);
  for(const page of pages){
   if(sources[ref(page)])continue;
   const part=page===482?'ختام الجدول الأول وبداية قسم سجلات المحكمة غير المرتّبة زمنيًا'
@@ -27,6 +26,10 @@ export function registerWaqfFollowupSources(addSource,sources){
    `الجزء الثاني، ص ${number(page)}، ${part}`,
    'تنقل الصفحة أسماء وتواريخ هجرية مختصرة مع نوع العين الموقوفة والجهات المسمّاة في القيود.','جدول وقفيات');
  }
+}
+
+export function registerWaqfFollowupSources(addSource,sources){
+ registerWaqfIndexPages(addSource,sources,[...newWaqfFamilies,...followupWaqfFamilies]);
  addSource(abuDargin,'زاوية أبي الدرجين ووقف الريحاوي',author,url(55),'الجزء الثاني، ص ٥٥، وصف أبي الدرجين',
   'يصف الغزي بناء يحيى الريحاوي للمبنى ووقفه، ثم يذكر وقف ابنه موسى على الزاوية.','وصف معلم ونقل وقف');
  addSource(saffahBiography,'أحمد ابن السفّاح وجامع السفّاحية','أبو ذر سبط ابن العجمي، كنوز الذهب في تاريخ حلب',
@@ -175,19 +178,27 @@ const profiles={
  },
 };
 
-export function registerWaqfFollowupRecords(records,eras){
- for(const entry of newWaqfFamilies){
+export function addIndexedWaqfFamilies(records,eras,entries,details={}){
+ for(const entry of entries){
   const {id,name,variants,rows}=entry;
-  const p=profiles[id]||{};
+  const p=details[id]||{};
   if(records[id])throw Error('Duplicate family '+id);
   const witnesses=rows.map(witness);
   const history=[...historyOf(rows),...(p.history||[])];
   const refs=unique([...sourceRefs(rows),indexKey,...history.flatMap(section=>section.refs)]);
-  records[id]={id,name,title:'أسرة '+name,kind:'أسرة',familyExpansion:'waqf-followup',familyUpdate:'waqf-new',
+  records[id]={id,name,title:'أسرة '+name,kind:'أسرة',
    desc:`تسجّل الوقفيات الحلبية اسم ${rows[0].name} في ${digits(rows[0].date)}.`,
    aliases:unique(['آل '+name,...variants,...rows.map(row=>row.name),...(p.aliases||[])]),
    era:periods(rows,eras),place:unique([...locations(rows),...(p.place||[])]),occupation:unique(['الوقف',...(p.occupation||[])]),
    witnesses,earliest:witnesses[0],history,refs,limits:p.limits||commonLimit,related:p.related||[],relatedFamilies:p.relatedFamilies||[]};
+ }
+}
+
+export function registerWaqfFollowupRecords(records,eras){
+ addIndexedWaqfFamilies(records,eras,newWaqfFamilies,profiles);
+ for(const {id} of newWaqfFamilies){
+  records[id].familyExpansion='waqf-followup';
+  records[id].familyUpdate='waqf-new';
  }
  for(const {id,order,rows} of followupWaqfFamilies){
   const record=records[id];

@@ -48,6 +48,7 @@ import {tenthFamilyArticles,tenthFamilySources,registerTenthReleaseFamilies} fro
 import {registerFamilyWaqfRecords,registerFamilyWaqfSources} from './family-waqf-expansion.mjs';
 import {registerFamilyProfileRecords,registerFamilyProfileSources} from './family-profile-expansion.mjs';
 import {registerWaqfFollowupRecords,registerWaqfFollowupSources} from './family-waqf-followup.mjs';
+import {registerFamilyCityRecords,registerFamilyCitySources} from './family-city-profiles.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -276,6 +277,7 @@ for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocume
 registerFamilyWaqfSources(source);
 registerFamilyProfileSources(source);
 registerWaqfFollowupSources(source,sources);
+registerFamilyCitySources(source,sources);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -354,6 +356,7 @@ records.abaji.limits='يتعلق الشاهد الأول بأحمد العبجي
 registerFamilyWaqfRecords(records,eras);
 registerFamilyProfileRecords(records,eras);
 registerWaqfFollowupRecords(records,eras);
+registerFamilyCityRecords(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
