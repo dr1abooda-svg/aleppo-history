@@ -65,6 +65,9 @@ const field=(id,name,items)=>`<label>${name}<select name="${id}"><option value="
 const options=items=>Object.fromEntries([...new Set(items)].map(t=>[t,t]));
 const placeField=field('place','المكان',Object.fromEntries(V(P).map(p=>[p.id,p.title])));
 const periodField=field('era','الفترة',options(eras)),topicField=field('topic','الموضوع',options(V(A).map(a=>a.topic)));
+const batches=[...new Set(V(A).map(a=>a.batch))];
+const latestBatch=batches.at(-1);
+const batchField=field('batch','دفعة النشر',Object.fromEntries(batches.map(batch=>[batch,'الدفعة '+num(batch)])));
 const form=`<form class="query" action="search.html" role="search"><label for="q" class="sr">كلمات البحث</label>${icon('search')}<input type="search" name="q" id="q" placeholder="ابحث عن حيّ، معلم، شخصية أو وثيقة…" maxlength="180"><button>بحث</button></form>`;
 const slides=['07217','03556','engraving','window','map29'];
 pg('index','',`<section class="hero">
@@ -79,6 +82,7 @@ ${form}
 <div class="wrap home">
 ${section('مختارات من الموسوعة','archive','تصفّح الموسوعة')}
 ${collection(['markets','jdayde','mosque'])}
+<div class="buttons"><a class="more" href="archive.html?batch=${latestBatch}">تصفّح مقالات الدفعة الأحدث ${icon('left')}</a></div>
 <div class="panel family-feature"><h2><a href="families.html">دليل العائلات الحلبية</a></h2><p>ابحث عن اسم عائلة، وتتبّع أقدم ذكر لها في مصادر الدليل وصلاتها بأحياء حلب ومهنها.</p>${link('families','تصفّح الأسماء وأسانيدها '+icon('left'),'more')}</div>
 <div class="mapstrip"><div><h2>حلب على الخريطة</h2><p>من باب أنطاكية إلى القلعة، اختر موضعًا واقرأ ما جرى فيه.</p>${link('map','استكشف الخريطة '+icon('left'),'btn')}</div><a href="map.html">${photo('map29',true)}</a></div>
 ${section('من ذاكرة المدينة','memory','شاهد المجموعة')}
@@ -95,7 +99,7 @@ for(const a of V(A)){
  const key='article-'+a.id, refs=[...new Set(a.paras.flatMap(p=>p.refs))], rec=V(R).filter(r=>r.related.includes(a.id)),related=gaps.filter(g=>g[0]===a.id);
  const rest=V(A).filter(b=>a.id!==b.id).sort((b,c)=>weight(c)-weight(b)).slice(0,3);
  function weight(b){return 3*Number(b.topic===a.topic)+b.place.filter(p=>a.place.includes(p)).length+Number(b.paras.some(p=>p.refs.some(v=>refs.includes(v))))}
- idx.push({key,title:a.title,type:'مقالة',topic:[a.topic],era:a.era,place:a.place,pic:a.photos[0],desc:a.lead,terms:[...a.paras.map(p=>p.text),...rec.map(r=>r.title)].join(' ')});
+ idx.push({key,title:a.title,type:'مقالة',batch:a.batch,topic:[a.topic],era:a.era,place:a.place,pic:a.photos[0],desc:a.lead,terms:[...a.paras.map(p=>p.text),...rec.map(r=>r.title)].join(' ')});
  pg(key,a.title,`<div class="columns"><article><small>${esc(a.topic)}</small>${heading(a.title,a.lead===a.summary?'':esc(a.lead))}<div class="buttons">${marks(key)}</div>
  ${a.summary?chips([articleJump(a,1),articleJump(a,2)]):''}
  ${a.photos.length?fig(a.photos[0]):''}
@@ -110,7 +114,7 @@ for(const a of V(A)){
  ${witnessLinks([...a.photos.slice(1),...refs],a.photos[0])}</aside></div>
  ${section('اقرأ أيضًا','archive')}${collection(rest.map(b=>b.id))}`,'archive',a.lead,a.photos[0])
 }
-pg('archive',routes.archive,catalog('موسوعة حلب','اقرأ في تاريخ الأحياء والعمارة والحرف والحياة العامة، وتتبّع مصادر كل مقالة.')+filter(topicField+periodField+placeField)+`<div class="grid">${wrapItems(V(A),'article-',card)}</div>`);
+pg('archive',routes.archive,catalog('موسوعة حلب','اقرأ في تاريخ الأحياء والعمارة والحرف والحياة العامة، وتتبّع مصادر كل مقالة.')+filter(topicField+periodField+placeField+batchField)+`<div class="grid">${wrapItems(V(A),'article-',card)}</div>`);
 const unique=arr=>[...new Set(arr)];
 function connects(list){return {topic:unique(list.map(k=>A[k].topic)),era:unique(list.flatMap(k=>A[k].era)),place:unique(list.flatMap(k=>A[k].place))}}
 const familyLetter=r=>(r.name||r.title).replace(/^ال/,'').replace(/^[أإآ]/,'ا').charAt(0);
@@ -188,6 +192,7 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <p>الشوارع © <a href="https://www.openstreetmap.org/copyright">مساهمو OpenStreetMap</a> بترخيص <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> من <a href="https://download.geofabrik.de/asia/syria.html">Geofabrik</a>. الخطوط محلية بترخيص SIL OFL لكلّ من <a href="assets/Amiri-OFL.txt">Amiri</a> و<a href="assets/Noto-OFL.txt">Noto Sans Arabic</a>.</p>
 <h2>الخصوصية والتشغيل</h2><p>البحث والخرائط يعملان في المتصفّح. لا يجمع الأرشيف طلبات أو مساهمات، ولا يضيف أدوات تتبّع. تنطبق <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">سياسة خصوصية GitHub</a> على الاستضافة. تخضع الروابط الخارجية لسياسة كلّ موقع.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3>الدفعة الثانية من التوسعة</h3><p>أُضيفت <a href="archive.html?batch=2">٥٠ مقالة جديدة</a> عن أحياء حلب وتاريخها وأسرها، فبلغ مجموع الموسوعة ١٠٠ مقالة. أضيفت ٨ بطاقات إلى دليل العائلات ليضم ٢٧ بطاقة، وظهرت ١٦ نقطة إضافية في خريطة المواضع، مع محطات تاريخية جديدة.</p>
 <h3>الدفعة الأولى من التوسعة</h3><p>بلغت الموسوعة ٥٠ مقالة بمستويين للقراءة، منها ١٩ مقالة مطوّرة و٣١ جديدة. يضم <a href="families.html">دليل العائلات الحلبية</a> ١٩ بطاقة، منها ١٦ بطاقة أُضيفت في هذه الدفعة. وفُصلت الفترات التي تخص الأعلام عن الفترات التي تتناولها المقالات المحيطة بهم.</p>
 <p>شملت شواهد العائلات سجلات دور الجديدة، ومصابن في باب النصر وباب قنسرين، ومواد صحفية وتراجم، ومجموعات عائلية تصوّر الحياة الحلبية من أواخر العهد العثماني إلى القرن العشرين. تتواصل مراجعة الأحياء الأقل تمثيلًا وأسماء الأسر في وثائق الوقف والتجارة والتعليم.</p>
 <h3>الإصدار التأسيسي ٥٫٠</h3><p>جُمعت مراحله الخمس في نشر واحد.</p>

@@ -9,8 +9,10 @@ const seen=new Set(['index.html']), map=text('sitemap.xml');
 const base='https://dr1abooda-svg.github.io/aleppo-history/';
 let total=0;
 const related=new Set();
+const batches=new Map();
 for(const a of Object.values(A)){
- assert(a.paras.length>=3&&a.paras[0].refs.length>0,a.id);
+ assert(a.summary&&a.batch&&a.paras.length>=3&&a.paras[0].refs.length>0,a.id);
+ batches.set(a.batch,(batches.get(a.batch)||0)+1);
  const html=text('article-'+a.id+'.html');
  if(a.summary)assert(html.includes('id="study"')&&html.includes('id="reading"'),a.id);
  const comparison=html.match(/compare\.html\?a=([\w-]+)&amp;b=([\w-]+)/);
@@ -19,6 +21,9 @@ for(const a of Object.values(A)){
  for(const id of a.photos){assert(M[id]);related.add(id)}
  for(const id of a.place)assert(P[id]);
 }
+assert.deepEqual([...batches.keys()],Array.from({length:batches.size},(_,i)=>String(i+1)));
+assert([...batches.values()].every(count=>count===50),'Every published batch must have 50 complete articles');
+assert.equal(new Set(Object.values(A).map(a=>a.title)).size,Object.keys(A).length,'Duplicate title');
 for(const p of Object.keys(P))assert(Object.values(A).some(a=>a.place.includes(p)),p);
 for(const r of Object.values(R)){
  assert(r.refs.length&&r.refs.every(x=>S[x])&&r.related.every(x=>A[x]),r.id);
@@ -56,4 +61,4 @@ for(const page of pages){
 for(const page of seen)for(const p of graph[page])seen.add(p);
 assert.deepEqual(pages.filter(p=>!seen.has(p)),[]);
 for(const [,local] of text('assets/site.css').matchAll(/url\(([^)]+)\)/g))assert(fs.existsSync('assets/'+local));
-console.log(JSON.stringify({pages:seen.size,links:total,articles:Object.keys(A).length,sources:Object.keys(S).length,records:Object.keys(R).length,events:events.length,locations:Object.keys(P).length,media:Object.keys(M).length,pairs:pairs.length,investigations:gaps.length,stories:testimonies.length}));
+console.log(JSON.stringify({pages:seen.size,links:total,articles:Object.keys(A).length,batches:Object.fromEntries(batches),sources:Object.keys(S).length,records:Object.keys(R).length,families:Object.values(R).filter(r=>r.kind==='أسرة').length,events:events.length,locations:Object.keys(P).length,media:Object.keys(M).length,pairs:pairs.length,investigations:gaps.length,stories:testimonies.length}));

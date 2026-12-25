@@ -3,6 +3,10 @@ import {expandedHeldArticles} from './expanded-held-articles.mjs';
 import {firstReleaseArticles} from './first-release-articles.mjs';
 import {registerFirstReleaseSources} from './first-release-sources.mjs';
 import {registerFirstReleaseFamilies} from './first-release-families.mjs';
+import {districtArticles,districtPoints} from './second-release-districts.mjs';
+import {registerSecondReleaseSources} from './second-release-sources.mjs';
+import {secondReleaseHistory} from './second-release-history.mjs';
+import {secondReleaseFamilyArticles,registerSecondReleaseFamilies} from './second-release-families.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -217,6 +221,8 @@ export const testimonies=[
 ['الأقمشة قرب السور','يستعيد تاجر من حلب مشهد أقمشة مطبوعة كثيرة الألوان قرب القلعة. وردت الذاكرة في افتتاحية مادة عن الطباعة اليدوية دون تحديد سنة المشهد.','dye','textiles','مشهد غير مؤرّخ']
 ];
 registerFirstReleaseSources(source);
+registerSecondReleaseSources(source);
+for(const point of districtPoints)pin(...point);
 
 const revisedTopics={
  citadel:'المعالم والعمارة الدينية والمدنية',markets:'الاقتصاد والأسواق والصناعات',
@@ -236,14 +242,19 @@ function citedParagraph([heading,ids,text]){
 for(const [id,{summary,additions}] of Object.entries(expandedHeldArticles)){
  const entry=articles[id];
  entry.topic=revisedTopics[id];
+ entry.batch='1';
  entry.summary=summary;
  entry.paras.push(...additions.map(citedParagraph));
 }
-for(const [id,title,topic,period,place,photos,summary,...body] of firstReleaseArticles){
- if(articles[id])throw Error('Duplicate article '+id);
- articles[id]={id,title,topic,era:[...period].map(i=>eras[i]),place:place.split(' ').filter(Boolean),
-  photos:photos.split(' ').filter(Boolean),lead:summary,summary,paras:body.map(citedParagraph)};
+function registerArticles(batch,entries){
+ for(const [id,title,topic,period,place,photos,summary,...body] of entries){
+  if(articles[id])throw Error('Duplicate article '+id);
+  articles[id]={id,title,topic,batch,era:[...period].map(i=>eras[i]),place:place.split(' ').filter(Boolean),
+   photos:photos.split(' ').filter(Boolean),lead:summary,summary,paras:body.map(citedParagraph)};
+ }
 }
+registerArticles('1',firstReleaseArticles);
+registerArticles('2',[...districtArticles,...secondReleaseHistory,...secondReleaseFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -260,6 +271,8 @@ for(const id of ['deyirmendjian','djebedjian'])records[id].related.push('deyirme
 records.matossian.related.push('school-memory-aleppo');
 records.jbeili.related.push('soapworkshops');
 records.zanabili.related.push('soapworkshops');
+registerSecondReleaseFamilies(records,eras);
+for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
 
 function insertEvent(before,...args){
  const position=events.findIndex(e=>e.date===before);
@@ -275,6 +288,17 @@ tramEvent.id='tram-quwwatli';
 insertEvent('٢٠٢٤','٢٠٢١','إدراج القدود الحلبية في القائمة التمثيلية','qudud-halabiya','qudud',4);
 insertEvent('٢٠٢٤','٦ شباط ٢٠٢٣','زلزال وأعمال طوارئ لصون المدينة القديمة','earthquake-2023','after-quake',4);
 ev('٢ كانون الأول ٢٠٢٥','مؤتمر إحياء المكتبة الوقفية','waqf-library','waqf-library',4);
+insertEvent('٣٣٦ هـ','١٤٦ هـ','فلس باسم مدينة حلب في خبر صالح بن علي','abbasid-aleppo','ghazzi-abbasid',1);
+insertEvent('١١٨٤','٥٥٢ هـ','زلازل متتابعة في حلب وحماة','earthquakes-552-ah','ghazzi-quake-552',1);
+insertEvent('١٢١٣–١٢١٤','١٢١٢','إعادة بناء باب النصر في عهد الظاهر غازي','bab-al-nasr','arch-bab-nasr',1);
+insertEvent('١٣٥٤','٦٥٨ هـ','تبدّل الحكم الأيوبي بعد دخول المغول','aleppo-1260','ghazzi-hulagu-after',1);
+insertEvent('١٥٧٤','١٥٠٩','تجديد باب الحديد في عهد قانصوه الغوري','bab-al-hadid','arch-bab-hadid',1);
+insertEvent('١٨٧٧','١٣ آب ١٨٢٢','الزلزال الكبير في حلب ونواحيها','aleppo-earthquake-1822','aleppo-quake-1822-study',2);
+insertEvent('١٨٧٧','١٢٧٥ هـ','تسجيل حجّة ماء قسطل الرمضانية','qastal-ramadaniyya-water-deed','ghazzi-qastal-deed',2);
+insertEvent('١٨٧٧','١٢٨٣ هـ','تشكيل مجلس حلب البلدي بحسب الغزي','aleppo-municipal-council','ghazzi-municipal',2);
+insertEvent('١٩١٢','١٩٠٤','إزالة باب الفرج وتحول موضعه إلى ساحة','bab-al-faraj-square','arch-bab-faraj',3);
+insertEvent('١٩٢٩','١٩١٨','تبدّل الإدارة في حلب بعد الانسحاب العثماني','aleppo-transition-1918','ghazzi-end-ottoman',3);
+insertEvent('١٩٢٩','١٩١٩','زيارة لجنة كينغ وكرين لحلب','king-crane-aleppo-1919','ghazzi-commission',3);
 
 export {eras};
 
