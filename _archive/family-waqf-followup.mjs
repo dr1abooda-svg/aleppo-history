@@ -159,6 +159,10 @@ const profiles={
  'bayluni-waqf-family':{
   history:[paragraph('زاوية البيلوني','يرد فتح الله بن محمود البيلوني في وقف سنة ١٠٤١هـ، وفيه ذكر زاوية البيلوني. أما قيد ٩٩٠هـ فيسمّي الشيخ محمود بن محمد البيلوني. ويمكن استخدام الصيغتين والصفحتين لمراجعة صلة الفرع بالمؤسسة.',ref(428),ref(487))],
  },
+ 'muwaqqi-aleppo-family':{
+  earliest:{ref:ref(443),date:'١١٧٨هـ',note:'يسمّي جدول سجلات المحكمة عبد الله وحسن بن أسعد الموقّع في قيد وقف على الذرية.'},
+  history:[paragraph('الموقّع بين وقف الذرية وباب النصر','يذكر سجل المحكمة عبد الله وحسن بن أسعد الموقّع في سنة ١١٧٨هـ. وفي سجل سنة ١١٨٧هـ يرد اسم عبد الله وحسب الله موقع، ويذكر القيد الذرية وفقراء محلة باب النصر. وترد فاطمة بنت أمين الموقّع في قيد لاحق، فتتيح الشواهد مقارنة صيغ الاسم وتتبّع كل صاحب وقف في وثيقته.',ref(443),ref(498),'b10-mawahibi-waqf-women')],
+ },
  'ashekji-waqf-family':{
   aliases:['إشكجي'],
   earliest:{ref:ref(501),date:'١١٤٨هـ بحسب سجل إدارة الأوقاف',note:'يرد اسم مريم بنت خليل أشكجي في سجل إدارة الأوقاف سنة ١١٤٨هـ. وتذكر سجلات المحكمة الاسم نفسه سنة ١٢٤٨هـ، مع اشتراك القيدين في ذكر الشعبانية.'},
@@ -194,7 +198,8 @@ export function registerWaqfFollowupRecords(records,eras){
   record.earliest=earlier||record.earliest||record.witnesses[0];
   const additional=witnesses.filter(w=>w.ref!==p.earliest?.ref||!p.earliest.date.startsWith(w.date));
   const newlyDated=[...(p.earliest?[p.earliest]:[]),...(p.witnesses||[]),...additional];
-  record.witnesses=earlier?[...newlyDated,...record.witnesses]:[...record.witnesses,...newlyDated];
+  const prior=record.witnesses.filter(w=>w.ref!==p.earliest?.ref||w.date!==p.earliest.date);
+  record.witnesses=earlier?[...newlyDated,...prior]:[...prior,...newlyDated];
   record.history=[...(p.history||historyOf(rows)),...(record.history||[])];
   record.refs=unique([...record.refs,...sourceRefs(rows),indexKey,...record.history.flatMap(section=>section.refs),...newlyDated.map(w=>w.ref)]);
   record.aliases=unique([...record.aliases,...rows.map(row=>row.name),...(p.aliases||[])]);

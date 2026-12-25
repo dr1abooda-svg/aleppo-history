@@ -32,11 +32,16 @@ for(const [id,p] of Object.entries(P)){
  assert(p.lon>west&&p.lon<east&&p.lat>south&&p.lat<north,'Map point outside coverage: '+id);
 }
 const familyNames=new Set();
+const hijriYear=date=>Number(date.match(/^([٠-٩]{3,4})هـ/u)?.[1].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 for(const r of Object.values(R)){
  assert(r.refs.length&&r.refs.every(x=>S[x])&&r.related.every(x=>A[x]),r.id);
  for(const x of r.place||[])assert(P[x],r.id);
  for(const w of r.witnesses||[])assert(w.date&&w.note&&r.refs.includes(w.ref),r.id);
- if(r.earliest)assert(r.witnesses?.some(w=>w.date===r.earliest.date&&w.ref===r.earliest.ref),r.id);
+ if(r.earliest){
+  assert(r.witnesses?.some(w=>w.date===r.earliest.date&&w.ref===r.earliest.ref),r.id);
+  const year=hijriYear(r.earliest.date);
+  if(Number.isFinite(year))assert(!r.witnesses.some(w=>hijriYear(w.date)<year),'Earlier Hijri witness: '+r.id);
+ }
  for(const section of r.history||[])assert(section.heading&&section.text&&section.refs.length&&section.refs.every(ref=>r.refs.includes(ref)),r.id);
  for(const id of r.relatedFamilies||[])assert(id!==r.id&&R[id]?.kind==='أسرة',r.id+' -> '+id);
  if(r.kind==='أسرة'){
