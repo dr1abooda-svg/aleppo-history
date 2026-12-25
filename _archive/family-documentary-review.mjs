@@ -1,0 +1,31 @@
+export const unique=values=>[...new Set(values)];
+export const witness=(ref,date,note)=>({ref,date,note});
+export const section=(heading,text,...refs)=>({heading,text,refs:unique(refs)});
+
+export function reviseFamily(records,id,profile){
+ const record=records[id];
+ if(record?.kind!=='أسرة')throw Error('Unknown family '+id);
+ const earliest=profile.earliest==='first'?record.witnesses[0]:profile.earliest||record.earliest;
+ const combined=[...(earliest?[earliest]:[]),...(profile.witnesses||[]),...record.witnesses];
+ const history=[...profile.history,...(record.history||[])];
+ record.witnesses=[...new Map(combined.map(w=>[`${w.ref}|${w.date}|${w.note}`,w])).values()];
+ record.earliest=earliest;
+ record.history=history;
+ record.refs=unique([...record.refs,...record.witnesses.map(w=>w.ref),...history.flatMap(s=>s.refs)]);
+ record.aliases=unique([...record.aliases,...(profile.aliases||[])]);
+ record.place=unique([...record.place,...(profile.place||[])]);
+ record.relatedFamilies=unique([...(record.relatedFamilies||[]),...(profile.relatedFamilies||[])]);
+ record.occupation=unique([...(record.occupation||[]),...(profile.occupation||[])]);
+ if(profile.limits)record.limits=profile.limits;
+ record.familyDocumentary='documentary-updated';
+}
+
+export function addDocumentedFamily(records,eras,profile){
+ const {id,name,witnesses,history}=profile;
+ if(records[id])throw Error('Duplicate family '+id);
+ const refs=unique([...witnesses.map(w=>w.ref),...history.flatMap(s=>s.refs)]);
+ records[id]={id,name,title:'أسرة '+name,kind:'أسرة',era:[eras[profile.era]],place:profile.place||[],
+  aliases:unique(['آل '+name,...profile.aliases]),desc:profile.desc,witnesses,
+  earliest:witnesses[0],history,limits:profile.limits,occupation:profile.occupation||[],
+  refs,related:profile.related||[],relatedFamilies:profile.relatedFamilies||[],familyDocumentary:'documentary-new'};
+}

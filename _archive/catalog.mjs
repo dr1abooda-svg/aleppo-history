@@ -49,6 +49,11 @@ import {registerFamilyWaqfRecords,registerFamilyWaqfSources} from './family-waqf
 import {registerFamilyProfileRecords,registerFamilyProfileSources} from './family-profile-expansion.mjs';
 import {registerWaqfFollowupRecords,registerWaqfFollowupSources} from './family-waqf-followup.mjs';
 import {registerFamilyCityRecords,registerFamilyCitySources} from './family-city-profiles.mjs';
+import {addDocumentedFamily,reviseFamily} from './family-documentary-review.mjs';
+import {addAlbumContextSources,albumCorrections} from './family-album-context.mjs';
+import {albumAdditions} from './family-album-additions.mjs';
+import {addMerchantSources,merchantAdditions,merchantCorrections} from './family-merchant-context.mjs';
+import {addCityDateSources,cityDateAdditions,cityDateCorrections} from './family-city-dates.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -278,6 +283,9 @@ registerFamilyWaqfSources(source);
 registerFamilyProfileSources(source);
 registerWaqfFollowupSources(source,sources);
 registerFamilyCitySources(source,sources);
+addAlbumContextSources(source);
+addMerchantSources(source);
+addCityDateSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -357,6 +365,8 @@ registerFamilyWaqfRecords(records,eras);
 registerFamilyProfileRecords(records,eras);
 registerWaqfFollowupRecords(records,eras);
 registerFamilyCityRecords(records,eras);
+for(const family of [...albumAdditions,...merchantAdditions,...cityDateAdditions])addDocumentedFamily(records,eras,family);
+for(const [id,profile] of Object.entries({...albumCorrections,...merchantCorrections,...cityDateCorrections}))reviseFamily(records,id,profile);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');

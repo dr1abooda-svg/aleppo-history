@@ -45,12 +45,14 @@ for(const r of Object.values(R)){
  for(const section of r.history||[])assert(section.heading&&section.text&&section.refs.length&&section.refs.every(ref=>r.refs.includes(ref)),r.id);
  for(const id of r.relatedFamilies||[])assert(id!==r.id&&R[id]?.kind==='أسرة',r.id+' -> '+id);
  if(r.kind==='أسرة'){
+  assert(r.history?.length,'Missing family history: '+r.id);
   const name=r.name.normalize('NFKC').replace(/[\u0640\u064b-\u065f\u0670]/g,'')
    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim().replace(/^ال/,'');
   assert(name&&!familyNames.has(name),'Duplicate family name: '+r.name);
   familyNames.add(name);
   if(r.familyUpdate)assert(['waqf-new','waqf-updated'].includes(r.familyUpdate)&&r.earliest&&r.history?.length,r.id);
   if(r.familyReview)assert(['city-new','city-updated'].includes(r.familyReview)&&r.witnesses?.length&&r.history?.length,r.id);
+  if(r.familyDocumentary)assert(['documentary-new','documentary-updated'].includes(r.familyDocumentary)&&r.earliest&&r.history?.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
@@ -78,7 +80,7 @@ for(const page of pages){
  if(file.endsWith('.html'))graph[page].push(file);
  if(dest.hash)assert(text(file).includes('id="'+dest.hash.slice(1)+'"'),link);
  if(dest.searchParams.has('place'))assert(P[dest.searchParams.get('place')]);
- if(dest.searchParams.has('edition'))assert(file==='families.html'&&Object.values(R).some(r=>[r.familyUpdate,r.familyReview].includes(dest.searchParams.get('edition'))),link);
+ if(dest.searchParams.has('edition'))assert(file==='families.html'&&Object.values(R).some(r=>[r.familyUpdate,r.familyReview,r.familyDocumentary].includes(dest.searchParams.get('edition'))),link);
  for(const key of ['a','b'])if(dest.searchParams.has(key))assert(S[dest.searchParams.get(key)]);
  }
 }
