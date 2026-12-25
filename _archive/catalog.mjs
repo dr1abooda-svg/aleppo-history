@@ -34,6 +34,12 @@ import {eighthOpeningArticles,eighthOpeningSources} from './eighth-release-openi
 import {eighthArtArticles,eighthArtSources} from './eighth-release-arts.mjs';
 import {eighthLetterArticles,eighthLetterSources} from './eighth-release-letters.mjs';
 import {eighthFamilyArticles,eighthFamilySources,registerEighthReleaseFamilies} from './eighth-release-family.mjs';
+import {ninthOpeningArticles,ninthOpeningSources} from './ninth-release-opening.mjs';
+import {ninthCustomArticles,ninthCustomSources} from './ninth-release-customs.mjs';
+import {ninthDailyArticles,ninthDailySources} from './ninth-release-daily.mjs';
+import {ninthEducationArticles,ninthEducationSources} from './ninth-release-education.mjs';
+import {ninthLetterArticles,ninthLetterSources} from './ninth-release-letters.mjs';
+import {ninthFamilyArticles,ninthFamilySources,registerNinthReleaseFamilies} from './ninth-release-family.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -254,7 +260,8 @@ for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocume
  fifthOpeningSources,fifthArchitectureSources,fifthEconomySources,fifthFamilySources,
  sixthOpeningSources,sixthFoodSources,sixthEconomySources,sixthSocietySources,sixthFamilySources,
  seventhOpeningSources,seventhEducationSources,seventhHistoricalSources,seventhRecentSources,seventhFamilySources,
- eighthOpeningSources,eighthArtSources,eighthLetterSources,eighthFamilySources]){
+ eighthOpeningSources,eighthArtSources,eighthLetterSources,eighthFamilySources,
+ ninthOpeningSources,ninthCustomSources,ninthDailySources,ninthEducationSources,ninthLetterSources,ninthFamilySources]){
  for(const row of list)source(...row);
 }
 for(const point of districtPoints)pin(...point);
@@ -297,6 +304,7 @@ registerArticles('5',[...fifthOpeningArticles,...fifthArchitectureArticles,...fi
 registerArticles('6',[...sixthOpeningArticles,...sixthFoodArticles,...sixthEconomyArticles,...sixthSocietyArticles,...sixthFamilyArticles]);
 registerArticles('7',[...seventhOpeningArticles,...seventhEducationArticles,...seventhHistoricalArticles,...seventhRecentArticles,...seventhFamilyArticles]);
 registerArticles('8',[...eighthOpeningArticles,...eighthArtArticles,...eighthLetterArticles,...eighthFamilyArticles]);
+registerArticles('9',[...ninthOpeningArticles,...ninthCustomArticles,...ninthDailyArticles,...ninthEducationArticles,...ninthLetterArticles,...ninthFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -320,8 +328,12 @@ registerFifthReleaseFamilies(records,eras);
 registerSixthReleaseFamilies(records,eras);
 registerSeventhReleaseFamilies(records,eras);
 registerEighthReleaseFamilies(records,eras);
+registerNinthReleaseFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
+records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.wakil.related.push('wakil-courtyard-life-1976');
+records.topdjian.related.push('armenian-catholic-school-telal-teacher');
+for(const id of ['deyirmendjian','djebedjian'])records[id].related.push('grtasirats-school-picnic-1935','sebil-family-outing-1934');
 for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
 
 function insertEvent(before,...args){
@@ -400,6 +412,15 @@ insertEvent('نحو ١٣٠٧ هـ','٢٥ تموز ١٨٧٩','صدور جريدة
 insertEvent('١٩١٩','٦ ربيع الأول ١٣٣٧ هـ','صدور أول عدد من جريدة حلب الرسمية العربية','aleppo-official-gazette-arab-period','b8-armenian-stage-early',3);
 insertEvent('١٩٢٩','١٣٤١ هـ','تأسيس راغب الطباخ وشركائه المطبعة العلمية','tabbakh-ilmiyya-press','b8-tabbakh-aleppo-printing',3);
 insertEvent('٢٠١٧','٢٠١٦','بدء العمل على ملف ترشيح القدود الحلبية','aleppo-qudud-community-dossier','b8-qudud-community-nomination',4);
+insertEvent('١٨٥٧','١٧٥٦','نشر وصف ألكسندر راسل لحلب ونواحيها','russell-aleppo-bath-schedules','b9-russell-bathing-hours',2);
+insertEvent('١٩١٨','٢١ أيار ١٩٠٩','صدور التقدّم بصيغتها الجديدة في حلب','taqaddum-knayder-newspaper-1909','b9-taraazi-taqaddum',2);
+insertEvent('١٩٢٩','حزيران ١٩٢٤','بدء صدور جريدة الكلمة في حلب','al-kalima-periodical-1924-1930','b9-kalima-1930-volume',3);
+insertEvent('١٩٢٩','١٩٢٧','بدء صدور مجلة الحديث الحلبية','hadith-aleppo-magazine-1942','b9-hadith-1942-index',3);
+insertEvent('١٩٢٩','نيسان ١٩٢٨','صدور الأهالي باسم شاكر نعمت الشعباني','al-ahali-aleppo-press-1928','b9-ahali-1928-volume',3);
+insertEvent('١٩٦٣','أيّار ١٩٣٥','رحلة مدرسة غرتاسيرات إلى متنزه دجنكي','grtasirats-school-picnic-1935','b9-jengie-school-picnic',3);
+insertEvent('١٩٦٣','١٩٤٧','افتتاح ثانوية كارين يب في الميدان','karen-jeppe-school-shelter-1947','b9-karen-jeppe-site',3,'maydan');
+insertEvent('١٩٨٦','١٩٨٥','توثيق مدرسة هايكازيان في دار غزالة','haygazian-school-ghazaleh-1985','b9-haygazian-kunz',3,'jdayde');
+ev('٩ حزيران ٢٠٢٦','زيارة مجمع الكفاح المدرسي خلال أعمال تأهيله','al-kifah-school-rehabilitation-2026','b9-kifah-rehabilitation',4);
 
 export {eras};
 
