@@ -72,6 +72,9 @@ import {addWorkshopPressSources,workshopPressAdditions} from './family-workshop-
 import {addWorkshopSchoolSources,workshopSchoolAdditions,workshopSchoolCorrections} from './family-workshop-school.mjs';
 import {addMarriageRegisterSources,marriageRegisterAdditions,marriageRegisterCorrections} from './family-marriage-registers.mjs';
 import {addMarriageCourtSources,marriageCourtAdditions,marriageCourtCorrections} from './family-marriage-court-context.mjs';
+import {addEarlyGenizaSources,earlyGenizaAdditions,earlyGenizaCorrections} from './family-medieval-geniza.mjs';
+import {addEarlyContractSources,earlyContractAdditions,earlyContractCorrections} from './family-early-contracts.mjs';
+import {addEarlyHanbaliSources,earlyHanbaliAdditions,earlyHanbaliCorrections} from './family-early-hanbali.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -317,6 +320,9 @@ addWorkshopPressSources(source);
 addWorkshopSchoolSources(source);
 addMarriageRegisterSources(source);
 addMarriageCourtSources(source);
+addEarlyGenizaSources(source);
+addEarlyContractSources(source);
+addEarlyHanbaliSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -415,6 +421,10 @@ for(const family of [...marriageRegisterAdditions,...marriageCourtAdditions])
  addDocumentedFamily(records,eras,family,'familyMarriage');
 for(const corrections of [marriageRegisterCorrections,marriageCourtCorrections])
  for(const [id,profile] of Object.entries(corrections))reviseFamily(records,id,profile,'familyMarriage');
+for(const family of [...earlyGenizaAdditions,...earlyContractAdditions,...earlyHanbaliAdditions])
+ addDocumentedFamily(records,eras,family,'familyEarly');
+for(const corrections of [earlyGenizaCorrections,earlyContractCorrections,earlyHanbaliCorrections])
+ for(const [id,profile] of Object.entries(corrections))reviseFamily(records,id,profile,'familyEarly');
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
