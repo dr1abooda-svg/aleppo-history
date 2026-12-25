@@ -20,6 +20,11 @@ import {fifthOpeningArticles,fifthOpeningSources} from './fifth-release-opening.
 import {fifthArchitectureArticles,fifthArchitectureSources} from './fifth-release-architecture.mjs';
 import {fifthEconomyArticles,fifthEconomySources} from './fifth-release-economy.mjs';
 import {fifthFamilyArticles,fifthFamilySources,registerFifthReleaseFamilies} from './fifth-release-families.mjs';
+import {sixthOpeningArticles,sixthOpeningSources} from './sixth-release-opening.mjs';
+import {sixthFoodArticles,sixthFoodSources} from './sixth-release-food.mjs';
+import {sixthEconomyArticles,sixthEconomySources} from './sixth-release-economy.mjs';
+import {sixthSocietyArticles,sixthSocietySources} from './sixth-release-society.mjs';
+import {sixthFamilyArticles,sixthFamilySources,registerSixthReleaseFamilies} from './sixth-release-families.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -237,7 +242,8 @@ registerFirstReleaseSources(source);
 registerSecondReleaseSources(source);
 registerThirdReleaseSources(source);
 for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocumentSources,fourthPlacesFamilySources,
- fifthOpeningSources,fifthArchitectureSources,fifthEconomySources,fifthFamilySources]){
+ fifthOpeningSources,fifthArchitectureSources,fifthEconomySources,fifthFamilySources,
+ sixthOpeningSources,sixthFoodSources,sixthEconomySources,sixthSocietySources,sixthFamilySources]){
  for(const row of list)source(...row);
 }
 for(const point of districtPoints)pin(...point);
@@ -277,6 +283,7 @@ registerArticles('2',[...districtArticles,...secondReleaseHistory,...secondRelea
 registerArticles('3',[...thirdReleaseOpeningArticles,...thirdReleaseNeighbourhoods,...thirdReleaseArchitecture,...thirdReleaseFamilyArticles]);
 registerArticles('4',[...fourthReleaseOpeningArticles,...fourthMedievalArticles,...fourthDocumentArticles,...fourthArchitectureArticles,...fourthFamilyArticles]);
 registerArticles('5',[...fifthOpeningArticles,...fifthArchitectureArticles,...fifthEconomyArticles,...fifthFamilyArticles]);
+registerArticles('6',[...sixthOpeningArticles,...sixthFoodArticles,...sixthEconomyArticles,...sixthSocietyArticles,...sixthFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -297,6 +304,9 @@ registerSecondReleaseFamilies(records,eras);
 registerThirdReleaseFamilies(records,eras);
 registerFourthReleaseFamilies(records,eras);
 registerFifthReleaseFamilies(records,eras);
+registerSixthReleaseFamilies(records,eras);
+records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
+records.wakil.related.push('wakil-courtyard-life-1976');
 for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
 
 function insertEvent(before,...args){
@@ -353,6 +363,11 @@ insertEvent('١٣ آب ١٨٢٢','١١٧٦ هـ','تجديد حمام الصال
 insertEvent('١٩٠٤','١٣٢١ هـ','معرض الصناعات في المدرسة الإعدادية بالجميلية','jamiliyya-industry-exhibition','b5-industrial-fair',2,'jamiliyeh');
 insertEvent('٢٠٢١','٢٠١٨–٢٠١٩','المشروع التجريبي لإعادة الخدمات في سوق السقطية','saqatiyya-services-retail','b5-saqatiyya-services',4,'suq');
 insertEvent('٦ شباط ٢٠٢٣','٢٠٢١–٢٠٢٢','تأهيل سوق الحبال قرب الجامع الكبير','hibal-market-business-return','b5-hibal-rehab',4,'great suq');
+insertEvent('١٢٨٣ هـ','١٢٨٠ هـ','تهيئة الميدان الأخضر للتنزّه والموسيقى','green-field-public-leisure','b6-model-dairy',2);
+insertEvent('١٣٢١ هـ','نحو ١٣٠٧ هـ','تجربة نموذج الزراعة ثم دار اللبن','model-farm-milk-house-aleppo','b6-model-dairy',2);
+insertEvent('١٩١٨','١٣٣١ هـ','إنشاء مخازن جديدة في جادة الصالحية','salihiyya-thirteen-stores','b6-salihiyya-stores',3,'jallum suq');
+insertEvent('١٩٨٦','١٩٧٦','توثيق مشهد يومي في فناء بيت وكيل','wakil-courtyard-life-1976','b6-wakil-life-1976',3,'jdayde');
+insertEvent('٢٠٢١','٢٦ حزيران ٢٠١٩','إعلان ختام مشروع دعم الورش في أربعة أسواق قديمة','four-old-souks-livelihoods-2019','b6-four-souks',4,'suq jdayde');
 
 export {eras};
 
