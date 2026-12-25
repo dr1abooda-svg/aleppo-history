@@ -16,6 +16,10 @@ import {thirdReleasePoints} from './third-release-points.mjs';
 import {fourthReleaseOpeningArticles,fourthReleaseOpeningSources} from './fourth-release-opening.mjs';
 import {fourthDocumentArticles,fourthDocumentSources,fourthHistorySources,fourthMedievalArticles} from './fourth-release-history.mjs';
 import {fourthArchitectureArticles,fourthFamilyArticles,fourthPlacesFamilySources,registerFourthReleaseFamilies} from './fourth-release-places-families.mjs';
+import {fifthOpeningArticles,fifthOpeningSources} from './fifth-release-opening.mjs';
+import {fifthArchitectureArticles,fifthArchitectureSources} from './fifth-release-architecture.mjs';
+import {fifthEconomyArticles,fifthEconomySources} from './fifth-release-economy.mjs';
+import {fifthFamilyArticles,fifthFamilySources,registerFifthReleaseFamilies} from './fifth-release-families.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -232,7 +236,8 @@ export const testimonies=[
 registerFirstReleaseSources(source);
 registerSecondReleaseSources(source);
 registerThirdReleaseSources(source);
-for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocumentSources,fourthPlacesFamilySources]){
+for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocumentSources,fourthPlacesFamilySources,
+ fifthOpeningSources,fifthArchitectureSources,fifthEconomySources,fifthFamilySources]){
  for(const row of list)source(...row);
 }
 for(const point of districtPoints)pin(...point);
@@ -271,6 +276,7 @@ registerArticles('1',firstReleaseArticles);
 registerArticles('2',[...districtArticles,...secondReleaseHistory,...secondReleaseFamilyArticles]);
 registerArticles('3',[...thirdReleaseOpeningArticles,...thirdReleaseNeighbourhoods,...thirdReleaseArchitecture,...thirdReleaseFamilyArticles]);
 registerArticles('4',[...fourthReleaseOpeningArticles,...fourthMedievalArticles,...fourthDocumentArticles,...fourthArchitectureArticles,...fourthFamilyArticles]);
+registerArticles('5',[...fifthOpeningArticles,...fifthArchitectureArticles,...fifthEconomyArticles,...fifthFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -290,6 +296,7 @@ records.zanabili.related.push('soapworkshops');
 registerSecondReleaseFamilies(records,eras);
 registerThirdReleaseFamilies(records,eras);
 registerFourthReleaseFamilies(records,eras);
+registerFifthReleaseFamilies(records,eras);
 for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
 
 function insertEvent(before,...args){
@@ -335,6 +342,17 @@ insertEvent('١٢٧٥ هـ','١٢٥٦ هـ','عودة الإدارة العثم�
 insertEvent('١٩٢٩','١٩٢٠','إعلان حكومة حلب في عهد الانتداب','aleppo-mandate-state','french-mandate-foundations',3,'citadel');
 insertEvent('١٩٢٩','١٩٢٢–١٩٢٥','حلب من الاتحاد السوري إلى دولة سورية','aleppo-federation-damascus','b4-french-cadastre',3,'citadel');
 insertEvent('١٩٦٣','١٩٤٦','قيام قنصلية عامة فرنسية في حلب بعد انتهاء المندوبية','aleppo-independence-diplomatic-record','b4-french-civil',3,'citadel');
+insertEvent('١٤٦ هـ','٦٩٥ م','سك فلس نحاسي في حلب في عهد عبد الملك','umayyad-aleppo-copper-falus','b5-umayyad-falus',1,'citadel');
+insertEvent('١١٤٩','٥٤١ هـ','تأريخ عمارة مسجد ابن الإسكافي في كتابة بابه','iskafi-darb-al-banat','b5-iskafi-mosque',1,'hospital');
+insertEvent('١١٨٤','٥٧٤ هـ','وقف خانقاه ست العراق قرب البيمارستان الكاملي','sitt-al-iraq-khanqah','b5-qadi-khan',1,'hospital');
+insertEvent('٧٨٠ هـ','٧٤٢ هـ','إنشاء خان الزيت في المصابن بحسب الغزي','zayt-khan-ashraf-kujuk','b5-hajjarin-qastal',1,'jallum');
+insertEvent('١٥٠٧','٨٨٥ هـ','عمارة جامع باب الأحمر','bab-ahmar-oghlu-bek-mosque','b5-ahmar-mosque',1,'bab-ahmar');
+insertEvent('١٦٠٠–١٦٠٣','١٠٠٣ هـ','تاريخ خان الحبالين في سوق القطن','cotton-market-habbaleen','b5-cotton-market',2,'suq');
+insertEvent('١٠٤٨ هـ','١٦١٢','استعادة العمل في جمارك مرفأ الإسكندرونة','iskenderun-port-aleppo','b5-masters-alexandretta',2);
+insertEvent('١٣ آب ١٨٢٢','١١٧٦ هـ','تجديد حمام الصالحية في المصابن','salihiyya-new-hammam','b5-hajjarin-qastal',2,'jallum');
+insertEvent('١٩٠٤','١٣٢١ هـ','معرض الصناعات في المدرسة الإعدادية بالجميلية','jamiliyya-industry-exhibition','b5-industrial-fair',2,'jamiliyeh');
+insertEvent('٢٠٢١','٢٠١٨–٢٠١٩','المشروع التجريبي لإعادة الخدمات في سوق السقطية','saqatiyya-services-retail','b5-saqatiyya-services',4,'suq');
+insertEvent('٦ شباط ٢٠٢٣','٢٠٢١–٢٠٢٢','تأهيل سوق الحبال قرب الجامع الكبير','hibal-market-business-return','b5-hibal-rehab',4,'great suq');
 
 export {eras};
 
