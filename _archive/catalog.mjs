@@ -13,6 +13,9 @@ import {thirdReleaseNeighbourhoods} from './third-release-neighbourhoods.mjs';
 import {thirdReleaseArchitecture} from './third-release-architecture.mjs';
 import {thirdReleaseFamilyArticles,registerThirdReleaseFamilies} from './third-release-families.mjs';
 import {thirdReleasePoints} from './third-release-points.mjs';
+import {fourthReleaseOpeningArticles,fourthReleaseOpeningSources} from './fourth-release-opening.mjs';
+import {fourthDocumentArticles,fourthDocumentSources,fourthHistorySources,fourthMedievalArticles} from './fourth-release-history.mjs';
+import {fourthArchitectureArticles,fourthFamilyArticles,fourthPlacesFamilySources,registerFourthReleaseFamilies} from './fourth-release-places-families.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -229,6 +232,9 @@ export const testimonies=[
 registerFirstReleaseSources(source);
 registerSecondReleaseSources(source);
 registerThirdReleaseSources(source);
+for(const list of [fourthReleaseOpeningSources,fourthHistorySources,fourthDocumentSources,fourthPlacesFamilySources]){
+ for(const row of list)source(...row);
+}
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -264,6 +270,7 @@ function registerArticles(batch,entries){
 registerArticles('1',firstReleaseArticles);
 registerArticles('2',[...districtArticles,...secondReleaseHistory,...secondReleaseFamilyArticles]);
 registerArticles('3',[...thirdReleaseOpeningArticles,...thirdReleaseNeighbourhoods,...thirdReleaseArchitecture,...thirdReleaseFamilyArticles]);
+registerArticles('4',[...fourthReleaseOpeningArticles,...fourthMedievalArticles,...fourthDocumentArticles,...fourthArchitectureArticles,...fourthFamilyArticles]);
 const documentedPeoplePeriods={
  sayf:'1',mutanabbi:'1',firas:'1',nour:'1',traveller:'1',zaher:'1',dayfa:'1',
  yusuf:'1',arghun:'1',ghuri:'1',isa:'2',kawakibi:'2',attar:'2',anis:'34'
@@ -282,6 +289,7 @@ records.jbeili.related.push('soapworkshops');
 records.zanabili.related.push('soapworkshops');
 registerSecondReleaseFamilies(records,eras);
 registerThirdReleaseFamilies(records,eras);
+registerFourthReleaseFamilies(records,eras);
 for(const id of ['jbeili','zanabili']) records[id].place=[...new Set([...records[id].place,'bab-nasr'])];
 
 function insertEvent(before,...args){
@@ -313,6 +321,20 @@ insertEvent('١٩٢٩','١٩١٩','زيارة لجنة كينغ وكرين لح�
 insertEvent('١١٨٤','١١٥٠','تأسيس المدرسة الشعيبية في جوار باب أنطاكية','shuaybiyya-madrasa','arch-shuaybiyya',1);
 insertEvent('١٥٠٧','١٤٠٨','إتمام عمارة الجامع الأطروش','utrush-mosque','arch-utrush',1);
 insertEvent('١٥٠٧','١٤٩١','بناء كنيسة الأربعين شهيدًا في الجديدة','forty-martyrs-cathedral','aleppo-fourty-martyrs',1);
+
+insertEvent('الألف الثاني ق.م.','القرن ٢٤ ق.م.','ذكر حلب ومعبد هَدّا في ألواح إيبلا','ebla-hadda-halab','b4-ebla-hadda',0,'citadel');
+insertEvent('نحو ٩٠٠ ق.م.','القرن ١١ ق.م. تقريبًا','نقش إهداء تايتا في معبد حلب','taita-hieroglyphs-aleppo','b4-hawkins',0,'citadel');
+insertEvent('٣٣٦ هـ','٢٩٠ هـ','خبر أبي الأغر وأهل حلب عند قدوم القرامطة','aleppo-qarmatian-entry','b4-abhar',1,'citadel');
+insertEvent('١١٤٩','٥٢٢ هـ','انتقال حلب وقلعتها إلى عماد الدين زنكي','imad-al-din-zengi-aleppo','b4-zengi-delegation',1,'citadel');
+insertEvent('١١٤٩','٥٤١ هـ','تولّي نور الدين محمود حلب','nur-al-din-succeeds-aleppo','b4-nur-inheritance',1,'citadel');
+insertEvent('١٤٠٨','٧٨٠ هـ','تاريخ تأسيس جامع البياضة في سجل آركنت','bayyada-sarwi-mosque','b4-bayyada-mosque',1,'bayyada');
+insertEvent('١٤٠٨','٨٠٣ هـ','قدوم تيمور إلى حلب','timur-aleppo-803','b4-timur-aleppo',1,'citadel');
+insertEvent('١٦٥٣','١٠٤٨ هـ','زيارة السلطان مراد الرابع','murad-iv-aleppo-visit','b4-murad',2,'citadel');
+insertEvent('١٢٧٥ هـ','١٧ تموز ١٨٣٢','دخول إبراهيم باشا حلب في رواية الطباخ','ibrahim-pasha-enters-aleppo','b4-ibrahim-enters',2,'citadel');
+insertEvent('١٢٧٥ هـ','١٢٥٦ هـ','عودة الإدارة العثمانية إلى حلب','ibrahim-pasha-leaves-aleppo','b4-ibrahim-leaves',2,'citadel');
+insertEvent('١٩٢٩','١٩٢٠','إعلان حكومة حلب في عهد الانتداب','aleppo-mandate-state','french-mandate-foundations',3,'citadel');
+insertEvent('١٩٢٩','١٩٢٢–١٩٢٥','حلب من الاتحاد السوري إلى دولة سورية','aleppo-federation-damascus','b4-french-cadastre',3,'citadel');
+insertEvent('١٩٦٣','١٩٤٦','قيام قنصلية عامة فرنسية في حلب بعد انتهاء المندوبية','aleppo-independence-diplomatic-record','b4-french-civil',3,'citadel');
 
 export {eras};
 
