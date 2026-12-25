@@ -1,4 +1,5 @@
 import {articles as A, points as P, media as M, sources as S, records as R, events, gaps, pairs, testimonies} from './catalog.mjs';
+import {familyEditions} from './family-documentary-review.mjs';
 import {fileURLToPath} from 'node:url';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -53,6 +54,7 @@ for(const r of Object.values(R)){
   if(r.familyUpdate)assert(['waqf-new','waqf-updated'].includes(r.familyUpdate)&&r.earliest&&r.history?.length,r.id);
   if(r.familyReview)assert(['city-new','city-updated'].includes(r.familyReview)&&r.witnesses?.length&&r.history?.length,r.id);
   if(r.familyDocumentary)assert(['documentary-new','documentary-updated'].includes(r.familyDocumentary)&&r.earliest&&r.history?.length,r.id);
+  if(r.familyProfessions)assert(['professions-new','professions-updated'].includes(r.familyProfessions)&&r.earliest&&r.history?.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
@@ -80,7 +82,7 @@ for(const page of pages){
  if(file.endsWith('.html'))graph[page].push(file);
  if(dest.hash)assert(text(file).includes('id="'+dest.hash.slice(1)+'"'),link);
  if(dest.searchParams.has('place'))assert(P[dest.searchParams.get('place')]);
- if(dest.searchParams.has('edition'))assert(file==='families.html'&&Object.values(R).some(r=>[r.familyUpdate,r.familyReview,r.familyDocumentary].includes(dest.searchParams.get('edition'))),link);
+ if(dest.searchParams.has('edition'))assert(file==='families.html'&&Object.values(R).some(r=>familyEditions(r).includes(dest.searchParams.get('edition'))),link);
  for(const key of ['a','b'])if(dest.searchParams.has(key))assert(S[dest.searchParams.get(key)]);
  }
 }
