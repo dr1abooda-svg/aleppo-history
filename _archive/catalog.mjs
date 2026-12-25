@@ -63,6 +63,9 @@ import {yearbookInstitutionAdditions} from './family-yearbook-institutions.mjs';
 import {yearbookCorrections} from './family-yearbook-corrections.mjs';
 import {addCommerceSources} from './family-commerce-sources.mjs';
 import {commerceAdditions,commerceCorrections} from './family-commerce-review.mjs';
+import {addCourtSources,courtRecordAdditions,courtRecordCorrections} from './family-court-review.mjs';
+import {urdiAdditions,urdiCorrections,urdiSources} from './family-court-biographies.mjs';
+import {addManuscriptSources,manuscriptAdditions,manuscriptCorrections} from './family-court-manuscripts.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -300,6 +303,8 @@ addTradePostingSources(source);
 addIndustryDateSources(source);
 addYearbookSources(source);
 addCommerceSources(source);
+addCourtSources(source,urdiSources);
+addManuscriptSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -387,6 +392,9 @@ for(const family of [...yearbookNotableAdditions,...yearbookInstitutionAdditions
 for(const [id,profile] of Object.entries(yearbookCorrections))reviseFamily(records,id,profile,'familyYearbook');
 for(const family of commerceAdditions)addDocumentedFamily(records,eras,family,'familyCommerce');
 for(const [id,profile] of Object.entries(commerceCorrections))reviseFamily(records,id,profile,'familyCommerce');
+for(const family of [...courtRecordAdditions,...urdiAdditions,...manuscriptAdditions])addDocumentedFamily(records,eras,family,'familyCourt');
+for(const corrections of [courtRecordCorrections,urdiCorrections,manuscriptCorrections])
+ for(const [id,profile] of Object.entries(corrections))reviseFamily(records,id,profile,'familyCourt');
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
