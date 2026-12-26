@@ -99,6 +99,7 @@ import {addNeighborhoodSources,applyNeighborhoodFamilies} from './family-neighbo
 import {addNeighborhoodBiographySources,applyNeighborhoodBiographies} from './family-neighborhood-biographies.mjs';
 import {addEarlyModernFamilySources,applyEarlyModernFamilies} from './family-early-modern-histories.mjs';
 import {addChaplainRegisterSources,applyChaplainRegisterFamilies} from './family-chaplain-register.mjs';
+import {addMedievalBiographySources,applyMedievalBiographies} from './family-medieval-biographies.mjs';
 import {addMamlukFamilySources,applyMamlukFamilies} from './family-mamluk-histories.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
@@ -373,6 +374,7 @@ addNeighborhoodBiographySources(source);
 addEarlyModernFamilySources(source);
 addChaplainRegisterSources(source);
 addMamlukFamilySources(source);
+addMedievalBiographySources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -507,6 +509,7 @@ applyNeighborhoodBiographies(records,eras);
 applyEarlyModernFamilies(records,eras);
 applyChaplainRegisterFamilies(records,eras);
 applyMamlukFamilies(records,eras);
+applyMedievalBiographies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
