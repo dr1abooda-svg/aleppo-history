@@ -83,6 +83,7 @@ for(const r of Object.values(R)){
   if(r.familyAdimUrbanHistories)assert(['adim-urban-histories-new','adim-urban-histories-updated'].includes(r.familyAdimUrbanHistories)&&r.earliest&&r.history.length,r.id);
   if(r.familyMunajjidKoussa)assert(['munajjid-koussa-new','munajjid-koussa-updated'].includes(r.familyMunajjidKoussa)&&r.earliest&&r.history.length,r.id);
   if(r.familyJerusalemRolls)assert(['jerusalem-rolls-new','jerusalem-rolls-updated'].includes(r.familyJerusalemRolls)&&r.earliest&&r.history.length,r.id);
+  if(r.familyDirectoryTopics)assert(['directory-topics-new','directory-topics-updated'].includes(r.familyDirectoryTopics)&&r.history.length,r.id);
  if(r.familyLateBiographies)assert(['late-biographies-new','late-biographies-updated'].includes(r.familyLateBiographies)&&r.earliest&&r.history.length,r.id);
  if(r.familyMedievalBiographies)assert(['medieval-biographies-new','medieval-biographies-updated'].includes(r.familyMedievalBiographies)&&r.earliest&&r.history.length,r.id);
  if(r.familyRegistersFollowup)assert(['registers-followup-new','registers-followup-updated'].includes(r.familyRegistersFollowup)&&r.earliest&&r.history.length,r.id);
