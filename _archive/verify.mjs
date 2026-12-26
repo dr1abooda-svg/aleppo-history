@@ -61,6 +61,7 @@ for(const r of Object.values(R)){
   if(r.familyWorkshops)assert(['workshops-new','workshops-updated'].includes(r.familyWorkshops)&&r.earliest&&r.history?.length,r.id);
   if(r.familyMarriage)assert(['marriage-new','marriage-updated'].includes(r.familyMarriage)&&r.earliest&&r.history?.length,r.id);
   if(r.familyEarly)assert(['early-new','early-updated'].includes(r.familyEarly)&&r.earliest&&r.history?.length,r.id);
+  if(r.familyBiographies)assert(['biographies-new','biographies-updated'].includes(r.familyBiographies)&&r.earliest&&r.history?.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
