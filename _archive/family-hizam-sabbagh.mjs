@@ -15,6 +15,9 @@ import {
  libraryHizamEvidence,libraryHizamFamilies,libraryMosulTimeline,libraryQudsiTimeline,
  librarySabbaghEvidence,librarySabbaghFamilies,librarySabbaghTimeline,
 } from './family-aleppo-library-witnesses.mjs';
+import {
+ householdHizamEvidence,householdSabbaghEvidence,householdSabbaghFamilies,householdSabbaghRelations,householdSabbaghTimeline,
+} from './family-aleppo-household-albums.mjs';
 
 const edition='familyHizamSabbagh';
 const ref=key=>'family-hizam-sabbagh-'+key;
@@ -37,7 +40,7 @@ const refs={
   'تذكر الغرفة الاسم والرسم «حزام» بالحاء وصفة أمين السر. تخص الصفحة العمل العام وصاحبه، ولا تعيّن سلسلة نسب.','دليل مؤسسة'],
  'hizam-minutes':['محضر الترشيح السياحي وإدراج مطعم الريف','صورة نصية متداولة لمحضر لجنة انتخابات غرفة سياحة المنطقة الشمالية، قناة خدمات حلب',
   'https://t.me/s/aleppo_services?before=57733&q=%23%D9%85%D8%AD%D8%B6%D8%B1_%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9','محضر ٢١ تشرين الأول ٢٠٢٠م، كتاب الترشيح ٦٨٦، شعبة الإطعام',
-  'تنسب النسخة النصية المنشورة إدراج مطعم الريف إلى ترشيح محمد هاني حزام. تؤيد تغطية الانتخابات اسمه وشعبته، وتحتاج صفة المنشأة القانونية إلى محضرها أو رخصتها الأصلية.','نقل لمحضر معاصر'],
+  'تنسب النسخة النصية المنشورة إدراج مطعم الريف إلى ترشيح محمد هاني حزام. يوافق خبر سيريانديز المحضر في الاسم وشعبة الترشيح. وتحتاج صفة المنشأة القانونية إلى محضرها أو رخصتها الأصلية.','نقل لمحضر معاصر'],
  'khazzam-arrival':['حسين برهان الدين آل خزام في حلب سنة ١١١٤هـ',khizanaAuthor,
   khizana+138,'ص١٣٣–١٣٤ المطبوعة، ترجمة حسين برهان الدين، خبر الانتقال إلى الشام',
   'تذكر الترجمة خروجه من البصرة في ١١١٣هـ، ومروره بحلب في ١١١٤هـ وإقامته مدة وجيزة في الزاوية الوفائية ثم مواصلته السير نحو سرمين والمعرة. طُبع الخبر سنة ١٣٢٦هـ عن رواية أقدم.','خبر تاريخي في طبعة مصوّرة'],
@@ -171,7 +174,7 @@ const saleh=family('sabbagh-ashram');
 
 const hizamResearch=[
  study('حزام بالحاء في الشاهد الحلبي المؤرّخ',
-  'في ٢٤ تشرين الأول ٢٠٢٠م أُعلن انتخاب محمد هاني حزام عن شعبة المطاعم لمجلس إدارة غرفة سياحة المنطقة الشمالية. وتورد صفحة الغرفة اسمه بالصيغة نفسها في موقع أمين السر. وتسمّي نسخة منشورة من محضر الترشيح المؤرخ في ٢١ تشرين الأول مطعم الريف في سطره. وتثبت تغطية الانتخابات اختصاص الشعبة، وتبقى وثيقة الترخيص مطلوبة لتعيين صفته القانونية في المنشأة. هذان أقدم شاهدين مؤرخين وصل إليهما البحث للاسم العائلي بالرسم «حزام» في مواد حلب، ويخصان حضورًا مهنيًا.',
+  'تسمّي نسخة منشورة من محضر الترشيح في ٢١ تشرين الأول ٢٠٢٠م محمد هاني حزام في سطر مطعم الريف، وهو أقدم ورود مؤرّخ للاسم بالرسم «حزام» في مواد حلب التي عيّنها البحث. وأُعلن انتخابه في ٢٤ تشرين الأول لمجلس إدارة غرفة سياحة المنطقة الشمالية، وسمّته صفحة الغرفة أمينًا للسر. تختلف التغطيات في تسمية الشعبة، وتبقى رخصة المنشأة مطلوبة لتعيين صفته القانونية فيها.',
   ['hizam-election','hizam-chamber','hizam-minutes']),
  study('من البصرة إلى حلب في خبر آل خزام',
   'تنقل خزانة الإمداد أن حسين برهان الدين بن عبد العلّام خرج من البصرة سنة ١١١٣هـ ووصل إلى ديار الشام في ١١١٤هـ، مع أخويه محمد وعلي، بينما بقي نور الدين وعبد الكريم في العراق. وتذكر نزول حسين في الزاوية الوفائية في ظاهر حلب، ومغادرته المدينة في ثاني جمادى الأولى إلى سرمين ثم معرة النعمان. هذه رواية تاريخية منشورة سنة ١٣٢٦هـ تعيّن اسم الرجل والموضع والتاريخ المنقول. وتكتب الصفحات المفحوصة «خزام» بالخاء، ومنها ترجمة علي وقائمة السامرائي، في حين تُسقط بعض النصوص المستخرجة آليًا نقطة الخاء. تثبيت الرسم ضروري قبل وصل أي اسم معاصر بهذه الأسرة.',
@@ -249,11 +252,11 @@ export const hizamSabbaghDossiers=[
    ...telegramHizamTimeline.slice(2,-1),
    ['١٩ آب ١٩٤٢م','تعيين تاج الدين أبو الهدى الصيّادي نقيبًا للأشراف في حلب.',ref('sayyadi-taj')],
    telegramHizamTimeline.at(-1),
-   ['٢٤ تشرين الأول ٢٠٢٠م','انتخاب محمد هاني حزام في مجلس إدارة غرفة السياحة عن قطاع المطاعم.',ref('hizam-election'),ref('hizam-chamber')],
-  ],evidence:[...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence],
+   ['٢٤ تشرين الأول ٢٠٢٠م','انتخاب محمد هاني حزام في مجلس إدارة غرفة السياحة، وتفاوت الصحف في تسمية شعبته.',ref('hizam-election'),'family-aleppo-household-albums-hizam-watan',ref('hizam-chamber')],
+  ],evidence:[...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence,...householdHizamEvidence],
   families:[hizam,khazzam,fatima,tayyib,othman,sayyadi,taj,...hizamArchiveFamilies,...waqfHizamFamilies,...telegramHizamFamilies,...libraryHizamFamilies]},
  {id:'sabbagh',title:'الصبّاغ في حلب، البيوت والمصاهرات وتقييدات الكتب',record:sabbagh,
-  summary:'يظهر حسن الصبّاغ البرداري في وثيقة حلبية من ١١٩١م. وتحفظ الحجج أخبار سلطانة وأخيها قاسم، وتسمّي تقييدات الكتب نعمة بن عبد الله واقفًا سنة ١٧٢٦م وأنطون بن عيسى ناسخًا سنة ١٨٢٦م. وتتابع الوثائق تعريب الخوري أنطون ووقف نسخ كتبه، وتعرض دراسة البرقيات ذكر صبّاغ سنة ١٩١١م. ومن عريضة فريدة إلى عمل حسن في سوق العبي ودليل سنة ١٩٤٥م، تتعدد البيوت والصلات التي يعيّنها كل شاهد.',
+  summary:'يظهر حسن الصبّاغ البرداري في وثيقة حلبية من ١١٩١م. وتحفظ الحجج أخبار سلطانة وأخيها قاسم، وتسمّي تقييدات الكتب نعمة بن عبد الله واقفًا سنة ١٧٢٦م وأنطون بن عيسى ناسخًا سنة ١٨٢٦م. وتذكر الوثائق فريدة خانم في عريضة منبج، وتعيّن صورة زفاف غيتا بنت قسطاكي الصبّاغ وميشيل بن جرجي بخّاش بعض المصاهرات في الجديدة سنة ١٩٣٣م. ويظهر الاسم في المهجر في خبر أسمي صبّاغ ببروكلين وفي حلب في تجارة المنسوجات وغيرها.',
   relations:[
    ['حسن الصبّاغ البرداري ومباركة','وثيقة حلبية مؤرخة في ١١٩١م، تحدد طرفَي الخطبة وتحتفظ بقراءة الاسم المركب.',geniza],
    ['سلطانة وأخوها قاسم وأحمد الحلبي','الوكالة لأخ صريح في حجة، والمخالعة وتسوية الحقوق في حجج متجاورة تحافظ على رسمَي اسم الأب.',ref('sabbagh-sultana-khul'),ref('sabbagh-sultana-terms')],
@@ -263,6 +266,7 @@ export const hizamSabbaghDossiers=[
    ['إلياهو ← هارون، ونسيم جاموس ← مرحبا','يذكرهما سجل الزواج في حلب ويورد اسم والد كل زوج.',marriage],
    ['فتح الله ← توفيق وأخته، وصهره أنطوان الشوّا','تجمع الترجمة الأب والمصاهرة والتعليم، وتذكر سامي وفاضل من بيت أنطوان.',ref('sabbagh-tawfik'),ref('sabbagh-fathallah')],
    ...waqfSabbaghRelations,
+   ...householdSabbaghRelations,
   ],
   timeline:[
    ['٧ أيار ١١٩١م','خطبة مباركة لحسن الصبّاغ البرداري في حلب.',geniza],
@@ -283,11 +287,13 @@ export const hizamSabbaghDossiers=[
    telegramSabbaghTimeline[0],
    sabbaghArchiveTimeline[1],
    telegramSabbaghTimeline[1],
+   ...householdSabbaghTimeline.slice(0,2),
    librarySabbaghTimeline[3],
    waqfSabbaghTimeline[5],
-  ],evidence:[...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence],
+   householdSabbaghTimeline[2],
+  ],evidence:[...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence],
   families:[sabbagh,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
-   'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies]},
+   'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies]},
 ];
 
 const card=(id,name,era,aliases,desc,witnesses,history,links,limits,occupation=[])=>({
@@ -298,7 +304,7 @@ const shared='يُثبت الشاهد صلة الأشخاص المسمّين ف�
 
 const profiles=[
  card(hizam,'حزام، الشاهد الحلبي في غرفة السياحة',3,['آل حزام','محمد هاني حزام','حزام الحلبي','Hizam','Hezam'],
-  'يظهر اسم حزام بالحاء في انتخاب محمد هاني حزام عن شعبة المطاعم في ٢٠٢٠م، وفي دليل غرفة سياحة المنطقة الشمالية.',
+  'يظهر اسم حزام بالحاء في محضر ترشيح محمد هاني حزام سنة ٢٠٢٠م، وفي أخبار انتخابه ودليل غرفة سياحة المنطقة الشمالية.',
   [doc('hizam-minutes','٢١ تشرين الأول ٢٠٢٠م، بحسب محضر الترشيح المنقول','تذكر نسخة المحضر اسم محمد هاني حزام في شعبة منشآت الإطعام.'),
    doc('hizam-election','٢٤ تشرين الأول ٢٠٢٠م','تسمي تغطية الانتخابات محمد هاني حزام ممثلًا لشعبة المطاعم.'),
    doc('hizam-chamber','صفحة مجلس إدارة الغرفة','تورد الصفحة اسمه بصفة أمين السر.')],

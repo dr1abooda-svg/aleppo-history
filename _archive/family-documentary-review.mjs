@@ -14,6 +14,7 @@ editionLabels.familyHizamSabbaghArchives='hizam-sabbagh-archives';
 editionLabels.familyAleppoWaqfHouses='aleppo-waqf-houses';
 editionLabels.familyAleppoTelegramRecords='aleppo-telegram-records';
 editionLabels.familyAleppoLibraryWitnesses='aleppo-library-witnesses';
+editionLabels.familyAleppoHouseholdAlbums='aleppo-household-albums';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
