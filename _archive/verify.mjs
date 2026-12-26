@@ -72,6 +72,7 @@ for(const r of Object.values(R)){
   if(r.familyLateOttoman)assert(['late-ottoman-new','late-ottoman-updated'].includes(r.familyLateOttoman)&&r.earliest&&r.history.length,r.id);
   if(r.familyEarlySalname)assert(['early-salname-new','early-salname-updated'].includes(r.familyEarlySalname)&&r.earliest&&r.history.length,r.id);
   if(r.familyOttomanHouseholds)assert(['ottoman-households-new','ottoman-households-updated'].includes(r.familyOttomanHouseholds)&&r.earliest&&r.history.length,r.id);
+  if(r.familyTradeDirectories)assert(['trade-directories-new','trade-directories-updated'].includes(r.familyTradeDirectories)&&r.earliest&&r.history.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));

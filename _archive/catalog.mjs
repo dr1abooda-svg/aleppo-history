@@ -90,6 +90,8 @@ import {addLateOttomanSources,applyLateOttomanFamilies} from './family-late-otto
 import {addEarlySalnameSources,applyEarlySalnameFamilies} from './family-early-salname.mjs';
 import {addOttomanHouseholdSources,applyOttomanSchoolHouseholds} from './family-ottoman-households.mjs';
 import {addOttomanCitySources,applyOttomanCityFamilies} from './family-ottoman-city-files.mjs';
+import {addTradeDirectorySources,applyTradeDirectoryFamilies} from './family-trade-directories.mjs';
+import {addSalname1324Sources,applySalname1324Families} from './family-salname-1324.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة',facsimile){
@@ -353,6 +355,8 @@ addLateOttomanSources(source);
 addEarlySalnameSources(source);
 addOttomanHouseholdSources(source);
 addOttomanCitySources(source);
+addTradeDirectorySources(source);
+addSalname1324Sources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -477,6 +481,8 @@ applyLateOttomanFamilies(records,eras);
 applyEarlySalnameFamilies(records,eras);
 applyOttomanSchoolHouseholds(records,eras);
 applyOttomanCityFamilies(records,eras);
+applyTradeDirectoryFamilies(records,eras);
+applySalname1324Families(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
