@@ -1,6 +1,7 @@
 import {addDocumentedFamily,reviseFamily,section,witness} from './family-documentary-review.mjs';
 import {orientalKoussaComparison,orientalKoussaConnections,orientalKoussaFamilies} from './family-oriental-directory-1907.mjs';
 import {koussaFrenchFamily,munajjidCourtFamilies,munajjidCourtStudy} from './family-migration-kinship.mjs';
+import {manuscriptKoussaEvidence,manuscriptMunajjidEvidence,manuscriptMunajjidFamily} from './family-manuscript-ownership.mjs';
 
 const edition='familyMunajjidKoussaResearch';
 const comparisonEdition='familyDossierComparisons';
@@ -140,7 +141,7 @@ export function addMunajjidKoussaResearchSources(put){
  put(ref('assouad-places'),'سوزان أسود في فهرس شجرة أراكتنجي','Geneanet، فهرس شجرة فريد أراكتنجي',
   'https://sv.geneanet.org/fonds/individus/?categories_1%5Barbres%5D=arbres&categories_2%5Barbres%23utilisateur%5D=arbres%23utilisateur&go=1&nom=ASSOUAD&page=1&size=100&sourcename%5B0%5D=aractingi',
   'Suzanne Assouad، في فهرس اللقب Assouad',
-  'يربط فهرس الشجرة سوزان بفيليب كوسا وبحلب. يُستعمل للاستدلال على موضع البحث في شجرة خاصة منشورة؛ يحتاج تاريخ الميلاد والزواج والوفاة إلى مقابلة القيود الأصلية.','إحالة إلى فهرس أنساب');
+  'يربط فهرس الشجرة سوزان بفيليب كوسا وبحلب. يفيد قيد الشجرة في تحديد الأسماء المطلوبة عند البحث في العقود والسجلات الأصلية.','إحالة إلى فهرس أنساب');
 }
 
 const caporalLink=section('لوسي كابورال وابنتاها من يوسف فرنكو',
@@ -203,11 +204,11 @@ export const familyResearch={
    ['آل القطيط في شاهد مقارنة من القدس','صفية بنت أحمد القطيط زوجة حسين المنجّد. ويظهر عبد الرزاق بن أحمد في المطالبة بالدين وفي قيد لاحق عن أذان منارة باب الغوانمة. وتظل صلة هذا البيت بوقف المنجّد في حلب بحاجة إلى وثيقة قرابة.',ref('husayn-1580'),ref('qutayt-1580-adhan'),agency],
    ['محمد وألفة من أولاد إسحاق','يسمّيهما تفريغ حجة سنة ١٦٧١م ويذكر أن خليلًا باشر المعاملة بصفته وصيّهما.',ref(namedOrphans),ali],
   ],
-  evidence:[munajjidCourtStudy,munajjidHouseholds,namedChildren,installmentSequence,ishaqWardship,workMoney,earlyNames,earlierMarriages,qutaytComparison,
+  evidence:[manuscriptMunajjidEvidence,munajjidCourtStudy,munajjidHouseholds,namedChildren,installmentSequence,ishaqWardship,workMoney,earlyNames,earlierMarriages,qutaytComparison,
    section('ما بين آمنة أخت خليل وآمنة أم خليل','آمنة أخت خليل بن محمد في وكالة ١٦٥٤م. وآمنة بنت علي جاويش العرب أم خليل بن إبراهيم في التركة المؤرخة ١٧٠٣م. ويظل نص قيد ١٦٧١م، الذي يذكر آمنة بنت علي وخليل بن إبراهيم، موضع مقابلة لفظ القرابة وموقعه من الصداق. أما زينب بنت محمد المنجّد فتظهر في فهرس أوقاف حلب سنة ١١٨٨هـ. ترتيب الشواهد بحسب الاسم الكامل يحدد موضع كل امرأة وكل أب في الوثيقة.',agency,'family-munajjid-koussa-dossiers-ibrahim-1671',estate,zaynab),
    section('أربعة مواضع للغلّة والنساء في حجة الوقف','تفيد الوكالة أن الحق في الغلة قائم وقت تسجيل الحجة، وأن خليل يتصرف عن نفسه وبكفالة شقيقتيه. تذكر القرية المعروفة بالمالكية، وقطعًا من دير الجمال في ناحية إعزاز، والحمام عند باب النصر، والقصر والدكاكين بالقصيلة. يصلح كل موضع لبحث مستقل في فهارس الوقف والتولية للوصول إلى نص يبين جهة انتقال الاستحقاق. وتسمّي حجة النفقة سعدًا وتذكر ولدها، بينما يظهر اسم سعود في قبض الغلة.',agency,saad,coowners),
   ],
-  families:munajjidCourtFamilies,
+  families:[...munajjidCourtFamilies,manuscriptMunajjidFamily],
  },
  koussa:{
   connections:[
@@ -220,7 +221,7 @@ export const familyResearch={
    ['آل غنطوس كبّه في التجارة والملفات القنصلية','ترد قرابة أنطون كوسا من يوسف غنطوس كبّه في مراسلات الإسكندرية. ويضيف فهرس التحصيل شاهدًا لأحد حاملي اسم كوبّه بحلب في ١٨٦٤م.',cubbe,cubbeClaim],
    ['موريس وأرمان وجورج في سجلات المهنة','تتوزع الشواهد بين المستوصف، ونعي أرمان في مجلة غرفة التجارة، وتجارة جورج. وفي الدليل التجاري قيد مستقل لكوسا وعطشان. ترتيبهم بحسب الوثيقة ييسر البحث عن صلاتهم العائلية.',obit,'family-koussa-moriss-mar-asiya-1940',g1945,g1946,furniture],
   ],
-  evidence:[orientalKoussaComparison,cubbeComparison,frankoGenerations,caporalLink,duhaniLink,philippeLead,assouadComparison,cyrilleEvidence,
+  evidence:[manuscriptKoussaEvidence,orientalKoussaComparison,cubbeComparison,frankoGenerations,caporalLink,duhaniLink,philippeLead,assouadComparison,cyrilleEvidence,
    section('أنطون في مكتب مصر وأنطون في أخوية حلب','أقدم سياق حلبي متاح يضع الاسم في تجارة أواخر القرن الثامن عشر. وتعيّن الرسائل أنطون في مكتب غنطوس كبّه بالإسكندرية، إلى جانب نعمة الله. وتعطي أخوية القربان موضعًا ثانيًا للاسم في سجل ١٨٢٥–١٨٤٨م. يظل اسم أبي الرجل في كل موضع وتاريخ الحضور الفعلي في قائمة الأخوية أهم قرينتين للبحث قبل جمعهما في ترجمة واحدة.',houseArabic,cubbe,brotherhood),
    section('اسمان ليوسف بين الألبوم والمصرف والمتصرفية','يوسف فرنكو، Youssouf وYusuf في المراجع، صاحب ألبوم رسوم بيرا ومتصرف جبل لبنان بعد بروتوكول ٨ تموز ومرسوم ٩ تموز ١٩٠٧م. يقدّر أكارلي مولده بسنة ١٨٥٦م، وتورد جمعية رسامي الكاريكاتير سنة ١٨٥٥م. أما يوسف كوسا الوارد في سالنامة حلب فالقيد يعرّفه من خلال عمله في قلم تحريرات المصرف العثماني. يحتاج وصل الاسمين إلى شاهد يجمع موضع العمل والاسم الكامل.',assets,ref('yusuf-career'),ref('lucie-biography'),'family-salname-1315-p152'),
    section('جورج بين قيدي المهنة وقيد المنشأة','يرد جورج كوسا في الصباغات سنة ١٩٤٥م، ويرد بالاسم في قسمي الدهان والسيارات في دليل ١٩٤٦م. ويفهرس الدليل نشاط كوسا وعطشان في الموبيليا والتنجيد. المقابلة بين أسماء الأنشطة وعناوينها تفيد في تعيين صاحب كل قيد، ويبقى الرسم المشترك للمنشأة دليل عمل تجاري.',g1945,g1946,gMotor,furniture),
