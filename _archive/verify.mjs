@@ -79,6 +79,7 @@ for(const r of Object.values(R)){
   if(r.familyNeighborhoodHistories)assert(['neighborhood-histories-new','neighborhood-histories-updated'].includes(r.familyNeighborhoodHistories)&&r.earliest&&r.history.length,r.id);
   if(r.familyEarlyModernHistories)assert(['early-modern-histories-new','early-modern-histories-updated'].includes(r.familyEarlyModernHistories)&&r.earliest&&r.history.length,r.id);
   if(r.familyKunuzAlDhahab)assert(['kunuz-al-dhahab-new','kunuz-al-dhahab-updated'].includes(r.familyKunuzAlDhahab)&&r.earliest&&r.history.length,r.id);
+  if(r.familyBughyatAlTalab)assert(['bughyat-al-talab-new','bughyat-al-talab-updated'].includes(r.familyBughyatAlTalab)&&r.earliest&&r.history.length,r.id);
  if(r.familyLateBiographies)assert(['late-biographies-new','late-biographies-updated'].includes(r.familyLateBiographies)&&r.earliest&&r.history.length,r.id);
  if(r.familyMedievalBiographies)assert(['medieval-biographies-new','medieval-biographies-updated'].includes(r.familyMedievalBiographies)&&r.earliest&&r.history.length,r.id);
  if(r.familyRegistersFollowup)assert(['registers-followup-new','registers-followup-updated'].includes(r.familyRegistersFollowup)&&r.earliest&&r.history.length,r.id);
