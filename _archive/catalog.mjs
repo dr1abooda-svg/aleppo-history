@@ -94,6 +94,7 @@ import {addTradeDirectorySources,applyTradeDirectoryFamilies} from './family-tra
 import {addSalname1324Sources,applySalname1324Families} from './family-salname-1324.mjs';
 import {addSchoolExamsSources,applySchoolExamsFamilies} from './family-school-exams-1913.mjs';
 import {addCivicIndustrySources,applyCivicIndustryFamilies} from './family-civic-industry.mjs';
+import {addEducationElectionSources,applyEducationElectionFamilies} from './family-education-elections.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة',facsimile){
@@ -361,6 +362,7 @@ addTradeDirectorySources(source);
 addSalname1324Sources(source);
 addSchoolExamsSources(source);
 addCivicIndustrySources(source);
+addEducationElectionSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -489,6 +491,7 @@ applyTradeDirectoryFamilies(records,eras);
 applySalname1324Families(records,eras);
 applySchoolExamsFamilies(records,eras);
 applyCivicIndustryFamilies(records,eras);
+applyEducationElectionFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
