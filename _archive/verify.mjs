@@ -93,6 +93,7 @@ for(const r of Object.values(R)){
   if(r.familyOrientalDirectory1907)assert(['oriental-directory-1907-new','oriental-directory-1907-updated'].includes(r.familyOrientalDirectory1907)&&r.earliest&&r.history.length,r.id);
   if(r.familyMigrationKinship)assert(['migration-kinship-new','migration-kinship-updated'].includes(r.familyMigrationKinship)&&r.earliest&&r.history.length,r.id);
   if(r.familyManuscriptOwnership)assert(['manuscript-ownership-new','manuscript-ownership-updated'].includes(r.familyManuscriptOwnership)&&r.earliest&&r.history.length,r.id);
+  if(r.familyJudicialHouseholds)assert(['judicial-households-new','judicial-households-updated'].includes(r.familyJudicialHouseholds)&&r.earliest&&r.history.length,r.id);
   if(r.familyDossierComparisons)assert(['dossier-comparisons-new','dossier-comparisons-updated'].includes(r.familyDossierComparisons)&&r.earliest&&r.history.length,r.id);
   if(r.familyJerusalemRolls)assert(['jerusalem-rolls-new','jerusalem-rolls-updated'].includes(r.familyJerusalemRolls)&&r.earliest&&r.history.length,r.id);
   if(r.familyDirectoryTopics)assert(['directory-topics-new','directory-topics-updated'].includes(r.familyDirectoryTopics)&&r.history.length,r.id);

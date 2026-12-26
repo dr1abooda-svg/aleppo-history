@@ -8,6 +8,7 @@ editionLabels.familyChanceryRegisters='chancery-registers';
 editionLabels.familyOrientalDirectory1907='oriental-directory-1907';
 editionLabels.familyMigrationKinship='migration-kinship';
 editionLabels.familyManuscriptOwnership='manuscript-ownership';
+editionLabels.familyJudicialHouseholds='judicial-households';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
