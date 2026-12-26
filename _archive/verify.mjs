@@ -89,6 +89,7 @@ for(const r of Object.values(R)){
   if(r.familyAvarizHouses)assert(['avariz-houses-new','avariz-houses-updated'].includes(r.familyAvarizHouses)&&r.earliest&&r.history.length,r.id);
   if(r.familyConsularCivil)assert(['consular-civil-new','consular-civil-updated'].includes(r.familyConsularCivil)&&r.earliest&&r.history.length,r.id);
   if(r.familyConsularKinship)assert(['consular-kinship-new','consular-kinship-updated'].includes(r.familyConsularKinship)&&r.earliest&&r.history.length,r.id);
+  if(r.familyChanceryRegisters)assert(['chancery-registers-new','chancery-registers-updated'].includes(r.familyChanceryRegisters)&&r.earliest&&r.history.length,r.id);
   if(r.familyDossierComparisons)assert(['dossier-comparisons-new','dossier-comparisons-updated'].includes(r.familyDossierComparisons)&&r.earliest&&r.history.length,r.id);
   if(r.familyJerusalemRolls)assert(['jerusalem-rolls-new','jerusalem-rolls-updated'].includes(r.familyJerusalemRolls)&&r.earliest&&r.history.length,r.id);
   if(r.familyDirectoryTopics)assert(['directory-topics-new','directory-topics-updated'].includes(r.familyDirectoryTopics)&&r.history.length,r.id);
