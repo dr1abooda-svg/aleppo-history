@@ -19,13 +19,7 @@ export function addMarriageRegisterSources(source){
   'https://jewishgen.org/databases/Syria/AleppoMarriages.html',
   'التعريف بالمجموعة، بيان النسخ والترجمة، وقائمة المخطوطات والسجلات',
   'يصف الفهرس مجموعة قيود تاريخية متفرّقة، ويبين أن بعضَها نقل أكثر من مرة بين العربية اليهودية والعبرية والإنكليزية. تفهرس البطاقات المنتقاة هنا الشواهد مقترنة برقم السجل وتاريخ القيد.','دليل مجموعة وثائق');
- for(const [key,url] of Object.entries(sources)){
-  const [initial,offset]=key.split('-');
-  const locator='اسم والد العريس يبدأ بحرف '+initial.toUpperCase()+' في الفهرس اللاتيني، النتائج بدءًا من '+digits(offset)+'. تذكر بطاقة العائلة رقم نتيجة العرض ورقم السجل وتاريخ القيد.';
-  source(ref(key),'قيود زيجات حلب، الحرف '+initial.toUpperCase()+'، بدءًا من القيد المفهرس '+digits(offset),
-   'مشروع التراث السفاردي، العرض البحثي في SephardicGen',url,locator,
-   'يعرض هذا البحث أسماء من سجلات زيجات حلب. روجعت في البطاقات المختارة مقابلة التاريخين العبري والميلادي وموضع القيد في مجموعة بنيَاهو.','فهرس قيود زواج تاريخية');
- }
+ addIndexPages(source,sources);
  source(gubbay,'روبن غبّاي ووثائق التجارة والترجمة بحلب','لوسيان غبّاي، دراسة وثائق أسرته في حلب وبغداد وكلكتا',
   'https://avotaynuonline.com/2009/04/successful-quest-for-ancestors-in-aleppo-and-baghdad-and-for-kinsmen-in-calcutta-by-lucien-gubbay/',
   'قسما بدايات البحث وأصول الأسرة، والحاشية ٣ عن تسوية التركة التجارية',
@@ -36,21 +30,37 @@ export function addMarriageRegisterSources(source){
   'تذكر الرسالة ألقاب ست مجموعات في القيد القنصلي، وتفصل خبر المسجّلين باسم دويك وشهادات قيدهم في سنوات متفرّقة.','وثيقة قنصلية منشورة');
 }
 
-function person(given,father,surname,role){
- const family=surnameLabels.get(surname)||surname;
+function addIndexPages(source,pages){
+ for(const [key,url] of Object.entries(pages)){
+  const [initial,offset]=key.split('-');
+  const locator='اسم والد العريس يبدأ بحرف '+initial.toUpperCase()+' في الفهرس اللاتيني، النتائج بدءًا من '+digits(offset)+'. تذكر بطاقة العائلة رقم نتيجة العرض ورقم السجل وتاريخ القيد.';
+  source(ref(key),'قيود زيجات حلب، الحرف '+initial.toUpperCase()+'، بدءًا من القيد المفهرس '+digits(offset),
+   'مشروع التراث السفاردي، العرض البحثي في SephardicGen',url,locator,
+   'يعرض هذا البحث أسماء من سجلات زيجات حلب. روجعت في البطاقات المختارة مقابلة التاريخين العبري والميلادي وموضع القيد في مجموعة بنيَاهو.','فهرس قيود زواج تاريخية');
+ }
+}
+
+export function addMarriageIndexSupplement(source,pages){
+ addIndexPages(source,Object.fromEntries(Object.entries(pages).filter(([key])=>!(key in sources))));
+}
+
+function person(given,father,surname,role,labels){
+ const family=labels.get(surname)||surnameLabels.get(surname)||surname;
  const position=role==='groom'?'ابن':'ابنة';
  if(!given)return father?'اسم والد '+(role==='groom'?'العريس':'العروس')+' '+[father,family].filter(Boolean).join(' '):'';
  return [given,father?position+' '+father:'',family].filter(Boolean).join(' ');
 }
-function describe(row){
- const groom=person(row.groom,row.groomFather,row.groomSurname,'groom');
- const bride=person(row.bride,row.brideFather,row.brideSurname,'bride');
+function describe(row,labels=surnameLabels){
+ const groom=person(row.groom,row.groomFather,row.groomSurname,'groom',labels);
+ const bride=person(row.bride,row.brideFather,row.brideSurname,'bride',labels);
  const names=groom&&bride?'يضم القيد اسمَي '+groom+' و'+bride+'.':'يحفظ القيد '+(groom||bride)+'.';
  const label=row.side==='groom'?row.groomSurname:row.brideSurname;
- return names+' ويَرِد اللقب في الفهرس بصيغة '+label+'.';
+ const reading=row.reading?' يسجل الفهرس احتمالًا في قراءة '+row.reading+'.':'';
+ return names+' ويَرِد اللقب في الفهرس بصيغة '+label+'.'+reading;
 }
-const witnessRow=row=>w(ref(row.source),row.date,
- 'سجل '+digits(row.register)+'، نتيجة البحث '+digits(row.row)+'، التاريخ العبري المفهرس '+digits(row.hebrewDate)+'. '+describe(row));
+const witnessRow=(row,labels=surnameLabels)=>w(ref(row.source),row.date,
+ 'سجل '+digits(row.register)+'، نتيجة البحث '+digits(row.row)+'، التاريخ العبري المفهرس '+digits(row.hebrewDate)+'. '+describe(row,labels));
+export {registerGuide as marriageRegisterGuide,ref as marriageIndexRef,describe as describeMarriageRow,witnessRow as marriageRowWitness};
 const together=(a,b)=>a.groomSurname===b.groomSurname&&a.groomFather&&a.groomFather===b.groomFather||
  a.brideSurname===b.brideSurname&&a.brideFather&&a.brideFather===b.brideFather;
 function marriageProfile(entry){
@@ -65,7 +75,7 @@ function marriageProfile(entry){
   if(later.some(row=>together(first,row)))details+=' يتكرر اسم أحد الوالدين في أكثر من قيد، ويُقرأ هذا التكرار في ضوء تسمية كل زوجين على حدة.';
   history.push(h('قيود أخرى للمصاهرة',details,...citations.slice(1)));
  }
- const witnesses=[firstWitness,...later.map(witnessRow)];
+ const witnesses=[firstWitness,...later.map(row=>witnessRow(row))];
  const aliases=[...entry.aliases];
  const relatedFamilies=[...entry.links];
  let earliest=entry.earlier?firstWitness:undefined;

@@ -83,6 +83,7 @@ import {addInscriptionSources,inscriptionAdditions,inscriptionCorrections} from 
 import {addConsularHouseholdSources,consularHouseholdAdditions,consularHouseholdCorrections} from './family-consular-households.mjs';
 import {addPressDirectorySources,pressDirectoryAdditions,pressDirectoryCorrections} from './family-press-directory.mjs';
 import {addMaqsoudSources,maqsoudAdditions,maqsoudCorrections} from './family-maqsoud.mjs';
+import {addMarriageFollowupSources,marriageFollowupAdditions,marriageFollowupCorrections} from './family-marriage-followup.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -339,6 +340,7 @@ addInscriptionSources(source);
 addConsularHouseholdSources(source);
 addPressDirectorySources(source);
 addMaqsoudSources(source);
+addMarriageFollowupSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -455,6 +457,8 @@ for(const family of pressDirectoryAdditions)addDocumentedFamily(records,eras,fam
 for(const [id,profile] of Object.entries(pressDirectoryCorrections))reviseFamily(records,id,{...profile,era:[eras[3]]},'familyPressDirectory');
 for(const family of maqsoudAdditions)addDocumentedFamily(records,eras,family,'familyMaqsoud');
 for(const [id,profile] of maqsoudCorrections)reviseFamily(records,id,{...profile,era:[eras[3]]},'familyMaqsoud');
+for(const family of marriageFollowupAdditions)addDocumentedFamily(records,eras,family,'familyMarriageFollowup');
+for(const [id,profile] of marriageFollowupCorrections)reviseFamily(records,id,profile,'familyMarriageFollowup');
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
