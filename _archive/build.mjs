@@ -180,6 +180,8 @@ const familyUpdates={
  'aleppo-adliyya-shabaniyya-updated':'بطاقات وُسّعت في بحث العادلية والشعبانية',
  'hizam-sabbagh-records-new':'بطاقات جديدة في بحث حزام والصبّاغ',
  'hizam-sabbagh-records-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ',
+ 'suwaiqa-idlib-waqfs-new':'بطاقات جديدة في بحث وقفَي الزهراوي والأميري',
+ 'suwaiqa-idlib-waqfs-updated':'بطاقات وُسّعت في بحث وقفَي الزهراوي والأميري',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -386,6 +388,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-suwaiqa-idlib-waqfs-review">بيوت حلب في وقفَي الزهراوي والأميري</h3>
+<p>تسمّي الحجة المسجلة بحلب <a href="record-ahmad-bese-children-suwaiqa-idlib-family.html">أولاد أحمد بشه ووكلاءهم</a>، وتوثّق إذن <a href="record-rahma-shaykhun-suwaiqa-idlib-family.html">رحمة بنت حسين</a> بعمارة مصبنة في إدلب الصغرى. وفي سويقة علي، تسمّي الدراسة جيران <a href="record-hasan-jalabi-amiri-suwaiqa-idlib-family.html">دار الحاج حسن جلبي</a> وتعين <a href="record-saliha-labqi-suwaiqa-idlib-family.html">صالحة اللبقي زوجة موسى الأميري</a> ووقفها على المسجد المعلّق. وتقدّم الدفعة أقدم شاهد في بطاقة <a href="record-qurna-family.html">القرنة</a> إلى سنة ١١٧٧هـ. أضيفت <a href="families.html?edition=suwaiqa-idlib-waqfs-new">${num(familyUpdateCount('suwaiqa-idlib-waqfs-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=suwaiqa-idlib-waqfs-updated">${num(familyUpdateCount('suwaiqa-idlib-waqfs-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-records-review">حزام والصبّاغ في شواهد النقابة والتجارة</h3>
 <p>تتتبّع <a href="family-dossiers-hizam-sabbagh.html#hizam">دراسة حزام وآل خزام</a> دلالة شاهد نيسان ٢٠٠٣م، ومسار حسن وادي وعلي خير الله في حلب، وخبر حجة متكين ونقابة أبي الهدى. وفي <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> تُقرأ شهادة ١١٩١م مع فهرس الجنيزة، وتُقابل لائحة حلب التجارية مع صفحات المهن التي تعيّن <a href="record-sabbagh-brothers-simaan-machinery-family.html">مشغل الصبّاغ وسمعان</a> و<a href="record-sabbagh-taib-attarin-1945-family.html">منشأة الحلويات في سوق العطّارين</a>. أضيفت <a href="families.html?edition=hizam-sabbagh-records-new">${num(familyUpdateCount('hizam-sabbagh-records-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-records-updated">${num(familyUpdateCount('hizam-sabbagh-records-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-adliyya-shabaniyya-review">الأسر والمتولّون في وقفَي العادلية والشعبانية</h3>
