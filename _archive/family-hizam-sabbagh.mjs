@@ -20,6 +20,7 @@ import {
 } from './family-aleppo-household-albums.mjs';
 
 import {medicalSabbaghEvidence} from './family-aleppo-medical-bulletins.mjs';
+import {epitaphSabbaghEvidence,epitaphLevonEvidence,epitaphSabbaghFamilies,epitaphSabbaghTimeline} from './family-aleppo-epitaphs.mjs';
 
 const edition='familyHizamSabbagh';
 const ref=key=>'family-hizam-sabbagh-'+key;
@@ -280,7 +281,9 @@ export const hizamSabbaghDossiers=[
    waqfSabbaghTimeline[2],
    ['١٧٦٦–١٧٧٧م','تعريب أنطون صبّاغ كتبًا فلسفية ولاهوتية وتاريخية، وتقييدات استمرار النسخ.',ref('sabbagh-antun-cheikho'),ref('sabbagh-antun-orsi')],
    sabbaghArchiveTimeline[0],
+   epitaphSabbaghTimeline[0],
    librarySabbaghTimeline[2],
+   epitaphSabbaghTimeline[1],
    waqfSabbaghTimeline[3],
    ['١٨٣٥–١٨٧١م','خواتيم بولس بن عيسى وإلياس ابن يوسف وعبد الله بن جرجس، وقيد هارون صبّاغ ومرحبا جاموس.',book,ref('sabbagh-elias'),ref('sabbagh-abdallah'),marriage],
    ['١٨٥٠م في دليل ١٩٠٧م','تأسيس منشأة أغوب صبّاغ وأولاده كما أورده الدليل الشرقي.',agop],
@@ -294,9 +297,10 @@ export const hizamSabbaghDossiers=[
    librarySabbaghTimeline[3],
    waqfSabbaghTimeline[5],
    householdSabbaghTimeline[2],
-  ],evidence:[...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence],
+   epitaphSabbaghTimeline[2],
+  ],evidence:[...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
   families:[sabbagh,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
-   'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family']},
+   'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family',...epitaphSabbaghFamilies]},
 ];
 
 const card=(id,name,era,aliases,desc,witnesses,history,links,limits,occupation=[])=>({
