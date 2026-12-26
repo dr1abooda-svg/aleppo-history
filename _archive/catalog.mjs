@@ -87,6 +87,7 @@ import {addMarriageFollowupSources,marriageFollowupAdditions,marriageFollowupCor
 import {addDirectory1945Sources,directory1945Additions,directory1945Corrections} from './family-directory-1945.mjs';
 import {addHakimMemoirSources,hakimMemoirAdditions,hakimMemoirCorrections} from './family-hakim-memoir.mjs';
 import {addLateOttomanSources,applyLateOttomanFamilies} from './family-late-ottoman-registers.mjs';
+import {addEarlySalnameSources,applyEarlySalnameFamilies} from './family-early-salname.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة',facsimile){
@@ -347,6 +348,7 @@ addMarriageFollowupSources(source);
 addDirectory1945Sources(source);
 addHakimMemoirSources(source);
 addLateOttomanSources(source);
+addEarlySalnameSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -468,6 +470,7 @@ for(const [id,profile] of marriageFollowupCorrections)reviseFamily(records,id,pr
 for(const family of [...directory1945Additions,...hakimMemoirAdditions])addDocumentedFamily(records,eras,family,'familyDirectory1945');
 for(const [id,profile] of [...directory1945Corrections,...hakimMemoirCorrections])reviseFamily(records,id,profile,'familyDirectory1945');
 applyLateOttomanFamilies(records,eras);
+applyEarlySalnameFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
