@@ -103,6 +103,7 @@ import {addKunuzFamilySources,applyKunuzFamilies} from './family-kunuz-al-dhahab
 import {addBughyaFamilySources,applyBughyaFamilies} from './family-bughyat-al-talab.mjs';
 import {addAdimUrbanSources,applyAdimUrbanFamilies} from './family-adim-urban-histories.mjs';
 import {addMunajjidKoussaSources,applyMunajjidKoussaFamilies} from './family-munajjid-koussa.mjs';
+import {addJerusalemRollSources,applyJerusalemRollFamilies} from './family-jerusalem-rolls.mjs';
 import {addLateBiographySources,applyLateBiographies} from './family-late-biographies.mjs';
 import {addMedievalBiographySources,applyMedievalBiographies} from './family-medieval-biographies.mjs';
 import {addMamlukFamilySources,applyMamlukFamilies} from './family-mamluk-histories.mjs';
@@ -385,6 +386,7 @@ addKunuzFamilySources(source);
 addBughyaFamilySources(source);
 addAdimUrbanSources(source);
 addMunajjidKoussaSources(source);
+addJerusalemRollSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -525,6 +527,7 @@ applyKunuzFamilies(records,eras);
 applyBughyaFamilies(records,eras);
 applyAdimUrbanFamilies(records,eras);
 applyMunajjidKoussaFamilies(records,eras);
+applyJerusalemRollFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
