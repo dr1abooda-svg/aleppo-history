@@ -78,6 +78,7 @@ for(const r of Object.values(R)){
   if(r.familyEducationElections)assert(['education-elections-new','education-elections-updated'].includes(r.familyEducationElections)&&r.earliest&&r.history.length,r.id);
   if(r.familyNeighborhoodHistories)assert(['neighborhood-histories-new','neighborhood-histories-updated'].includes(r.familyNeighborhoodHistories)&&r.earliest&&r.history.length,r.id);
   if(r.familyEarlyModernHistories)assert(['early-modern-histories-new','early-modern-histories-updated'].includes(r.familyEarlyModernHistories)&&r.earliest&&r.history.length,r.id);
+  if(r.familyRegistersFollowup)assert(['registers-followup-new','registers-followup-updated'].includes(r.familyRegistersFollowup)&&r.earliest&&r.history.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
