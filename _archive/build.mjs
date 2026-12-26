@@ -2,6 +2,7 @@ import {articles as A, points as P, media as M, sources as S, records as R, even
 import {familyEditions} from './family-documentary-review.mjs';
 import {familyDossiers} from './family-munajjid-koussa-dossiers.mjs';
 import {familyResearch} from './family-munajjid-koussa-research.mjs';
+import {hizamSabbaghDossiers} from './family-hizam-sabbagh.mjs';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -145,6 +146,8 @@ const familyUpdates={
  'manuscript-ownership-updated':'بطاقات وُسّعت بقيود النسخ والوقف والتملّك',
  'judicial-households-new':'بيوت موثقة في حجج الزواج والإرث والوكالة',
  'judicial-households-updated':'بطاقات وُسّعت بشواهد القرابة والمصاهرة',
+ 'hizam-sabbagh-new':'بيوت وأسماء جديدة في بحث حزام والصبّاغ',
+ 'hizam-sabbagh-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ',
  'dossier-comparisons-new':'بطاقة جديدة من فهرس الفرنسيسكان',
  'dossier-comparisons-updated':'شواهد إضافية عن المنجّد وكوسا',
  'consular-kinship-new':'أسر جديدة من عقود حلب وقيودها القنصلية',
@@ -235,6 +238,26 @@ idx.push({key:dossierPath,title:dossierTitle,type:'ملف عائلي',topic:[],e
  terms:familyDossiers.map(dossier=>[dossier.summary,
   ...[...dossier.relations,...familyResearch[dossier.id].connections].map(row=>row.slice(0,2).join(' ')),
   ...familyResearch[dossier.id].evidence.map(item=>item.heading)].join(' ')).join(' ')});
+const hizamSabbaghPath='family-dossiers-hizam-sabbagh';
+const hizamSabbaghTitle='ملفّا حزام والصبّاغ';
+const hizamSabbaghDescription='شواهد حزام وآل خزام الصيّادي وبيوت الصبّاغ في حلب، مع تواريخها ومواضعها في السجلات والكتب.';
+pg(hizamSabbaghPath,hizamSabbaghTitle,`<div class="reading wide">${heading(hizamSabbaghTitle,hizamSabbaghDescription)}
+ <div class="buttons">${marks(hizamSabbaghPath)}</div>
+ <nav class="tags" aria-label="ملفّا العائلات">${hizamSabbaghDossiers.map(d=>`<a class="tag" href="#${d.id}">${esc(d.title)}</a>`).join('')}</nav>
+ ${hizamSabbaghDossiers.map(d=>`<section aria-labelledby="${d.id}">
+ <h2 id="${d.id}">${esc(d.title)}</h2>
+ <section class="reading-summary"><h3>خلاصة للقارئ</h3><p>${esc(d.summary)}</p>
+ ${link('record-'+d.record,'افتح بطاقة الأسرة وشواهدها','more')}</section>
+ <nav class="tags" aria-label="أقسام ${esc(d.title)}"><a class="tag" href="#${d.id}-relations">الأسماء والقرابات</a><a class="tag" href="#${d.id}-timeline">الخط الزمني</a>
+ <a class="tag" href="#${d.id}-research">تفاصيل للباحث</a><a class="tag" href="#${d.id}-families">بطاقات البيوت والأسماء</a></nav>
+ <h3 id="${d.id}-relations">الأسماء والقرابات في المصادر</h3>${dossierRows(d.relations)}
+ <h3 id="${d.id}-timeline">الخط الزمني</h3>${dossierRows(d.timeline)}
+ <h3 id="${d.id}-research">تفاصيل للباحث</h3>
+ ${d.evidence.map(item=>`<h4>${esc(item.heading)}</h4><p>${esc(item.text)}</p>${chips(item.refs.map(sourceLink))}`).join('')}
+ <h3 id="${d.id}-families">بطاقات البيوت والأسماء</h3>
+ ${chips(d.families.map(id=>link('record-'+id,R[id].title,'tag')))}</section>`).join('')}</div>`,'families');
+idx.push({key:hizamSabbaghPath,title:hizamSabbaghTitle,type:'ملف عائلي',topic:[],era:[],place:[],
+ desc:hizamSabbaghDescription,terms:hizamSabbaghDossiers.map(d=>[d.title,d.summary,...d.evidence.map(item=>item.heading)].join(' ')).join(' ')});
 const familyCard=r=>{
  const witness=r.earliest||r.witnesses?.[0];
  const label=r.earliest?'أقدم ذكر في الدليل':'تاريخ الشاهد الأول';
@@ -246,9 +269,11 @@ for(const r of V(R)){
  const witnessed=r.witnesses||[];
  const history=r.history||[];
  const dossier=familyDossiers.find(item=>item.record===r.id);
+ const focusedDossier=hizamSabbaghDossiers.find(item=>item.families.includes(r.id));
+ const focusedLink=focusedDossier?`<a class="more" href="${hizamSabbaghPath}.html#${focusedDossier.id}">اقرأ الدراسة العائلية ${icon('left')}</a>`:'';
  idx.push({key,title:r.title,type:r.kind,...context,era:r.era||[],place:r.place||context.place,occupation:r.occupation||[],edition:familyEditions(r),desc:r.desc,terms:[...(r.aliases||[]),...(r.occupation||[]),...witnessed.map(w=>w.date+' '+w.note),...history.map(h=>h.heading+' '+h.text)].join(' ')});
  const others=V(R).filter(o=>o!==r&&o.related.some(i=>r.related.includes(i)));
- pg(key,r.title,`<div class="reading"><small>${r.kind}</small>${heading(r.title)}<div class="buttons">${marks(key)}${dossier?dossierLink(dossier.id):''}</div><p class="prose">${esc(r.desc)}</p>
+ pg(key,r.title,`<div class="reading"><small>${r.kind}</small>${heading(r.title)}<div class="buttons">${marks(key)}${dossier?dossierLink(dossier.id):''}${focusedLink}</div><p class="prose">${esc(r.desc)}</p>
  ${r.earliest?`<section class="reading-summary" id="earliest-witness"><h2>أقدم ذكر موثّق في الدليل</h2><p><strong>${esc(r.earliest.date)}</strong></p><p>${esc(r.earliest.note)}</p>${chips([sourceLink(r.earliest.ref)])}</section>`:''}
  ${r.aliases?.length?`<h2>صيغ الاسم في المراجع</h2><p>${r.aliases.map(esc).join('، ')}</p>`:''}
  ${r.place?.length?`<h2>الأماكن المرتبطة</h2>${chips(r.place.map(spot))}`:''}
@@ -261,7 +286,7 @@ for(const r of V(R)){
 }
 pg('records',routes.records,heading(routes.records,'تدل كل بطاقة على صلة موثّقة بحدث أو نص أو مكان. اجتماع اسمين في مادة واحدة لا يثبت قرابة.')+link('families','افتح دليل العائلات الحلبية','more')+filter(field('type','نوع البطاقة',options(['شخصية','أسرة','شاهد عائلي']))+topicField)+`<div class="grid">${wrapItems(V(R),'record-',r=>link('record-'+r.id,`<small>${r.kind}</small><h3>${r.title}</h3><p>${r.desc}</p>`,'panel'))}</div>`);
 pg('families',routes.families,heading('دليل العائلات الحلبية',`${num(familyRecords.length)} بطاقة عائلية. تعرض البطاقات الموسّعة أقدم ذكر موثّق في مواد الدليل، وتربطه بمصدره.`)+familySearch+
- `<p>${link(dossierPath,'ملفّا المنجّد وكوسا والأسر المتصلة '+icon('left'),'more')}</p>`+
+ `<div class="buttons">${link(dossierPath,'ملفّا المنجّد وكوسا '+icon('left'),'more')}${link(hizamSabbaghPath,'ملفّا حزام والصبّاغ '+icon('left'),'more')}</div>`+
  filter(periodField+placeField+field('occupation','المهنة أو الصلة',options(familyRecords.flatMap(r=>r.occupation||[])))+field('edition','تحديث الدليل',familyUpdates))+
  `<nav class="tags family-letters" aria-label="الفهرس الهجائي">${familyLetters.map(l=>`<a class="tag" href="#${letterAnchor(l)}">${esc(l)}</a>`).join('')}</nav>
  ${familyLetters.map(l=>`<section data-family-group><h2 id="${letterAnchor(l)}">${esc(l)}</h2><div class="family-list">${wrapItems(familyRecords.filter(r=>familyLetter(r)===l),'record-',familyCard)}</div></section>`).join('')}`);
@@ -327,7 +352,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3 id="family-oriental-directory-1907-review">القنصليات والمهن والبيوت التجارية في دليل ١٩٠٧م</h3><p>أضيفت <a href="families.html?edition=oriental-directory-1907-new">${num(familyUpdateCount('oriental-directory-1907-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=oriental-directory-1907-updated">${num(familyUpdateCount('oriental-directory-1907-updated'))} بطاقة</a> بشواهد من <a href="source-family-oriental-directory-1907-guide.html">الدليل الشرقي المصوّر</a>. وتربط الإحالات بالصفحة المطبوعة وبابها في صورة المصدر. توسّع <a href="family-dossiers-munajjid-koussa.html#koussa-research">ملف كوسا</a> ببطاقات أرمان وأدولف ويوسف، وامتدت المقابلة إلى بيوت الحمصي ونوني وسولا وبوش وإلى التجار في أبواب الدليل. بلغ الدليل ٣٣٢٦ بطاقة.</p>
 <h3 id="family-migration-kinship-review">ملفات الإقامة في فرنسا وبيوت المنجّد في حجج القدس</h3><p>أضيفت <a href="families.html?edition=migration-kinship-new">${num(familyUpdateCount('migration-kinship-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=migration-kinship-updated">${num(familyUpdateCount('migration-kinship-updated'))} بطاقة</a>. يعيّن <a href="source-family-munajjid-koussa-dossiers-coussa-paris.html">الفهرس الفرنسي الرسمي</a> مولد إيلي وفيليب كوسا بحلب ويعطي رقم ملفهما المشترك للإقامة. وتوثّق الفهارس أسماءً من آل ألطراس وماريني والحمصي وبيتشوتو وكازانجيان. وتضيف <a href="family-dossiers-munajjid-koussa.html#munajjid-research">دراسة المنجّد</a> بطاقات لبيت إسحاق وأولاده، ولورثة خليل بن إبراهيم، ولمصاهرة القطيط في القدس. بلغ الدليل ٣٣٤٤ بطاقة.</p>
 <h3 id="family-manuscript-ownership-review">تقييدات المخطوطات وأسماء البيوت والأجداد</h3><p>أضيفت <a href="families.html?edition=manuscript-ownership-new">${num(familyUpdateCount('manuscript-ownership-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=manuscript-ownership-updated">${num(familyUpdateCount('manuscript-ownership-updated'))} بطاقة</a> بالرجوع إلى <a href="source-family-manuscript-ownership-guide.html">بيانات فهرس مكتبة هيل</a> وحجج محكمة القدس. تحمل البطاقات تواريخ القيود ومواضعها في الأوراق، ومنها <a href="record-ibrahim-shah-manuscript-ownership-family.html">نسخة كتبها إسحاق بن إبراهيم شاه في حلب سنة ١٥٥٢م</a>، وتملّك الخوري حنا سطنبولية سنة ١٧٧٥م، وتملّك لويز بن فتح الله هندية سنة ١٨٦٩م. وتفصّل <a href="family-dossiers-munajjid-koussa.html#munajjid-research">دراسة المنجّد</a> حجة صفية الهندي وابنتها فاطمة، وتجمع <a href="family-dossiers-munajjid-koussa.html#koussa-research">دراسة كوسا</a> الشواهد الجديدة للتوتنجي والحمصي وأسود. بلغ الدليل ٣٣٧٦ بطاقة.</p>
-<h3 id="family-judicial-households-review">الزواج وحصر الإرث والوكالة في حجج العائلات</h3><p>أضيفت <a href="families.html?edition=judicial-households-new">${num(familyUpdateCount('judicial-households-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=judicial-households-updated">${num(familyUpdateCount('judicial-households-updated'))} بطاقة</a>. تضم التوسعة <a href="source-family-judicial-households-ahmad-safiya.html">عقد زواج أحمد المنجّد وصفية الهندي سنة ١٦١٨م</a>، وحجتَي زينب الحلبية ومحمد الهندي سنة ١٥٤٤م، وقيود مصاهرة قنبور وزريق وبيوت أخرى. ويفصّل <a href="family-dossiers-munajjid-koussa.html#koussa-research">ملف كوسا</a> الإحالة إلى فتح الله أسود ومريم الحمصي، ويقارن شواهد كوسا الحلبيين ببيت زوميرو في عكا ولافور. بلغ الدليل ${num(familyRecords.length)} بطاقة.</p>
+<h3 id="family-judicial-households-review">الزواج وحصر الإرث والوكالة في حجج العائلات</h3><p>أضيفت <a href="families.html?edition=judicial-households-new">${num(familyUpdateCount('judicial-households-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=judicial-households-updated">${num(familyUpdateCount('judicial-households-updated'))} بطاقة</a>. تضم التوسعة <a href="source-family-judicial-households-ahmad-safiya.html">عقد زواج أحمد المنجّد وصفية الهندي سنة ١٦١٨م</a>، وحجتَي زينب الحلبية ومحمد الهندي سنة ١٥٤٤م، وقيود مصاهرة قنبور وزريق وبيوت أخرى. ويفصّل <a href="family-dossiers-munajjid-koussa.html#koussa-research">ملف كوسا</a> الإحالة إلى فتح الله أسود ومريم الحمصي، ويقارن شواهد كوسا الحلبيين ببيت زوميرو في عكا ولافور. بلغ الدليل ٣٤١٠ بطاقات.</p>
+<h3 id="family-hizam-sabbagh-review">حزام وآل خزام الصيّادي وبيوت الصبّاغ</h3><p>يضمّ <a href="family-dossiers-hizam-sabbagh.html">ملفّا حزام والصبّاغ</a> شواهد من الجنيزة والمحاكم والمخطوطات المطبوعة والمفهرسة. يعرض البحث خبر مرور حسين برهان الدين آل خزام بحلب في ١١١٤هـ وشواهد كتابة حزام بالحاء في القرن الحادي والعشرين. ويتتبع مواضع الصبّاغ من حسن البرداري سنة ١١٩١م إلى المصاهرات والمخطوطات وبيت فتح الله وتوفيق الصبّاغ. أضيفت <a href="families.html?edition=hizam-sabbagh-new">${num(familyUpdateCount('hizam-sabbagh-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-updated">${num(familyUpdateCount('hizam-sabbagh-updated'))} بطاقات</a>. بلغ الدليل ${num(familyRecords.length)} بطاقة.</p>
 <h3 id="family-dossier-comparisons">شواهد إضافية لملفَي المنجّد وكوسا</h3><p>في <a href="family-dossiers-munajjid-koussa.html#munajjid-research">ملف المنجّد</a> توثق ثلاث حجج من القدس مصاهرة حسين المنجّد وصفية القطيط سنة ١٥٨٠م وما تلاها من شواهد لبيت القطيط. تبقى صلة هذا البيت بوقف المنجّد في حلب قيد البحث. وفي <a href="family-dossiers-munajjid-koussa.html#koussa-research">ملف كوسا</a> أُضيفت <a href="record-coussa-cyrille-franciscan-family.html">بطاقة الأب سيريل كوسا</a> من فهرس الفرنسيسكان، وفُصّلت أسماء فرع فيليب وسوزان أسود بوصفها إحالات من شجرة منشورة تنتظر مقابلة القيود.</p>
 <h3 id="family-consular-kinship-review">مصاهرات وعقود تجارية في سجل قنصلية حلب</h3><p>أُضيفت <a href="families.html?edition=consular-kinship-new">${num(familyUpdateCount('consular-kinship-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=consular-kinship-updated">${num(familyUpdateCount('consular-kinship-updated'))} بطاقة</a>. توثق قيود المواليد والزواج بيت <a href="record-germain-consular-family.html">جيرمان ودياب</a> ومصاهرتَي بوبولاني وسيميان، وتذكر <a href="record-catafago-consular-kinship-family.html">ماري كاتافاغو</a> أمّ مارغريت. ويثبت عقد ١٨٦٣م مساهمة <a href="record-picciotto-aleppo-merchant-family.html">إستر بيتشوتو</a> في رأس مال شركة بحلب. يعيّن <a href="source-family-consular-kinship-roll-title.html">غلاف الميكروفيلم</a> وفهرس الأرشيف سجل حلب 172QO/3. بلغ الدليل ٣٢٢٨ بطاقة.</p>
 <h3 id="family-consular-civil-review">أسر في سجل حلب القنصلي المصوّر</h3><p>أُضيفت <a href="families.html?edition=consular-civil-new">${num(familyUpdateCount('consular-civil-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=consular-civil-updated">${num(familyUpdateCount('consular-civil-updated'))} بطاقة</a> بصور الولادات والزيجات والوفيات من <a href="source-family-consular-civil-guide.html">سجل 172QO/2</a>. تذكر الوثائق بيوت <a href="record-sillavoine-consular-civil-family.html">سيلفوان وفان ماسيك</a> و<a href="record-senez-consular-civil-family.html">سينيه في خان العلابية</a> و<a href="record-conti-consular-civil-family.html">كونتي في جب أسد الله</a>. كما تحفظ تاريخ مولد <a href="record-sciabatini-consular-civil-family.html">مارغريت شاباتيني</a> في حلب سنة ١٧٦٨م. وتشرح <a href="article-aleppo-consular-civil-registry.html#study">المقالة</a> سبب تأخر إثبات بعض الوقائع. بلغ الدليل ٣٢١٠ بطاقة.</p>
