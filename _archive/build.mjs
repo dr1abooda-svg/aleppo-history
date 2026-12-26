@@ -188,6 +188,8 @@ const familyUpdates={
  'hizam-sabbagh-ahmadiyya-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ ووقف الأحمدية',
  'tahazade-court-register-new':'بطاقات جديدة من قيود آل طه زاده ووقفيات حلب',
  'tahazade-court-register-updated':'بطاقات وُسّعت من قيود آل طه زاده ووقفيات حلب',
+ 'hizam-sabbagh-register-review-new':'بطاقات جديدة في بحث حزام والصبّاغ والزيجات الحلبية',
+ 'hizam-sabbagh-register-review-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ والزيجات الحلبية',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -394,6 +396,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-hizam-sabbagh-register-review">حزام في صحافة ٢٠٠٤م والصبّاغ في سجلات الزواج والصناعة</h3>
+<p>يضيف <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> خبر <a href="source-family-hizam-sabbagh-register-review-hizam-2004.html">محسن حزام متحدثًا عن لجنة حلب في مؤتمر حمص</a>. ويقدّم <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> مصاهرة <a href="record-sabbagh-ezra-yosef-seadia-aleppo-family.html">يوسف بن عزرا وساباتيا بنت بخور سعديا سنة ١٨٥٦م</a>، ويقابلها بشواهد <a href="record-sabbagh-halevi-garaz-aleppo-family.html">هاليفي صبّاغ وجاموس</a>، ويتتبّع <a href="record-bali-jorji-kasbar-sabbagh-family.html">مصبغة جرجي كسبار بالي</a> على قويق. أضيفت <a href="families.html?edition=hizam-sabbagh-register-review-new">${num(familyUpdateCount('hizam-sabbagh-register-review-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-register-review-updated">${num(familyUpdateCount('hizam-sabbagh-register-review-updated'))} بطاقة</a>.</p>
 <h3 id="family-tahazade-court-register-review">آل طه زاده والواقفات في سجلات محكمة حلب</h3>
 <p>تتتبّع الدفعة <a href="record-tahazade-ahmad-founder-tahazade-register-family.html">زواج أحمد طه زاده وأوقاف الأحمدية الثلاثة</a>، وتوثّق <a href="record-ibn-sallum-munawwar-sabil-tahazade-register-family.html">سبيل جدته منوّر بنت صالح ابن سلّوم</a>، وتقابل <a href="source-family-tahazade-court-register-ahmad-death.html">تاريخ وفاته في عنوان الترجمة ومتنها</a>. وتستخرج من <a href="source-family-waqf-index-457.html">جدول محكمة حلب</a> أسماء واقفات مثل <a href="record-tahazade-marum-umar-tahazade-register-family.html">مروم بنت عمر</a> و<a href="record-amiri-fatima-abd-al-wahid-tahazade-register-family.html">فاطمة بنت عبد الواحد أمير زاده</a>، وتجمع قيود <a href="record-jazmati-ahmad-children-tahazade-register-family.html">آمنة ومحمد ومصطفى أبناء أحمد الجزماتي</a>. أضيفت <a href="families.html?edition=tahazade-court-register-new">${num(familyUpdateCount('tahazade-court-register-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=tahazade-court-register-updated">${num(familyUpdateCount('tahazade-court-register-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-ahmadiyya-review">حزام والصبّاغ في الصحافة ووثائق الأبرشية ووقف الأحمدية</h3>
