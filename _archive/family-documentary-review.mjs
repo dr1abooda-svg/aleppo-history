@@ -10,6 +10,7 @@ editionLabels.familyMigrationKinship='migration-kinship';
 editionLabels.familyManuscriptOwnership='manuscript-ownership';
 editionLabels.familyJudicialHouseholds='judicial-households';
 editionLabels.familyHizamSabbagh='hizam-sabbagh';
+editionLabels.familyHizamSabbaghArchives='hizam-sabbagh-archives';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
