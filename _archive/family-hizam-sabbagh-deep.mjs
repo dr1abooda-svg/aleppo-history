@@ -100,13 +100,13 @@ const zarqa='zarqa-habib-jerji-shawwa-family';
 
 const study=(title,body,...keys)=>section(title,body,...keys.map(ref));
 const doc=(key,date,note)=>witness(ref(key),date,note);
-const mohsenDoc=doc('hizam-june-report','١٥ حزيران ٢٠٢٠م، أقدم واقعة مؤرّخة يُسمّى فيها هنا',
+const mohsenDoc=doc('hizam-june-report','١٥ حزيران ٢٠٢٠م، الواقعة المؤرخة التي يرد فيها الاسم الثلاثي',
  'يكتب التقرير «محسن جميل حزام» بالحاء ويصفه بأنه من أبناء مدينة حلب، ويذكر مولده سنة ١٩٤٨م.');
 const mohsenBorn=doc('hizam-july-report','١٩٤٨م، سنة المولد بحسب تقرير منشور في ٢٠٢٠م',
  'هذا تاريخ المولد الذي نقله تقرير لاحق، وتبقى صورة قيد الولادة مطلوبة لمعرفة مكان القيد وتاريخ تحريره.');
 
 const twoHizam=study('حزام بالحاء عند محسن جميل ومحمد هاني',
- 'يسمّي خبر ١٨ حزيران ٢٠٢٠م محسن حزام في حلب، ويؤرخ الواقعة إلى ١٥ حزيران. ويكمل تقرير الشبكة السورية في تموز الاسم بصيغة محسن جميل حزام ويذكر مولده سنة ١٩٤٨م، ويؤيده في الرسم والتاريخ تقرير اللجنة السورية. وفي تشرين الأول تظهر وثائق العمل العام لمحمد هاني حزام بالغرفة، ثم يذكر تقرير من كانون الأول ٢٠٢٣م صفته أمينًا للسر. يمتدّ ورود الاسم الحلبي المعاصر بذلك إلى حزيران ٢٠٢٠م، بينما يخص عام ١٩٤٨م تاريخًا منقولًا عن الميلاد. يحتاج إثبات القرابة بين الشخصين إلى قيد يسمّيها.',
+ 'يسمّي خبر ١٨ حزيران ٢٠٢٠م محسن حزام في حلب، ويؤرخ الواقعة إلى ١٥ حزيران. ويكمل تقرير الشبكة السورية في تموز الاسم بصيغة محسن جميل حزام ويذكر مولده سنة ١٩٤٨م، ويؤيده في الرسم والتاريخ تقرير اللجنة السورية. وفي تشرين الأول تظهر وثائق العمل العام لمحمد هاني حزام بالغرفة، ثم يذكر تقرير من كانون الأول ٢٠٢٣م صفته أمينًا للسر. يحتاج إثبات القرابة بين الشخصين إلى قيد يسمّيها.',
  'hizam-june-report','hizam-july-report','hizam-june-press','hizam-october-press','hizam-2023-role');
 const khazzamSpelling=section('مقابلة حزام وخزام وختام في الصورة والسياق',
  'تُقرأ الخاء بنقطتها في البنود ٦٧ و٧١ و٧٥ من ص٨٣ عند يونس السامرائي. تظهر في بعض نتائج البحث الآلي بصيغة حزام، ويمكن امتحان ذلك بمقارنة صورة الصفحة. ويكتب البيطار «خزام» في سلسلة حسن وادي، معتمدًا على رواية ابنه أبي الهدى في قلادة الجواهر. أما «ختام» فترِد بالتاء في نص قائمة من برقيات ١٩١١م. وترد «أراضي الحزام» اسم موضع في الفهرس الجغرافي، ويبقى أصل التسمية مسألة مستقلة. لربط اسم عائلي بين سجلين يلزم اسم أب أو زوج أو تركة تجمع الطرفين، مع مقابلة الموضع والسنة.',
@@ -147,7 +147,7 @@ export const hizamDeepEvidence=[twoHizam,khazzamSpelling,hasanStudy];
 export const sabbaghDeepEvidence=[patriarch,qandaq,makarios,simaanComparison,antunStudies,acre,shawwaMarriage,shawwaMigration,tawfiqPrint];
 export const hizamDeepFamilies=[mohsen];
 export const sabbaghDeepFamilies=[michael,fudayl,khalaf,simaan,shawwa,sami,zarqa];
-export const hizamJuneTimeline=['١٥ حزيران ٢٠٢٠م','أقدم واقعة مؤرّخة متاحة هنا تسمّي محسن جميل حزام في حلب. ويذكر التقرير مولده سنة ١٩٤٨م.',ref('hizam-june-report'),ref('hizam-july-report')];
+export const hizamJuneTimeline=['١٥ حزيران ٢٠٢٠م','تورد الوثائق اسم محسن جميل حزام كاملًا في حلب، ويذكر التقرير مولده سنة ١٩٤٨م.',ref('hizam-june-report'),ref('hizam-july-report')];
 export const hizamRoleTimeline=['كانون الأول ٢٠٢٣م','يظهر محمد هاني حزام بصفة أمين سر غرفة السياحة في تقرير عن لقاء في غرفة تجارة حلب.',ref('hizam-2023-role')];
 export const sabbaghSixteenthTimeline=['١٥٧٧–١٥٨٥م','ميخائيل الصبّاغ الحموي في البطريركية، ثم قنداق حماة ومراسلة من حلب، مع ذكر آل ابن فضيل ومكاريوس بن خلف في المصادر.',ref('sabbagh-vat47'),ref('sabbagh-vatican-letters'),ref('khalaf-rustom')];
 export const sabbaghDeepRelations=[
