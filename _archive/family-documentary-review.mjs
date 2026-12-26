@@ -34,6 +34,7 @@ editionLabels.familyAleppoCemeteryKinship='aleppo-cemetery-kinship';
 editionLabels.familyHizamSabbaghAhmadiyya='hizam-sabbagh-ahmadiyya';
 editionLabels.familyTahazadeCourtRegister='tahazade-court-register';
 editionLabels.familyHizamSabbaghRegisterReview='hizam-sabbagh-register-review';
+editionLabels.familyAleppoHouseholdEstates='aleppo-household-estates';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){

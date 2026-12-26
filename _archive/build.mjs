@@ -190,6 +190,8 @@ const familyUpdates={
  'tahazade-court-register-updated':'بطاقات وُسّعت من قيود آل طه زاده ووقفيات حلب',
  'hizam-sabbagh-register-review-new':'بطاقات جديدة في بحث حزام والصبّاغ والزيجات الحلبية',
  'hizam-sabbagh-register-review-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ والزيجات الحلبية',
+ 'aleppo-household-estates-new':'بطاقات جديدة في وقفيات البيوت والتركات الحلبية',
+ 'aleppo-household-estates-updated':'بطاقات وُسّعت في وقفيات البيوت والتركات الحلبية',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -396,6 +398,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-household-estates-review">البيوت والقرابة في وقفيات حلب وتركاتها</h3>
+<p>تعيّن <a href="source-family-aleppo-household-estates-yunus-overseer.html">حجة يونس الصابوني</a> ابنَ خاله <a href="record-sabuni-ibn-dahi-burhan-household-estates-family.html">برهان الدين ابن ضاحي</a> في النظارة. وتذكر قيود الجبيلة <a href="record-qaramani-nurallah-qasim-household-estates-family.html">الحاج نور الله بن قاسم القرماني</a> وأوقافه النقدية، وتُثبت صلة <a href="record-mulayim-hasan-amina-household-estates-family.html">ملايم الجورجية بولدَيها</a>. وتوثّق التوسعة <a href="record-batruni-abu-al-jud-children-household-estates-family.html">أبا الجود البتروني وأبناءه وحفيده</a> و<a href="record-balqis-abdallah-daughters-household-estates-family.html">هبة بلقيس بنت عبد الله لبناتها الثلاث</a>. أُضيفت <a href="families.html?edition=aleppo-household-estates-new">${num(familyUpdateCount('aleppo-household-estates-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-household-estates-updated">${num(familyUpdateCount('aleppo-household-estates-updated'))} بطاقات</a>.</p>
 <h3 id="family-hizam-sabbagh-register-review">حزام في صحافة ٢٠٠٤م والصبّاغ في سجلات الزواج والصناعة</h3>
 <p>يضيف <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> خبر <a href="source-family-hizam-sabbagh-register-review-hizam-2004.html">محسن حزام متحدثًا عن لجنة حلب في مؤتمر حمص</a>. ويقدّم <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> مصاهرة <a href="record-sabbagh-ezra-yosef-seadia-aleppo-family.html">يوسف بن عزرا وساباتيا بنت بخور سعديا سنة ١٨٥٦م</a>، ويقابلها بشواهد <a href="record-sabbagh-halevi-garaz-aleppo-family.html">هاليفي صبّاغ وجاموس</a>، ويتتبّع <a href="record-bali-jorji-kasbar-sabbagh-family.html">مصبغة جرجي كسبار بالي</a> على قويق. أضيفت <a href="families.html?edition=hizam-sabbagh-register-review-new">${num(familyUpdateCount('hizam-sabbagh-register-review-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-register-review-updated">${num(familyUpdateCount('hizam-sabbagh-register-review-updated'))} بطاقة</a>.</p>
 <h3 id="family-tahazade-court-register-review">آل طه زاده والواقفات في سجلات محكمة حلب</h3>
