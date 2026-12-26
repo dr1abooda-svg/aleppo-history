@@ -84,6 +84,7 @@ for(const r of Object.values(R)){
   if(r.familyMunajjidKoussa)assert(['munajjid-koussa-new','munajjid-koussa-updated'].includes(r.familyMunajjidKoussa)&&r.earliest&&r.history.length,r.id);
   if(r.familyMunajjidKoussaFollowup)assert(['munajjid-koussa-followup-new','munajjid-koussa-followup-updated'].includes(r.familyMunajjidKoussaFollowup)&&r.earliest&&r.history.length,r.id);
   if(r.familySalibaClaims)assert(['saliba-claims-new','saliba-claims-updated'].includes(r.familySalibaClaims)&&r.earliest&&r.history.length,r.id);
+  if(r.familyMunajjidKoussaDossiers)assert(r.familyMunajjidKoussaDossiers==='munajjid-koussa-dossiers-updated'&&r.earliest&&r.history.length,r.id);
   if(r.familyJerusalemRolls)assert(['jerusalem-rolls-new','jerusalem-rolls-updated'].includes(r.familyJerusalemRolls)&&r.earliest&&r.history.length,r.id);
   if(r.familyDirectoryTopics)assert(['directory-topics-new','directory-topics-updated'].includes(r.familyDirectoryTopics)&&r.history.length,r.id);
  if(r.familyLateBiographies)assert(['late-biographies-new','late-biographies-updated'].includes(r.familyLateBiographies)&&r.earliest&&r.history.length,r.id);
