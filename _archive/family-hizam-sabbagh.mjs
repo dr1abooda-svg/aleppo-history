@@ -33,6 +33,11 @@ import {
  hizamFollowupEvidence,sabbaghFollowupEvidence,hizamFollowupFamilies,sabbaghFollowupFamilies,
  yunusTimeline,rajabTimeline,waqfTimeline,hizamPublicTimeline,zarifTimeline,zarifRelation,hizamFollowupRelations,
 } from './family-hizam-sabbagh-followup.mjs';
+import {
+ hizamSourcesEvidence,hizamSourcesFamilies,razzaqRelation,razzaqTimeline,tourismTimeline,
+ sabbaghSourcesEvidence,sabbaghSourcesFamilies,bishopRelation,rinaRelation,
+ ahmadTimeline,musaTimeline,karkurTimeline,rinaTimeline,abdallahTimeline,
+} from './family-hizam-sabbagh-sources-review.mjs';
 
 const edition='familyHizamSabbagh';
 const ref=key=>'family-hizam-sabbagh-'+key;
@@ -243,9 +248,10 @@ const sabbaghResearch=[
 
 export const hizamSabbaghDossiers=[
  {id:'hizam',title:'حزام في حلب وآل خزام الصيّادي في المصادر',record:hizam,
-  summary:'أقدم شاهد منشور في هذه المراجعة على لقب حزام بالحاء في مدينة حلب هو خبر محسن حزام في ٢٣ نيسان ٢٠٠٣م. وترجح مطابقته بمحسن جميل حزام الذي تذكره وثائق ٢٠٢٠م وتذكر مولده سنة ١٩٤٨م. ويتتبع الملف محمد هاني حزام في غرفة السياحة. وتثبت صورة حلية البشر رسم خزام بالخاء في ترجمة رجب، ويعرض الملف فروع آل خزام الصيّادي ووقائعهم في حيش وخان شيخون وكفر زيتا وكفر سجنا وباب الأحمر. تبقى صلة حزام بآل خزام بحاجة إلى قيد قرابة.',
+  summary:'أقدم شاهد حلبي مؤرّخ عُثر عليه للقب حزام بالحاء هو خبر محسن حزام في ٢٣ نيسان ٢٠٠٣م. وترجح مطابقته بمحسن جميل حزام، الذي تذكر وثائق ٢٠٢٠م أن مولده سنة ١٩٤٨م. وتوضح محاضر غرفة السياحة مسار محمد هاني حزام في العمل العام. وفي المصادر الأقدم تثبت الصور رسم خزام بالخاء، وتتيح كتب الأسرة والوقف تتبّع فروع آل خزام الصيّادي في حيش وخان شيخون وكفر زيتا وكفر سجنا وباب الأحمر. وتفصّل المراجعة صلات بيت حسن وادي، ومنها ابنه عبد الرزّاق ودوره في تكية حلب. ما زالت صلة حزام المعاصرة بآل خزام بحاجة إلى قيد قرابة.',
   relations:[
    ['حسين برهان الدين ← علي الخزام ← خزام ← علي ← حسن وادي ← أبو الهدى','هذه الأجيال القريبة كما يسردها أبو الهدى في ترجمة والده. وتستقل الرواية عن سجل عائلة حزام المعاصر.',ref('khazzam-hasan'),ref('khazzam-ali')],
+   razzaqRelation,
    ['فاطمة بنت حسين وأبو بكر، خبر مصاهرة مختلف عليه','يسمي أبو الهدى فاطمة أمًّا لخير الله، ويعترض الطبّاخ على ثبوت المصاهرة. وتبقى الأسماء ومناصب المشيخة في بيت خير الله من الشواهد التي يمكن مقابلتها في المصادر.',ref('khazzam-fatima'),'family-hizam-sabbagh-archives-tabbakh-comparison'],
    ['محمد العجاج ← عثمان ومروة الكيلاني ← حمود وأخواته','يسمي المصدر نسيبة وليلى وبلقيس ورقية بجانب أخيهن حمود. ويذكر صالحة بنت عرفات زوجة لحمود.',ref('khazzam-uthman')],
    ...hizamArchiveRelations,
@@ -257,13 +263,14 @@ export const hizamSabbaghDossiers=[
    libraryMosulTimeline,
    ['١١١٣–١١١٤هـ','خروج حسين برهان الدين آل خزام من البصرة ومقامه المؤقت في ظاهر حلب، بحسب خبر مطبوع لاحق.',ref('khazzam-arrival')],
    ['١١٢٠هـ ثم ١١٧٧هـ','مولد علي ابن حسين ووفاته بحسب طبعة خزانة الإمداد. وترد وفاة طالب أخيه في حلب في السنة نفسها.',ref('khazzam-ali'),ref('khazzam-talib')],
-   yunusTimeline,
    hizamArchiveTimeline[0],
+   yunusTimeline,
    ['١٢٤٥هـ','مولد حسن وادي بحسب ترجمة ابنه أبي الهدى، مع سرد نسبه القريب.',ref('khazzam-hasan')],
    hizamArchiveTimeline[1],
-   libraryQudsiTimeline,
    rajabTimeline,
+   libraryQudsiTimeline,
    ['١٢٩٥–١٣٢٧هـ','بدء إنشاء زاوية أوغلبك واكتمالها، ومشيخة عبد الرزاق في وصف الغزّي.',ref('sayyadi-quarter'),azalea],
+   razzaqTimeline,
    ...hizamArchiveTimeline.slice(2,-1),
    ...telegramHizamTimeline.slice(0,2),
    hizamArchiveTimeline.at(-1),
@@ -276,14 +283,17 @@ export const hizamSabbaghDossiers=[
    ['٢٤ تشرين الأول ٢٠٢٠م','انتخاب محمد هاني حزام في مجلس إدارة غرفة السياحة، وتفاوت الصحف في تسمية شعبته.',ref('hizam-election'),'family-aleppo-household-albums-hizam-watan',ref('hizam-chamber')],
    hizamPublicTimeline,
    hizamRoleTimeline,
+   tourismTimeline,
    hizamTourismTimeline,
-  ],evidence:[...hizamFollowupEvidence,...hizamWitnessEvidence,...hizamDeepEvidence,...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence,...householdHizamEvidence],
-  families:[hizam,...hizamDeepFamilies,...hizamWitnessFamilies,khazzam,...hizamFollowupFamilies,fatima,tayyib,othman,sayyadi,taj,...hizamArchiveFamilies,...waqfHizamFamilies,...telegramHizamFamilies,...libraryHizamFamilies]},
+  ],evidence:[...hizamSourcesEvidence,...hizamFollowupEvidence,...hizamWitnessEvidence,...hizamDeepEvidence,...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence,...householdHizamEvidence],
+  families:[hizam,...hizamSourcesFamilies,...hizamDeepFamilies,...hizamWitnessFamilies,khazzam,...hizamFollowupFamilies,fatima,tayyib,othman,sayyadi,taj,...hizamArchiveFamilies,...waqfHizamFamilies,...telegramHizamFamilies,...libraryHizamFamilies]},
  {id:'sabbagh',title:'الصبّاغ في حلب، البيوت والمصاهرات وتقييدات الكتب',record:sabbagh,
-  summary:'أقدم ذكر للاسم أو الحرفة في الملف هو خطبة حسن الصبّاغ البرداري بحلب سنة ١١٩١م. ويحفظ قنداق ١٥٨٢م سلسلة ميخائيل بن وهبة بن عيسى الصبّاغ الحموي، بينما تسمّي وثيقة ١٧٢٥م يوسف الصبّاغ ابنًا للقس سمعان العطّار. يتابع الملف بيوت الصبّاغ في المحاكم والمخطوطات والتجارة، والمصاهرات مع الشوّا وبخّاش، وعريضة فريدة خانم في منبج، وشواهد المسرحي محمد ظريف صبّاغ من الفرافرة. وتُعرض قرابات كل بيت وفق ما تسميه الوثائق.',
+  summary:'أقدم شاهد حلبي للاسم أو الحرفة هو خطبة حسن الصبّاغ البرداري سنة ١١٩١م. ويظهر أحمد الصبّاغ في خبر قضائي قبل وفاة القاضي جمال الدين التادفي سنة ٩٠٠هـ. ثم تسمّي الوثائق عددًا من البيوت على امتداد القرون، منها يوسف بن القس سمعان العطّار في ١٧٢٥م، وأثناسيوس موسى بن يوحنّا في تاريخ أساقفة طور عابدين، ورينة بنت أنطوان في سجلّات الوقف، وعبد الله الصبّاغ زاده في البهرامية سنة ١٨٥٨م. يتابع الملف أيضًا المخطوطات والتجارة والمصاهرات وأخبار صبّاغ زاده في منبج، مع بيان القرابة التي يسمّيها كل مصدر.',
   relations:[
    ...sabbaghWitnessRelations,
    ['حسن الصبّاغ البرداري ومباركة','وثيقة حلبية مؤرخة في ١١٩١م، تحدد طرفَي الخطبة وتحتفظ بقراءة الاسم المركب.',geniza],
+   bishopRelation,
+   rinaRelation,
    ['سلطانة وأخوها قاسم وأحمد الحلبي','الوكالة لأخ صريح في حجة، والمخالعة وتسوية الحقوق في حجج متجاورة تحافظ على رسمَي اسم الأب.',ref('sabbagh-sultana-khul'),ref('sabbagh-sultana-terms')],
    ['نقولا ← سمعان، وعيسى ← بولس','يسمي تقييد التكليف لعام ١٧٣٢م والد سمعان نقولا. وتسمّي خاتمة أخرى في ١٨٣٥م والد الناسخ بولس الشماس عيسى.',ref('sabbagh-samaan'),book],
    ['عبد الله ← نعمة واقف الكتاب','يعيّن تقييد مخطوط شرح الأسرار والد نعمة، ويحفظ نسبة الحلبي في الاسم.', 'family-aleppo-library-witnesses-naama'],
@@ -296,6 +306,7 @@ export const hizamSabbaghDossiers=[
   ],
   timeline:[
    ['٧ أيار ١١٩١م','خطبة مباركة لحسن الصبّاغ البرداري في حلب.',geniza],
+   ahmadTimeline,
    ['١٥٥٣–١٥٧٣م','عقد تكفوش وسلطان في حلب، ثم حجج سلطانة وقاسم في معاملاتهم مع أحمد الحلبي.',ref('sabbagh-tekfush'),ref('sabbagh-sultana-khul')],
    sabbaghSixteenthTimeline,
    librarySabbaghTimeline[0],
@@ -304,16 +315,20 @@ export const hizamSabbaghDossiers=[
    librarySabbaghTimeline[1],
    sabbaghSynodTimeline[1],
    ['١٧٣٢م','طلب سمعان بن نقولا نسخة ساعات الصلاة بحلب.',ref('sabbagh-samaan')],
-   waqfSabbaghTimeline[2],
+   musaTimeline,
    sabbaghSynodTimeline[2],
+   waqfSabbaghTimeline[2],
    ['١٧٦٦–١٧٧٧م','تعريب أنطون صبّاغ كتبًا فلسفية ولاهوتية وتاريخية، وتقييدات استمرار النسخ.',ref('sabbagh-antun-cheikho'),ref('sabbagh-antun-orsi')],
    sabbaghArchiveTimeline[0],
+   karkurTimeline,
    epitaphSabbaghTimeline[0],
    librarySabbaghTimeline[2],
    epitaphSabbaghTimeline[1],
    waqfSabbaghTimeline[3],
    ['١٨٣٥–١٨٧١م','خواتيم بولس بن عيسى وإلياس ابن يوسف وعبد الله بن جرجس، وقيد هارون صبّاغ ومرحبا جاموس.',book,ref('sabbagh-elias'),ref('sabbagh-abdallah'),marriage],
    ['١٨٥٠م في دليل ١٩٠٧م','تأسيس منشأة أغوب صبّاغ وأولاده كما أورده الدليل الشرقي.',agop],
+   rinaTimeline,
+   abdallahTimeline,
    waqfSabbaghTimeline[4],
    ['١٨٩٢م وما بعده','مولد توفيق بن فتح الله في حلب، ومصاهرة آل الشوّا وتعليم الموسيقى.',ref('sabbagh-tawfik'),ref('sabbagh-fathallah')],
    telegramSabbaghTimeline[0],
@@ -327,8 +342,8 @@ export const hizamSabbaghDossiers=[
    epitaphSabbaghTimeline[2],
    zarifTimeline,
    sabbaghCodexTimeline,
-  ],evidence:[...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
-  families:[sabbagh,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
+  ],evidence:[...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
+  families:[sabbagh,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
    'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghFollowupFamilies,...sabbaghDeepFamilies,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family',...epitaphSabbaghFamilies]},
 ];
 
