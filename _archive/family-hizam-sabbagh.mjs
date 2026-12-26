@@ -19,6 +19,8 @@ import {
  householdHizamEvidence,householdSabbaghEvidence,householdSabbaghFamilies,householdSabbaghRelations,householdSabbaghTimeline,
 } from './family-aleppo-household-albums.mjs';
 
+import {medicalSabbaghEvidence} from './family-aleppo-medical-bulletins.mjs';
+
 const edition='familyHizamSabbagh';
 const ref=key=>'family-hizam-sabbagh-'+key;
 const family=key=>key+'-hizam-sabbagh-family';
@@ -287,13 +289,14 @@ export const hizamSabbaghDossiers=[
    telegramSabbaghTimeline[0],
    sabbaghArchiveTimeline[1],
    telegramSabbaghTimeline[1],
+   ['١٩٣٢م','ماكسيم فرّاي وعنوان التلل تحت اسم Mme L. Sabbagh في الفهرس الطبي.','family-aleppo-medical-bulletins-ferraye'],
    ...householdSabbaghTimeline.slice(0,2),
    librarySabbaghTimeline[3],
    waqfSabbaghTimeline[5],
    householdSabbaghTimeline[2],
-  ],evidence:[...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence],
+  ],evidence:[...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence],
   families:[sabbagh,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
-   'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies]},
+   'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family']},
 ];
 
 const card=(id,name,era,aliases,desc,witnesses,history,links,limits,occupation=[])=>({
