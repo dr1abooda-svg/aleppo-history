@@ -182,6 +182,8 @@ const familyUpdates={
  'hizam-sabbagh-records-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ',
  'suwaiqa-idlib-waqfs-new':'بطاقات جديدة في بحث وقفَي الزهراوي والأميري',
  'suwaiqa-idlib-waqfs-updated':'بطاقات وُسّعت في بحث وقفَي الزهراوي والأميري',
+ 'aleppo-cemetery-kinship-new':'بطاقات جديدة من مخطط المدافن وقيود المصاهرة',
+ 'aleppo-cemetery-kinship-updated':'بطاقات وُسّعت من مخطط المدافن وقيود المصاهرة',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -388,6 +390,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-cemetery-kinship-review">أسماء مخطط المدافن القديمة ومصاهرات البيوت الحلبية</h3>
+<p>يعيّن <a href="source-family-aleppo-cemetery-kinship-plan-north.html">مخطط المقبرة البروتستانتية القديمة</a> أسماءً منها <a href="record-nathaniel-brewer-cemetery-kinship-family.html">ناثانيال بروَر في ١٦٥٣م</a>، وتسمّي الدراسة <a href="record-purnell-children-cemetery-kinship-family.html">أبناء جون بورْنِل الثلاثة</a>. وتصحح مقابلة صورة السجل الفرنسي قراءة <a href="record-ban-consular-civil-family.html">اسم سوزان راو</a>. وتعيّن <a href="source-family-aleppo-cemetery-kinship-marcopoli-tree.html">شجرة ماركوبولي</a> أسماء الأزواج في مصاهرات رعد وسالم وجيراردي ودراكوبولي. أضيفت <a href="families.html?edition=aleppo-cemetery-kinship-new">${num(familyUpdateCount('aleppo-cemetery-kinship-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-cemetery-kinship-updated">${num(familyUpdateCount('aleppo-cemetery-kinship-updated'))} بطاقة</a>.</p>
 <h3 id="family-suwaiqa-idlib-waqfs-review">بيوت حلب في وقفَي الزهراوي والأميري</h3>
 <p>تسمّي الحجة المسجلة بحلب <a href="record-ahmad-bese-children-suwaiqa-idlib-family.html">أولاد أحمد بشه ووكلاءهم</a>، وتوثّق إذن <a href="record-rahma-shaykhun-suwaiqa-idlib-family.html">رحمة بنت حسين</a> بعمارة مصبنة في إدلب الصغرى. وفي سويقة علي، تسمّي الدراسة جيران <a href="record-hasan-jalabi-amiri-suwaiqa-idlib-family.html">دار الحاج حسن جلبي</a> وتعين <a href="record-saliha-labqi-suwaiqa-idlib-family.html">صالحة اللبقي زوجة موسى الأميري</a> ووقفها على المسجد المعلّق. وتقدّم الدفعة أقدم شاهد في بطاقة <a href="record-qurna-family.html">القرنة</a> إلى سنة ١١٧٧هـ. أضيفت <a href="families.html?edition=suwaiqa-idlib-waqfs-new">${num(familyUpdateCount('suwaiqa-idlib-waqfs-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=suwaiqa-idlib-waqfs-updated">${num(familyUpdateCount('suwaiqa-idlib-waqfs-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-records-review">حزام والصبّاغ في شواهد النقابة والتجارة</h3>
