@@ -76,6 +76,9 @@ import {addEarlyGenizaSources,earlyGenizaAdditions,earlyGenizaCorrections} from 
 import {addEarlyContractSources,earlyContractAdditions,earlyContractCorrections} from './family-early-contracts.mjs';
 import {addEarlyHanbaliSources,earlyHanbaliAdditions,earlyHanbaliCorrections} from './family-early-hanbali.mjs';
 import {addOttomanBiographySources,ottomanBiographyAdditions,ottomanBiographyCorrections} from './family-ottoman-biographies.mjs';
+import {addFirstCourtSources,firstCourtAdditions,firstCourtCorrections} from './family-first-court-register.mjs';
+import {addConfraternitySources,confraternityAdditions,confraternityCorrections} from './family-confraternity-registers.mjs';
+import {addTaoutelDocumentSources,taoutelDocumentAdditions,taoutelDocumentCorrections} from './family-taoutel-documents.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -325,6 +328,9 @@ addEarlyGenizaSources(source);
 addEarlyContractSources(source);
 addEarlyHanbaliSources(source);
 addOttomanBiographySources(source);
+addFirstCourtSources(source);
+addConfraternitySources(source);
+addTaoutelDocumentSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -429,6 +435,10 @@ for(const corrections of [earlyGenizaCorrections,earlyContractCorrections,earlyH
  for(const [id,profile] of Object.entries(corrections))reviseFamily(records,id,profile,'familyEarly');
 for(const family of ottomanBiographyAdditions)addDocumentedFamily(records,eras,family,'familyBiographies');
 for(const [id,profile] of ottomanBiographyCorrections)reviseFamily(records,id,profile,'familyBiographies');
+for(const family of [...firstCourtAdditions,...confraternityAdditions,...taoutelDocumentAdditions])
+ addDocumentedFamily(records,eras,family,'familyHouseholds');
+for(const [id,profile] of [...firstCourtCorrections,...confraternityCorrections,...taoutelDocumentCorrections])
+ reviseFamily(records,id,profile,'familyHouseholds');
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
