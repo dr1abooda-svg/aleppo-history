@@ -31,6 +31,7 @@ editionLabels.familyAleppoAdliyyaShabaniyya='aleppo-adliyya-shabaniyya';
 editionLabels.familyHizamSabbaghRecords='hizam-sabbagh-records';
 editionLabels.familySuwaiqaIdlibWaqfs='suwaiqa-idlib-waqfs';
 editionLabels.familyAleppoCemeteryKinship='aleppo-cemetery-kinship';
+editionLabels.familyHizamSabbaghAhmadiyya='hizam-sabbagh-ahmadiyya';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
