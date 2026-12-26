@@ -26,6 +26,7 @@ editionLabels.familyHizamSabbaghFollowup='hizam-sabbagh-followup';
 editionLabels.familyAleppoTahrirDistricts='aleppo-tahrir-districts';
 editionLabels.familyHizamSabbaghSourcesReview='hizam-sabbagh-sources-review';
 editionLabels.familyAleppoWaqfRegisters='aleppo-waqf-registers';
+editionLabels.familyHizamSabbaghComparison='hizam-sabbagh-comparison';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
