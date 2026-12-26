@@ -86,10 +86,11 @@ import {addMaqsoudSources,maqsoudAdditions,maqsoudCorrections} from './family-ma
 import {addMarriageFollowupSources,marriageFollowupAdditions,marriageFollowupCorrections} from './family-marriage-followup.mjs';
 import {addDirectory1945Sources,directory1945Additions,directory1945Corrections} from './family-directory-1945.mjs';
 import {addHakimMemoirSources,hakimMemoirAdditions,hakimMemoirCorrections} from './family-hakim-memoir.mjs';
+import {addLateOttomanSources,applyLateOttomanFamilies} from './family-late-ottoman-registers.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
-function source(id,title,author,url,where,summary,kind='دراسة'){
-  sources[id]={id,title,author,url,where,summary,kind};
+function source(id,title,author,url,where,summary,kind='دراسة',facsimile){
+  sources[id]={id,title,author,url,where,summary,kind,facsimile};
 }
 function pic(id,title,date,author,rights,where,summary){
  const [width,height,url]=images[id];
@@ -345,6 +346,7 @@ addMaqsoudSources(source);
 addMarriageFollowupSources(source);
 addDirectory1945Sources(source);
 addHakimMemoirSources(source);
+addLateOttomanSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -465,6 +467,7 @@ for(const family of marriageFollowupAdditions)addDocumentedFamily(records,eras,f
 for(const [id,profile] of marriageFollowupCorrections)reviseFamily(records,id,profile,'familyMarriageFollowup');
 for(const family of [...directory1945Additions,...hakimMemoirAdditions])addDocumentedFamily(records,eras,family,'familyDirectory1945');
 for(const [id,profile] of [...directory1945Corrections,...hakimMemoirCorrections])reviseFamily(records,id,profile,'familyDirectory1945');
+applyLateOttomanFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
