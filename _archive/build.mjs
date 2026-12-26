@@ -178,6 +178,8 @@ const familyUpdates={
  'hizam-sabbagh-comparison-updated':'بطاقات وُسّعت بالمقابلة في ملفّي حزام والصبّاغ',
  'aleppo-adliyya-shabaniyya-new':'بطاقات أضيفت في بحث العادلية والشعبانية',
  'aleppo-adliyya-shabaniyya-updated':'بطاقات وُسّعت في بحث العادلية والشعبانية',
+ 'hizam-sabbagh-records-new':'بطاقات جديدة في بحث حزام والصبّاغ',
+ 'hizam-sabbagh-records-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -384,6 +386,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-hizam-sabbagh-records-review">حزام والصبّاغ في شواهد النقابة والتجارة</h3>
+<p>تتتبّع <a href="family-dossiers-hizam-sabbagh.html#hizam">دراسة حزام وآل خزام</a> دلالة شاهد نيسان ٢٠٠٣م، ومسار حسن وادي وعلي خير الله في حلب، وخبر حجة متكين ونقابة أبي الهدى. وفي <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> تُقرأ شهادة ١١٩١م مع فهرس الجنيزة، وتُقابل لائحة حلب التجارية مع صفحات المهن التي تعيّن <a href="record-sabbagh-brothers-simaan-machinery-family.html">مشغل الصبّاغ وسمعان</a> و<a href="record-sabbagh-taib-attarin-1945-family.html">منشأة الحلويات في سوق العطّارين</a>. أضيفت <a href="families.html?edition=hizam-sabbagh-records-new">${num(familyUpdateCount('hizam-sabbagh-records-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-records-updated">${num(familyUpdateCount('hizam-sabbagh-records-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-adliyya-shabaniyya-review">الأسر والمتولّون في وقفَي العادلية والشعبانية</h3>
 <p>يعيّن <a href="record-geuher-melikshah-adliyya-shabaniyya-family.html">نقش كوهر ملكشاه</a> أمَّ محمد باشا العادلي وجدّتَه، وتوثّق قيود الوقف <a href="record-adliyya-khalil-bey-adliyya-shabaniyya-family.html">اعتراض خليل بك على التولية</a> في سنة ١١٤٥هـ. وفي الفرافرة تتتبّع <a href="record-shaban-ahmad-founder-adliyya-shabaniyya-family.html">بطاقة شعبان آغا</a> ذرية الواقف والطواحين التي موّلت المدرسة، وتُفصّل <a href="record-shaban-adiba-fatima-amina-adliyya-shabaniyya-family.html">حصص أديبة وفاطمة وأمينة</a>، و<a href="record-shaban-khadija-hamdi-adliyya-shabaniyya-family.html">انتقال التولية إلى خديجة وأخيها حمدي</a> في مطلع القرن العشرين. وتقدّم الدفعة أقدم ذكر في بطاقة <a href="record-shadbakht-abdallah-tahrir-district-family.html">شاذبخت</a> إلى نقش القيصرية سنة ٥٦٤هـ. أضيفت <a href="families.html?edition=aleppo-adliyya-shabaniyya-new">${num(familyUpdateCount('aleppo-adliyya-shabaniyya-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-adliyya-shabaniyya-updated">${num(familyUpdateCount('aleppo-adliyya-shabaniyya-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-comparison-review">حزام وخزام والصبّاغ في الوقفيات والمخطوطات وشواهد الصناعة</h3>

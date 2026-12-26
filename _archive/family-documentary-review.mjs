@@ -28,6 +28,7 @@ editionLabels.familyHizamSabbaghSourcesReview='hizam-sabbagh-sources-review';
 editionLabels.familyAleppoWaqfRegisters='aleppo-waqf-registers';
 editionLabels.familyHizamSabbaghComparison='hizam-sabbagh-comparison';
 editionLabels.familyAleppoAdliyyaShabaniyya='aleppo-adliyya-shabaniyya';
+editionLabels.familyHizamSabbaghRecords='hizam-sabbagh-records';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
