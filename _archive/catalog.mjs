@@ -92,6 +92,8 @@ import {addOttomanHouseholdSources,applyOttomanSchoolHouseholds} from './family-
 import {addOttomanCitySources,applyOttomanCityFamilies} from './family-ottoman-city-files.mjs';
 import {addTradeDirectorySources,applyTradeDirectoryFamilies} from './family-trade-directories.mjs';
 import {addSalname1324Sources,applySalname1324Families} from './family-salname-1324.mjs';
+import {addSchoolExamsSources,applySchoolExamsFamilies} from './family-school-exams-1913.mjs';
+import {addCivicIndustrySources,applyCivicIndustryFamilies} from './family-civic-industry.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة',facsimile){
@@ -357,6 +359,8 @@ addOttomanHouseholdSources(source);
 addOttomanCitySources(source);
 addTradeDirectorySources(source);
 addSalname1324Sources(source);
+addSchoolExamsSources(source);
+addCivicIndustrySources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -483,6 +487,8 @@ applyOttomanSchoolHouseholds(records,eras);
 applyOttomanCityFamilies(records,eras);
 applyTradeDirectoryFamilies(records,eras);
 applySalname1324Families(records,eras);
+applySchoolExamsFamilies(records,eras);
+applyCivicIndustryFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
@@ -543,7 +549,7 @@ insertEvent('١٥٠٧','٨٨٥ هـ','عمارة جامع باب الأحمر','
 insertEvent('١٦٠٠–١٦٠٣','١٠٠٣ هـ','تاريخ خان الحبالين في سوق القطن','cotton-market-habbaleen','b5-cotton-market',2,'suq');
 insertEvent('١٠٤٨ هـ','١٦١٢','استعادة العمل في جمارك مرفأ الإسكندرونة','iskenderun-port-aleppo','b5-masters-alexandretta',2);
 insertEvent('١٣ آب ١٨٢٢','١١٧٦ هـ','تجديد حمام الصالحية في المصابن','salihiyya-new-hammam','b5-hajjarin-qastal',2,'jallum');
-insertEvent('١٩٠٤','١٣٢١ هـ','معرض الصناعات في المدرسة الإعدادية بالجميلية','jamiliyya-industry-exhibition','b5-industrial-fair',2,'jamiliyeh');
+insertEvent('١٩٠٤','١٣٢١ هـ','معرض الصناعات في المدرسة الإعدادية بالجميلية','jamiliyya-industry-exhibition','b5-industrial-fair-tabbakh',2,'jamiliyeh');
 insertEvent('٢٠٢١','٢٠١٨–٢٠١٩','المشروع التجريبي لإعادة الخدمات في سوق السقطية','saqatiyya-services-retail','b5-saqatiyya-services',4,'suq');
 insertEvent('٦ شباط ٢٠٢٣','٢٠٢١–٢٠٢٢','تأهيل سوق الحبال قرب الجامع الكبير','hibal-market-business-return','b5-hibal-rehab',4,'great suq');
 insertEvent('١٢٨٣ هـ','١٢٨٠ هـ','تهيئة الميدان الأخضر للتنزّه والموسيقى','green-field-public-leisure','b6-model-dairy',2);
