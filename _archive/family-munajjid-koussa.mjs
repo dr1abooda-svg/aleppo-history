@@ -30,10 +30,11 @@ const directoryIndex='family-directory-1945-p131';
 const doctor='family-directory-1945-p365';
 const dyes='family-directory-1945-p407';
 const furniture='family-directory-1945-p442';
-const dir1946='family-koussa-atshan-directory-1946-p131';
-const furniture1946='family-koussa-atshan-directory-1946-p294';
-const paints1946='family-koussa-george-directory-1946-p249';
-const motor1946='family-koussa-george-directory-1946-p254';
+const princetonIndex='family-koussa-atshan-directory-1946-p131';
+const princetonFurniture='family-koussa-atshan-directory-1946-p294';
+const princetonPaints='family-koussa-george-directory-1946-p249';
+const princetonMotor='family-koussa-george-directory-1946-p254';
+const princetonTitle='family-arabic-directory-princeton-title';
 const clinic='family-koussa-moriss-mar-asiya-1940';
 const razi='family-koussa-razihospital-surgery';
 const georgeArchive='family-koussa-george-photograph-1940';
@@ -72,17 +73,21 @@ export function addMunajjidKoussaSources(put){
    `https://mc.dlib.nyu.edu/files/books/aub_aco001830/aub_aco001830_hi.pdf#page=${image}`,
    `قسم حلب، ص ${arabicNumber(page)} المطبوعة، الصورة ${arabicNumber(image)} في الملف`,summary,'دليل تجاري');
  }
- put(dir1946,'كوسا وعطشان في فهرس «الدليل العربي» لسنة ١٩٤٦م','الدليل العربي، بيروت، ١٩٤٦م. نسخة مكتبة برينستون',
+ const princetonAuthor='سهيل السيد وعون علم الدين، الدليل العربي، بيروت، ١٩٤٥م على صفحة العنوان. نسخة برينستون المفهرسة تحت ١٩٤٦م';
+ put(princetonTitle,'صفحة عنوان «الدليل العربي» في نسخة برينستون',princetonAuthor,
+  'https://mc.dlib.nyu.edu/files/books/princeton_aco002405/princeton_aco002405_hi.pdf#page=143',
+  'الصورة ١٤٣، صفحة العنوان، بيروت، ١٥ آذار ١٩٤٥م',
+  'السنة المطبوعة ١٩٤٥م. تفهرس مجموعة الكتب العربية نسخة برينستون تحت سنة ١٩٤٦م، مع اختلاف بعض أرقام الصفحات والإدراجات بين هذه النسخة ونسخة الجامعة الأميركية في بيروت.','دليل تجاري');
+ put(princetonIndex,'كوسا وعطشان في فهرس «الدليل العربي»، نسخة برينستون',princetonAuthor,
   'https://mc.dlib.nyu.edu/files/books/princeton_aco002405/princeton_aco002405_hi.pdf#page=131',
   'فهرس حلب، الصورة ١٣١، الإحالة إلى ص٢٩٤',
   'تتكرر الصيغة التجارية كوسا وعطشان في الفهرس. وفي الصفحة نفسها تُفهرس قيود مستقلة لجورج وموريس.','دليل تجاري');
- const author1946='الدليل العربي، بيروت، ١٩٤٦م. نسخة مكتبة برينستون';
  for(const [id,scan,page,title,summary] of [
-  [furniture1946,440,294,'كوسا وعطشان في صفحة الموبيليا والتنجيد لسنة ١٩٤٦م','يعيد قسم حلب تسجيل النشاط المشترك في جادة الخندق.'],
-  [paints1946,395,249,'جورج كوسا في الدهانات والراديو سنة ١٩٤٦م','يُسجّل جورج كوسا في شارع الخندق بباب الدهانات والزيوت، وفي بستان كل آب بباب الراديو ولوازمها.'],
-  [motor1946,400,254,'جورج كوسا في باب السيارات ولوازمها سنة ١٩٤٦م','يرد اسم جورج كوسا في بستان كل آب ضمن باب السيارات ولوازمها. يطابق رقم الاتصال التاريخي في هذا القيد قيد الراديو.'],
+  [princetonFurniture,440,294,'كوسا وعطشان في الموبيليا والتنجيد، نسخة برينستون','يسجل قسم حلب النشاط المشترك في جادة الخندق.'],
+  [princetonPaints,395,249,'جورج كوسا في الدهانات والراديو، نسخة برينستون','يُسجّل جورج كوسا في شارع الخندق بباب الدهانات والزيوت، وفي بستان كل آب بباب الراديو ولوازمها.'],
+  [princetonMotor,400,254,'جورج كوسا في باب السيارات ولوازمها، نسخة برينستون','يرد اسم جورج كوسا في بستان كل آب ضمن باب السيارات ولوازمها. يطابق رقم الاتصال التاريخي في هذا القيد قيد الراديو.'],
  ]){
-  put(id,title,author1946,`https://mc.dlib.nyu.edu/files/books/princeton_aco002405/princeton_aco002405_hi.pdf#page=${scan}`,
+  put(id,title,princetonAuthor,`https://mc.dlib.nyu.edu/files/books/princeton_aco002405/princeton_aco002405_hi.pdf#page=${scan}`,
    `قسم حلب، ص${arabicNumber(page)} المطبوعة، الصورة ${arabicNumber(scan)}`,summary,'دليل تجاري');
  }
  put(armanObituary,'نعي أرمان كوسا في «ثلاثون سنة في خدمة الإحسان»','فتح الله الصقّال، ثلاثون سنة في خدمة الإحسان، مطبعة الضاد، حلب، ١٩٦٠م. نسخة مكتبة برينستون',
@@ -115,8 +120,9 @@ const waqfWitness=witness(agency,halabDate,'في القدس أقام خليل ب
 const marriageWitness=witness(marriage,marriageDate,'تُسمي حجة النفقة سعد بنت محمد المنجّد وزوجها إبراهيم بن حسين الشرابي.');
 const maatouqWitness=witness(jallabiAgency,jallabiDate,'اختارت آمنة بنت محمد الجلبي الحاج محمد ابن الحاج معتوق، المستقر بحلب، للقبض والخصومة بشأن حصتها من وقف جدّها، على أن يقبل الوكالة.');
 const furnitureWitness=witness(furniture,directoryDate,'«كوسا وعطشان» في جادة الخندق، ضمن باب الموبيليا والتنجيد في حلب.');
-const directory1946Witness=witness(dir1946,'١٩٤٦م، سنة نشر الدليل','يعيد فهرس حلب إدراج «كوسا وعطشان» ويحيل إلى الصفحة المطبوعة ٢٩٤.');
-const furniture1946Witness=witness(furniture1946,'١٩٤٦م، سنة نشر الدليل','يرد «كوسا وعطشان» في جادة الخندق، في باب الموبيليا والتنجيد، للمرة الثانية.');
+const princetonDate='١٩٤٥م على صفحة عنوان نسخة برينستون، و١٩٤٦م في فهرس المكتبة';
+const princetonIndexWitness=witness(princetonIndex,princetonDate,'يُدرج فهرس حلب «كوسا وعطشان» ويحيل إلى الصفحة المطبوعة ٢٩٤.');
+const princetonFurnitureWitness=witness(princetonFurniture,princetonDate,'يرد «كوسا وعطشان» في جادة الخندق في باب الموبيليا والتنجيد.');
 
 export function applyMunajjidKoussaFamilies(records,eras){
  reviseFamily(records,munajjid,{
@@ -221,9 +227,9 @@ export function applyMunajjidKoussaFamilies(records,eras){
    witness(clinic,'١٩٤٠م، سنة الخبر في الكتاب','تسمّي الحوليات موريس كوسا واحدًا من ثلاثة أطباء أشرفوا على مستوصف مار آسيا.'),
    witness(doctor,directoryDate,'موريس كوسا في باب أطباء الصحة، بستان كل آب.'),
    witness(dyes,directoryDate,'جورج كوسا في باب الصباغات، شارع الخندق.'),
-   furnitureWitness,directory1946Witness,furniture1946Witness,
-   witness(paints1946,'١٩٤٦م، سنة نشر الدليل','يسجّل الدليل جورج كوسا في باب الدهانات والزيوت وفي باب الراديو ولوازمها.'),
-   witness(motor1946,'١٩٤٦م، سنة نشر الدليل','يظهر جورج كوسا في باب السيارات ولوازمها، بستان كل آب.'),
+   furnitureWitness,princetonIndexWitness,princetonFurnitureWitness,
+   witness(princetonPaints,princetonDate,'يسجّل الدليل جورج كوسا في باب الدهانات والزيوت وفي باب الراديو ولوازمها.'),
+   witness(princetonMotor,princetonDate,'يظهر جورج كوسا في باب السيارات ولوازمها، بستان كل آب.'),
   ],
   history:[
    section('أدولف كوسّو، طبيب الأسنان منذ دليل ١٨٨٧م',
@@ -244,12 +250,12 @@ export function applyMunajjidKoussaFamilies(records,eras){
    section('جورج كوسا والصباغات وصور المدينة',
     'يقيد باب الصباغات جورج كوسا في شارع الخندق سنة ١٩٤٥م. وفي فهرس الأسماء يظهر أيضًا إدراج «كوسا وجورج وشركاه» بإحالتين إلى صفحات المهن. تُحفظ صيغة الفهرس كما وردت، مع توثيق الإدراج الشخصي لجورج مباشرة من ص٢٥٩. وتوجد في دار الوثائق الرقمية مادة بصرية تُنسب إلى أرشيف جورج كوسا. تفيد نسبة الصورة في تتبّع مجموعته، وتحتاج مطابقة صاحب الأرشيف بالتاجر إلى تعريف يصرح بالهوية.',
     dyes,directoryIndex,georgeArchive),
-   section('جورج كوسا في دليل ١٩٤٦م، الدهانات والراديو والسيارات',
+   section('جورج كوسا في نسخة برينستون، الدهانات والراديو والسيارات',
     'تضع صفحة ٢٤٩ جورج كوسا في باب الدهانات والزيوت بشارع الخندق، وفي باب الراديو ولوازمها ببستان كل آب. وتعيد صفحة ٢٥٤ اسمه وعنوان بستان كل آب في باب السيارات ولوازمها. يتطابق رقم الاتصال في قيدَي الراديو والسيارات، وهو قرينة على أنهما للنشاط نفسه أو على اتصالهما. وتُظهر العناوين والأبواب تنوّع إدراجات جورج في دليل حلب.',
-    paints1946,motor1946),
-   section('كوسا وعطشان في جادة الخندق، ١٩٤٥–١٩٤٦م',
-    'يظهر الاسمان مجتمعين في دليل ١٩٤٥م تحت عنوان الموبيليا والتنجيد، ويُذكر موقع النشاط في جادة الخندق. ورد التسجيل المشترك في الفهرس الهجائي بإحالة إلى ص٢٩٤، وتكرر في الفهرس وصفحة المهن من دليل ١٩٤٦م بالموقع نفسه. وكان للدليل في الخندق نفسه إدراج منفصل لجورج في الصباغات. يفصل ذلك بين الإدراج الشخصي والنشاط المشترك. ويبقى تحديد اسم كل شريك وشكل الشركة وحصصها من شأن قيد تجاري أو إعلان يحمل الأسماء الكاملة.',
-    directoryIndex,furniture,dir1946,furniture1946,dyes),
+    princetonPaints,princetonMotor,princetonTitle),
+   section('كوسا وعطشان في جادة الخندق في نسختَي الدليل',
+    'يدرج الدليل كوسا وعطشان في الموبيليا والتنجيد في جادة الخندق في نسختي الجامعة الأميركية في بيروت وبرينستون. تحمل صفحة العنوان في كلتيهما سنة ١٩٤٥م، وتفهرس مجموعة الكتب العربية نسخة برينستون تحت سنة ١٩٤٦م. كان لجورج في الخندق نفسه إدراج منفصل في الصباغات. ويبقى تحديد أسماء الشركاء وشكل الشركة وحصصها من شأن قيد تجاري أو إعلان يحمل الأسماء الكاملة.',
+    directoryIndex,furniture,princetonIndex,princetonFurniture,princetonTitle,dyes),
    section('رسم كوسا في وقف المشهدي',
     'يورد الغزّي في قيد سنة ١٢٠١هـ اسمًا بالرسم «كوسا السيد علي المشهدي»، في سياق أوقاف الأنجق وقسطل الحرمي. هذا شاهد أقدم على اللفظ في مصدر حلبي، وسياقه وتعيين صاحبه بالمشهدي يجعلان له مسارًا مستقلًا. يعود التأريخ لسنة ١٨٨٧م في هذه البطاقة إلى سلسلة أدلة المهن، ويمكن تتبّع قيد ١٢٠١هـ من بطاقة المشهدي.',
     mashhadi1201,adolphe1887),
@@ -261,18 +267,18 @@ export function applyMunajjidKoussaFamilies(records,eras){
  reviseFamily(records,atshan,{
   aliases:['آل عطشان','كوسا وعطشان','موبيليا كوسا وعطشان'],
   occupation:['الموبيليا والتنجيد'],relatedFamilies:[koussa],
-  witnesses:[furnitureWitness,directory1946Witness,furniture1946Witness],
+  witnesses:[furnitureWitness,princetonIndexWitness,princetonFurnitureWitness],
   history:[
    section('أقدم شاهد في فهرس حلب، ١٩٤٥م',
     'أدرج الفهرس الهجائي الصيغة «كوسا وعطشان» وأحال القارئ إلى الصفحة المطبوعة ٢٩٤. توضح صفحة المهن جهة الإدراج تحت الموبيليا والتنجيد وعنوانه في جادة الخندق. وهكذا توثق الصفحتان الاسم المشترك من طريق الفهرس، والعمل والموضع من طريق باب المهن.',
     directoryIndex,furniture),
-   section('النشاط في الخندق وتكرار القيد سنة ١٩٤٦م',
-    'كانت جادة الخندق موضع الإدراج المشترك في عدد ١٩٤٥م، وكان لجورج كوسا فيها قيد مستقل تحت الصباغات. ويسجّل دليل ١٩٤٦م «كوسا وعطشان» مجددًا في فهرسه، ويطابقهما موضع النشاط في الموبيليا والتنجيد في السنة نفسها. ويظل اسم صاحب حصة عطشان وتاريخ افتتاح العمل أو نهايته بحاجة إلى قيد يعينها.',
-    furniture,dyes,dir1946,furniture1946),
+   section('النشاط في الخندق ومقابلة نسختَي الدليل',
+    'تتفق النسختان على جادة الخندق موضعًا للإدراج المشترك في الموبيليا والتنجيد، ويظهر لجورج كوسا قيد مستقل تحت الصباغات. تحمل نسخة برينستون سنة ١٩٤٥م على صفحة العنوان، بينما تسجلها المكتبة تحت سنة ١٩٤٦م. وتحتاج مدة العمل واسم صاحب حصة عطشان إلى قيد تجاري مؤرخ يعيّنهما.',
+    furniture,dyes,princetonIndex,princetonFurniture,princetonTitle),
   ],
   limits:'تثبت الصفحات صلة تجارية بكوسا في الموبيليا والتنجيد. يحتاج توثيق مصاهرة أو قرابة إلى عقد أو حجة صريحة تعيّن طرفيها.',
  },edition);
- records[atshan].desc='توثّق أدلة حلب إدراج «كوسا وعطشان» في أعمال الموبيليا والتنجيد في جادة الخندق سنتي ١٩٤٥ و١٩٤٦م.';
+ records[atshan].desc='تثبت نسختا الدليل العربي إدراج «كوسا وعطشان» في الموبيليا والتنجيد في جادة الخندق، وتحمل صفحتا العنوان سنة ١٩٤٥م.';
 
  reviseFamily(records,mashhadi,{
   history:[section('معنى ورود لفظ كوسا في قيد ١٢٠١هـ',
