@@ -1,6 +1,7 @@
 import {articles as A, points as P, media as M, sources as S, records as R, events, gaps, eras, pairs, testimonies} from './catalog.mjs';
 import {familyEditions} from './family-documentary-review.mjs';
 import {familyDossiers} from './family-munajjid-koussa-dossiers.mjs';
+import {familyResearch} from './family-munajjid-koussa-research.mjs';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -132,6 +133,8 @@ const familyUpdates={
  'avariz-houses-new':'بيوت جديدة من العوارض وسجلات محكمة حلب',
  'avariz-houses-updated':'شواهد العوارض والمحكمة في بطاقات قائمة',
  'munajjid-koussa-dossiers-updated':'ملفّا المنجّد وكوسا والأسر المتصلة',
+ 'munajjid-koussa-research-new':'بطاقات جديدة في مصاهرات كوسا',
+ 'munajjid-koussa-research-updated':'بحوث موسّعة عن المنجّد وكوسا والأسر المتصلة',
  'saliba-claims-new':'بيوت جديدة من كشوف الصليبة وأخوية القربان',
  'saliba-claims-updated':'شواهد الصليبة والأخوية والتجارة في بطاقات قائمة',
  'munajjid-koussa-followup-new':'بطاقات جديدة في تاريخ المنجّد وكوسا والأسر المتصلة',
@@ -191,21 +194,31 @@ const dossierTitle='المنجّد وكوسا والأسر المتصلة';
 const dossierLink=id=>`<a class="more" href="${dossierPath}.html#${id}">اقرأ الملف العائلي ${icon('left')}</a>`;
 const dossierRows=rows=>`<ol class="family-witnesses">${rows.map(([label,detail,...refs])=>
  `<li><b>${esc(label)}</b><p>${esc(detail)}</p>${chips(refs.map(sourceLink))}</li>`).join('')}</ol>`;
-pg(dossierPath,dossierTitle,`<div class="reading wide">${heading(dossierTitle,'خطّان زمنيان وأسماء الأقارب والشركاء، مع إحالة لكل صلة إلى موضعها في المصدر.')}
+const dossierSections=dossier=>[
+ `<h3 id="${dossier.id}-relations">الأسماء والقرابات في الوثائق</h3>${dossierRows(dossier.relations)}`,
+ `<h3 id="${dossier.id}-timeline">الخط الزمني</h3>${dossierRows(dossier.timeline)}`,
+ `<h3 id="${dossier.id}-connections">الأسر المتصلة وأوجه الصلة</h3>${dossierRows(familyResearch[dossier.id].connections)}`,
+ `<h3 id="${dossier.id}-research">تفاصيل للباحث</h3>${[...familyResearch[dossier.id].evidence,...dossier.evidence].map(evidence=>
+  `<h4>${esc(evidence.heading)}</h4><p>${esc(evidence.text)}</p>${chips(evidence.refs.map(sourceLink))}`).join('')}`,
+ `<h3>بطاقات العائلات المتصلة</h3>${chips([...dossier.families,...familyResearch[dossier.id].families].map(id=>link('record-'+id,R[id].title,'tag')))}`,
+].join('');
+pg(dossierPath,dossierTitle,`<div class="reading wide">${heading(dossierTitle,'أقدم الشواهد الحلبية وتاريخ الأجيال والمصاهرات والوكالات، مع إحالة لكل صلة إلى موضعها في المصدر.')}
  <div class="buttons">${marks(dossierPath)}</div>
- <nav class="tags" aria-label="الانتقال إلى ملف الأسرة">${familyDossiers.map(dossier=>`<a class="tag" href="#${dossier.id}">${esc(dossier.title)}</a>`).join('')}</nav>
+ <div class="tags" role="navigation" aria-label="الانتقال إلى ملف الأسرة">${familyDossiers.map(dossier=>`<a class="tag" href="#${dossier.id}">${esc(dossier.title)}</a>`).join('')}</div>
  ${familyDossiers.map(dossier=>`<section aria-labelledby="${dossier.id}">
  <h2 id="${dossier.id}">${esc(dossier.title)}</h2>
  <section class="reading-summary"><h3>خلاصة للقارئ</h3><p>${esc(dossier.summary)}</p>
  ${link('record-'+dossier.record,'افتح بطاقة الأسرة وشواهدها','more')}</section>
- <h3>الأسماء والصلات في الوثائق</h3>${dossierRows(dossier.relations)}
- <h3>الخط الزمني</h3>${dossierRows(dossier.timeline)}
- <h3>تفاصيل للباحث</h3>${dossier.evidence.map(evidence=>`<h4>${esc(evidence.heading)}</h4><p>${esc(evidence.text)}</p>${chips(evidence.refs.map(sourceLink))}`).join('')}
- <h3>بطاقات العائلات المتصلة</h3>${chips(dossier.families.map(id=>link('record-'+id,R[id].title,'tag')))}
+ <div class="tags" role="navigation" aria-label="أقسام ${esc(dossier.title)}">
+ ${[['relations','الأسماء والقرابات'],['timeline','الخط الزمني'],['connections','الأسر المتصلة'],['research','تفاصيل للباحث']].map(([id,label])=>
+  `<a class="tag" href="#${dossier.id}-${id}">${label}</a>`).join('')}</div>
+ ${dossierSections(dossier)}
  </section>`).join('')}</div>`,'families');
 idx.push({key:dossierPath,title:dossierTitle,type:'ملف عائلي',topic:[],era:[],place:[],
  desc:'أسماء المنجّد وكوسا في الوقف والمحكمة والتجارة، وخطّا زمن وقرابة مع مصادرهما.',
- terms:familyDossiers.map(dossier=>[dossier.summary,...dossier.relations.map(row=>row.slice(0,2).join(' '))].join(' ')).join(' ')});
+ terms:familyDossiers.map(dossier=>[dossier.summary,
+  ...[...dossier.relations,...familyResearch[dossier.id].connections].map(row=>row.slice(0,2).join(' ')),
+  ...familyResearch[dossier.id].evidence.map(item=>item.heading)].join(' ')).join(' ')});
 const familyCard=r=>{
  const witness=r.earliest||r.witnesses?.[0];
  const label=r.earliest?'أقدم ذكر في الدليل':'تاريخ الشاهد الأول';
@@ -294,7 +307,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
-<h3 id="family-avariz-houses-review">بيوت حلب في دفتر العوارض وسجلات المحكمة</h3><p>أُضيفت <a href="families.html?edition=avariz-houses-new">${num(familyUpdateCount('avariz-houses-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=avariz-houses-updated">${num(familyUpdateCount('avariz-houses-updated'))} بطاقات</a>. يحفظ <a href="source-family-avariz-houses-guide.html">تحرير ١٦١٦م</a> أسماءً من الجلّوم والبياضة والدباغة العتيقة وسويقة علي، ومن بينها <a href="record-atrash-avariz-1616-family.html">أولاد الأطرش</a> و<a href="record-shahriban-avariz-1616-family.html">شهربان خاتون</a>. وتسمّي حجج الملك والوكالة الأسر والقرابات، ومنها <a href="record-poghos-murad-avariz-court-family.html">بوغوس ولد مراد وأخوه وانس وبيتهما قرب باب النصر</a>. يرافق كل قيد رقم الصحيفة أو الحجة في المصدر. بلغ الدليل ${num(familyRecords.length)} بطاقة.</p>
+<h3 id="family-munajjid-koussa-research">المنجّد وكوسا في حجج القرابة والمصاهرة والمعاملات</h3><p>أُضيفت <a href="record-caporal-franko-marriage-family.html">بطاقة كابورال</a> ووُسّعت <a href="families.html?edition=munajjid-koussa-research-updated">${num(familyUpdateCount('munajjid-koussa-research-updated'))} بطاقات</a>. تضم <a href="family-dossiers-munajjid-koussa.html#munajjid-research">دراسة المنجّد</a> حجج وصاية ودين ومصاهرات مقارنة، وتوضح <a href="family-dossiers-munajjid-koussa.html#koussa-research">دراسة كوسا</a> أجيال فرنكو ومصاهرة كابورال وصلات التوتنجي ببيرا. ويبيّن كل قيد مبلغه من الإثبات. بلغ الدليل ${num(familyRecords.length)} بطاقة.</p>
+<h3 id="family-avariz-houses-review">بيوت حلب في دفتر العوارض وسجلات المحكمة</h3><p>أُضيفت <a href="families.html?edition=avariz-houses-new">${num(familyUpdateCount('avariz-houses-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=avariz-houses-updated">${num(familyUpdateCount('avariz-houses-updated'))} بطاقات</a>. يحفظ <a href="source-family-avariz-houses-guide.html">تحرير ١٦١٦م</a> أسماءً من الجلّوم والبياضة والدباغة العتيقة وسويقة علي، ومن بينها <a href="record-atrash-avariz-1616-family.html">أولاد الأطرش</a> و<a href="record-shahriban-avariz-1616-family.html">شهربان خاتون</a>. وتسمّي حجج الملك والوكالة الأسر والقرابات، ومنها <a href="record-poghos-murad-avariz-court-family.html">بوغوس ولد مراد وأخوه وانس وبيتهما قرب باب النصر</a>. يرافق كل قيد رقم الصحيفة أو الحجة في المصدر. بلغ الدليل في تلك الدفعة ٣١٨٣ بطاقة.</p>
 <h3 id="family-munajjid-koussa-dossiers">ملفّا المنجّد وكوسا</h3><p>تجمع <a href="family-dossiers-munajjid-koussa.html">صفحة الملفّين</a> أقدم شواهد الصلة بحلب والقرابات والمصاهرات وعلاقات العمل في خطّين زمنيين. ووُسّعت <a href="families.html?edition=munajjid-koussa-dossiers-updated">${num(familyUpdateCount('munajjid-koussa-dossiers-updated'))} بطاقات</a> بقيود من القدس ومصادر عن أكاكيوس كوسا والعمل الثقافي والحرفي في حلب. تُعرض الإحالات غير المقابلة وأسماء حاملي اللقب في مصادر مغايرة في مواضعها.</p>
 <h3 id="family-saliba-claims-review">بيوت الصليبة في كشوف ١٨٥٠م وأوراق التجارة</h3><p>أضيفت <a href="families.html?edition=saliba-claims-new">${num(familyUpdateCount('saliba-claims-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=saliba-claims-updated">${num(familyUpdateCount('saliba-claims-updated'))} بطاقة</a>. تعيّن <a href="source-family-saliba-claims-guide.html">كشوف الخسائر</a> البيوت التي قدّمت مطالبات بعد حوادث ١٨٥٠م، من <a href="record-abdannur-saliba-claims-family.html">عبد النور</a> و<a href="record-qassis-saliba-claims-family.html">قسّيس</a> إلى الصائغ والدلّال وعبجي. وتضيف أوراق التجارة شواهد <a href="record-coussa-consular-yearbook-aleppo-family.html">كوسا</a> من أواخر القرن الثامن عشر و<a href="record-franko-coussa-ottoman-family.html">مصاهرة بيت فرنكو بالتوتنجي</a>. بلغ الدليل ٣٬١٣٩ بطاقة.</p>
 <h3 id="family-munajjid-koussa-followup-review">تاريخ المنجّد وكوسا والأسر المتصلة بهما</h3><p>أضيفت <a href="families.html?edition=munajjid-koussa-followup-new">${num(familyUpdateCount('munajjid-koussa-followup-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=munajjid-koussa-followup-updated">${num(familyUpdateCount('munajjid-koussa-followup-updated'))} بطاقات</a>. وثّقت حجج القدس <a href="record-marqi-munajjid-marriage-family.html">مصاهرة المرقي</a> ووصاية خليل المنجّد وعمله في المعصرانية. وأضيف قيد <a href="source-family-munajjid-koussa-followup-auguste.html">أوغست كوسا في جوائز ١٨٦٢م</a>، وتاريخ <a href="record-coussa-rizcallah-acacius-aleppo-family.html">بيت رزق الله وسوزان</a>، وشواهد <a href="record-coussa-armenian-clergy-aleppo-family.html">السجل الأرمني الكاثوليكي</a>، و<a href="record-kouseh-turkman-bareh-tradition-family.html">رواية تركمان بارح</a>. بلغ الدليل ٣٬١١٠ بطاقات.</p>
