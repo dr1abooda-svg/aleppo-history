@@ -97,6 +97,7 @@ import {addCivicIndustrySources,applyCivicIndustryFamilies} from './family-civic
 import {addEducationElectionSources,applyEducationElectionFamilies} from './family-education-elections.mjs';
 import {addNeighborhoodSources,applyNeighborhoodFamilies} from './family-neighborhood-histories.mjs';
 import {addNeighborhoodBiographySources,applyNeighborhoodBiographies} from './family-neighborhood-biographies.mjs';
+import {addEarlyModernFamilySources,applyEarlyModernFamilies} from './family-early-modern-histories.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة',facsimile){
@@ -367,6 +368,7 @@ addCivicIndustrySources(source);
 addEducationElectionSources(source);
 addNeighborhoodSources(source);
 addNeighborhoodBiographySources(source);
+addEarlyModernFamilySources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -498,6 +500,7 @@ applyCivicIndustryFamilies(records,eras);
 applyEducationElectionFamilies(records,eras);
 applyNeighborhoodFamilies(records,eras);
 applyNeighborhoodBiographies(records,eras);
+applyEarlyModernFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');

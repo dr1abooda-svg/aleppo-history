@@ -45,6 +45,7 @@ for(const r of Object.values(R)){
  }
  for(const section of r.history||[])assert(section.heading&&section.text&&section.refs.length&&section.refs.every(ref=>r.refs.includes(ref)),r.id);
  for(const id of r.relatedFamilies||[])assert(id!==r.id&&R[id]?.kind==='أسرة',r.id+' -> '+id);
+ if(r.kind==='شاهد عائلي')assert(r.relatedFamilies?.length===1&&r.refs.every(ref=>R[r.relatedFamilies[0]].refs.includes(ref)),r.id);
  if(r.kind==='أسرة'){
   assert(r.history?.length,'Missing family history: '+r.id);
   const name=r.name.normalize('NFKC').replace(/[\u0640\u064b-\u065f\u0670]/g,'')
@@ -76,6 +77,7 @@ for(const r of Object.values(R)){
   if(r.familySchoolCivic)assert(['school-civic-new','school-civic-updated'].includes(r.familySchoolCivic)&&r.earliest&&r.history.length,r.id);
   if(r.familyEducationElections)assert(['education-elections-new','education-elections-updated'].includes(r.familyEducationElections)&&r.earliest&&r.history.length,r.id);
   if(r.familyNeighborhoodHistories)assert(['neighborhood-histories-new','neighborhood-histories-updated'].includes(r.familyNeighborhoodHistories)&&r.earliest&&r.history.length,r.id);
+  if(r.familyEarlyModernHistories)assert(['early-modern-histories-new','early-modern-histories-updated'].includes(r.familyEarlyModernHistories)&&r.earliest&&r.history.length,r.id);
  }
 }
 for(const e of events)assert(A[e.id]&&S[e.ref]&&e.place.every(p=>P[p]));
