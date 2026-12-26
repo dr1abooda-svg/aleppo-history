@@ -97,6 +97,7 @@ for(const r of Object.values(R)){
   if(r.familyHizamSabbagh)assert(['hizam-sabbagh-new','hizam-sabbagh-updated'].includes(r.familyHizamSabbagh)&&r.earliest&&r.history.length,r.id);
   if(r.familyHizamSabbaghArchives)assert(['hizam-sabbagh-archives-new','hizam-sabbagh-archives-updated'].includes(r.familyHizamSabbaghArchives)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoWaqfHouses)assert(['aleppo-waqf-houses-new','aleppo-waqf-houses-updated'].includes(r.familyAleppoWaqfHouses)&&r.earliest&&r.history.length,r.id);
+  if(r.familyAleppoTelegramRecords)assert(['aleppo-telegram-records-new','aleppo-telegram-records-updated'].includes(r.familyAleppoTelegramRecords)&&r.earliest&&r.history.length,r.id);
   if(r.familyDossierComparisons)assert(['dossier-comparisons-new','dossier-comparisons-updated'].includes(r.familyDossierComparisons)&&r.earliest&&r.history.length,r.id);
   if(r.familyJerusalemRolls)assert(['jerusalem-rolls-new','jerusalem-rolls-updated'].includes(r.familyJerusalemRolls)&&r.earliest&&r.history.length,r.id);
   if(r.familyDirectoryTopics)assert(['directory-topics-new','directory-topics-updated'].includes(r.familyDirectoryTopics)&&r.history.length,r.id);
