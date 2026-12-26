@@ -101,6 +101,7 @@ for(const r of Object.values(R)){
   if(r.familyAleppoLibraryWitnesses)assert(['aleppo-library-witnesses-new','aleppo-library-witnesses-updated'].includes(r.familyAleppoLibraryWitnesses)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoHouseholdAlbums)assert(['aleppo-household-albums-new','aleppo-household-albums-updated'].includes(r.familyAleppoHouseholdAlbums)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoEpitaphs)assert(['aleppo-epitaphs-new','aleppo-epitaphs-updated'].includes(r.familyAleppoEpitaphs)&&r.earliest&&r.history.length,r.id);
+  if(r.familyHizamSabbaghDeep)assert(['hizam-sabbagh-deep-new','hizam-sabbagh-deep-updated'].includes(r.familyHizamSabbaghDeep)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoMedicalBulletins)assert(['aleppo-medical-bulletins-new','aleppo-medical-bulletins-updated'].includes(r.familyAleppoMedicalBulletins)&&r.earliest&&r.history.length,r.id);
   if(r.familyDossierComparisons)assert(['dossier-comparisons-new','dossier-comparisons-updated'].includes(r.familyDossierComparisons)&&r.earliest&&r.history.length,r.id);
   if(r.familyJerusalemRolls)assert(['jerusalem-rolls-new','jerusalem-rolls-updated'].includes(r.familyJerusalemRolls)&&r.earliest&&r.history.length,r.id);
