@@ -79,6 +79,7 @@ import {addOttomanBiographySources,ottomanBiographyAdditions,ottomanBiographyCor
 import {addFirstCourtSources,firstCourtAdditions,firstCourtCorrections} from './family-first-court-register.mjs';
 import {addConfraternitySources,confraternityAdditions,confraternityCorrections} from './family-confraternity-registers.mjs';
 import {addTaoutelDocumentSources,taoutelDocumentAdditions,taoutelDocumentCorrections} from './family-taoutel-documents.mjs';
+import {addInscriptionSources,inscriptionAdditions,inscriptionCorrections} from './family-inscriptions.mjs';
 const images=JSON.parse(readFileSync(new URL('images.json',import.meta.url),'utf8'));
 export const media={},sources={},articles={},records={},points={},events=[],gaps=[],pairs=[];
 function source(id,title,author,url,where,summary,kind='دراسة'){
@@ -331,6 +332,7 @@ addOttomanBiographySources(source);
 addFirstCourtSources(source);
 addConfraternitySources(source);
 addTaoutelDocumentSources(source);
+addInscriptionSources(source);
 for(const point of districtPoints)pin(...point);
 for(const point of thirdReleasePoints)pin(...point);
 
@@ -439,6 +441,8 @@ for(const family of [...firstCourtAdditions,...confraternityAdditions,...taoutel
  addDocumentedFamily(records,eras,family,'familyHouseholds');
 for(const [id,profile] of [...firstCourtCorrections,...confraternityCorrections,...taoutelDocumentCorrections])
  reviseFamily(records,id,profile,'familyHouseholds');
+for(const family of inscriptionAdditions)addDocumentedFamily(records,eras,family,'familyInscriptions');
+for(const [id,profile] of inscriptionCorrections)reviseFamily(records,id,profile,'familyInscriptions');
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');
