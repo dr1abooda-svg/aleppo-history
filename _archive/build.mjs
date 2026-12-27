@@ -192,6 +192,8 @@ const familyUpdates={
  'hizam-sabbagh-register-review-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ والزيجات الحلبية',
  'hizam-sabbagh-lineages-new':'بطاقات جديدة في تتبّع صلات حزام والصبّاغ',
  'hizam-sabbagh-lineages-updated':'بطاقات وُسّعت في تتبّع صلات حزام والصبّاغ',
+ 'aleppo-western-holdings-new':'أسماء وبيوت جديدة من دفاتر حارم وسرمين',
+ 'aleppo-western-holdings-updated':'بطاقات وُسّعت بقيود حارم وسرمين',
  'aleppo-household-estates-new':'بطاقات جديدة في وقفيات البيوت والتركات الحلبية',
  'aleppo-household-estates-updated':'بطاقات وُسّعت في وقفيات البيوت والتركات الحلبية',
  'aleppo-inheritance-registers-new':'بطاقات جديدة من قيود الإرث والمصاهرة والوكالة',
@@ -402,6 +404,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-western-holdings-review">أوقاف وأملاك البيوت الحلبية في حارم وسرمين سنة ١٥٣٦م</h3>
+<p>تقابل المراجعة <a href="record-sabuni-yunus-adili-household-estates-family.html">حجّة وقف يونس العادلي</a> مع حصص إسقاط وكفر حاتا في دفتر التحرير ٣٩٧. وتربط <a href="record-aghalbak-halab-western-holdings-family.html">حلب بنت عثمان بن أغلبك</a> بمصاهرتها لآل أجا وبشواهد الوقف في كفر جالس وباطنطى، وتوثّق <a href="record-qawwaq-descendants-western-holdings-family.html">ثلاثة أشخاص من أولاد قوّاق في بصالة وبيت الماء</a>، و<a href="record-abbasi-muhammad-ahmad-western-holdings-family.html">ثلاثة أجيال من العبّاسيين في كفريا وكفر مارس</a>. تسجّل البطاقات مواقع العقارات في لواء حلب التاريخي وتعيّن صيغ القرابة في النص. أُضيفت <a href="families.html?edition=aleppo-western-holdings-new">${num(familyUpdateCount('aleppo-western-holdings-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-western-holdings-updated">${num(familyUpdateCount('aleppo-western-holdings-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-lineages-review">تحقيق صلات حزام والصبّاغ وأسماء الآباء</h3>
 <p>يبيّن <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> حدود البحث عن الاسم بالحاء في السجلات القديمة، ويوثّق <a href="record-dirri-saliha-husayn-sayyadi-family.html">بيت صالحة الدِّرّي</a>، والدة أبي الهدى من آل خزام. ويتتبّع <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> شجرة بيت عكّا، والاختلاف في صلة <a href="record-sabbagh-abbood-ibrahim-acre-family.html">عبّود بميخائيل</a>، وقيود صبّاغي ومشان والصايغ، و<a href="source-family-hizam-sabbagh-lineages-dyer-shop.html">دخل دكّان صبّاغ في ناحية الحلقة سنة ١٥٣٦م</a>. أضيفت <a href="families.html?edition=hizam-sabbagh-lineages-new">بطاقتان</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-lineages-updated">${num(familyUpdateCount('hizam-sabbagh-lineages-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-inheritance-registers-review">بيوت حلب في سجلات الإرث والمصاهرة والوكالة</h3>
