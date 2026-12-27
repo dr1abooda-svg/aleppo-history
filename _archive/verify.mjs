@@ -131,6 +131,7 @@ for(const r of Object.values(R)){
   if(r.familyAleppoOrdersFollowup)assert(['aleppo-orders-followup-new','aleppo-orders-followup-updated'].includes(r.familyAleppoOrdersFollowup)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoMamlukArchive)assert(['aleppo-mamluk-archive-new','aleppo-mamluk-archive-updated'].includes(r.familyAleppoMamlukArchive)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoConsularCreditors)assert(['aleppo-consular-creditors-new','aleppo-consular-creditors-updated'].includes(r.familyAleppoConsularCreditors)&&r.earliest&&r.history.length,r.id);
+  if(r.familyHizamSabbaghCairo)assert(['hizam-sabbagh-cairo-new','hizam-sabbagh-cairo-updated'].includes(r.familyHizamSabbaghCairo)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoHaikNotebook)assert(['aleppo-haik-notebook-new','aleppo-haik-notebook-updated'].includes(r.familyAleppoHaikNotebook)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoTaoutelHouseholds)assert(['aleppo-taoutel-households-new','aleppo-taoutel-households-updated'].includes(r.familyAleppoTaoutelHouseholds)&&r.earliest&&r.history.length,r.id);
   if(r.familyHizamSabbaghCodex)assert(['hizam-sabbagh-codex-new','hizam-sabbagh-codex-updated'].includes(r.familyHizamSabbaghCodex)&&r.earliest&&r.history.length,r.id);
