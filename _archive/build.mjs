@@ -7,6 +7,7 @@ import {agrarianNamedTotal,agrarianSupplementCount} from './family-aleppo-agrari
 import {agrarianRollCount} from './family-aleppo-agrarian-roll.mjs';
 import {hizamSabbaghDossiers} from './family-hizam-sabbagh.mjs';
 import {educationWitnessCount} from './family-aleppo-education-yearbook.mjs';
+import {provincialNameWitnesses} from './family-aleppo-provincial-rosters.mjs';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -135,6 +136,8 @@ const familyLetter=r=>(r.name||r.title).replace(/^ال/,'').replace(/^[أإآ]/,
 const familyRecords=V(R).filter(r=>r.kind==='أسرة').sort((a,b)=>familyLetter(a).localeCompare(familyLetter(b),'ar')||(a.name||a.title).localeCompare(b.name||b.title,'ar'));
 const familyLetters=unique(familyRecords.map(familyLetter));
 const familyUpdates={
+ 'aleppo-provincial-rosters-new':'أسماء جديدة في سجلات أقضية حلب',
+ 'aleppo-provincial-rosters-updated':'بطاقات وُسّعت بسجلات أقضية حلب',
  'avariz-houses-new':'بيوت جديدة من العوارض وسجلات محكمة حلب',
  'avariz-houses-updated':'شواهد العوارض والمحكمة في بطاقات قائمة',
  'munajjid-koussa-dossiers-updated':'ملفّا المنجّد وكوسا والأسر المتصلة',
@@ -204,6 +207,8 @@ const familyUpdates={
  'aleppo-northern-households-updated':'بطاقات وُسّعت في بحث بيت جانبولاد',
  'aleppo-court-kinship-new':'بطاقات جديدة من قضايا المصاهرة والوكالة والسفر',
  'aleppo-court-kinship-updated':'بطاقات وُسّعت من سجلات الوكالة والشهادة',
+ 'hizam-sabbagh-codex-new':'أسماء في قيود مخطوط سباط',
+ 'hizam-sabbagh-codex-updated':'بطاقات وُسّعت في ملفّي حزام والصبّاغ',
  'hizam-sabbagh-recheck-new':'أسماء جديدة في تحقيق حزام والصبّاغ',
  'hizam-sabbagh-recheck-updated':'بطاقات وُسّعت في تحقيق حزام والصبّاغ',
  'aleppo-education-yearbook-new':'أسماء جديدة في سالنامات المعارف والطباعة',
@@ -426,6 +431,10 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-hizam-sabbagh-codex-review">حزام والصبّاغ بين الصحافة وقيود المخطوطات</h3>
+<p>يقابل <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> إعلان ندوة القاهرة سنة ٢٠١٦م بتغطية مداخلة محسن حزام، ويعرض سيرته العامة عبر الوثائق المؤرخة من ٢٠٠٣م إلى ٢٠٢٣م. ويوثّق <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> اسم <a href="record-sabbagh-yusuf-jirjis-sbath-family.html">الشمّاس يوسف بن جرجس صبّاغ</a> في قيد تملّك من ١ تموز ١٨٥٨م، ويقابله باسم يوسف إلياس خليل صبّاغ في مخطوط آخر من السنة نفسها. ويعرض <a href="source-family-hizam-sabbagh-codex-sbath-725.html">وصف المجلد</a> قيد يوسف بن حنّا الحماوي وشراء يوسف التوتنجي. أضيفت <a href="families.html?edition=hizam-sabbagh-codex-new">${num(familyUpdateCount('hizam-sabbagh-codex-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-codex-updated">${num(familyUpdateCount('hizam-sabbagh-codex-updated'))} بطاقات</a>.</p>
+<h3 id="family-aleppo-provincial-rosters-review">أسماء في مجالس أقضية حلب ومدارسها، وبيوت بزاعة</h3>
+<p>توثّق المراجعة ${num(provincialNameWitnesses)} شاهدًا على أسماء من الباب ومنبج وجبل سمعان وجسر الشغور في طبعتَي ١٣٢٤ و١٣٢٦هـ. وتتبع <a href="record-bab-hamdu-salih-aleppo-provincial-family.html">حمدو الصالح</a> في بلدية الباب والمصرف الزراعي، وتضيف شواهد عمل <a href="record-rashid-manbij-aleppo-education-family.html">محمد رشيد</a> في رشدية الحميدية. وفي مصادر بزاعة تُوثّق قرابة <a href="record-buzai-fawaris-aleppo-provincial-family.html">محمد بن أبي الفرج بخاله حمّاد البزاعي</a>، وتتابع أسماء آباء <a href="record-buzai-ayn-matar-aleppo-provincial-family.html">عين الشمس بنت المطر</a>. أضيفت <a href="families.html?edition=aleppo-provincial-rosters-new">${num(familyUpdateCount('aleppo-provincial-rosters-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-provincial-rosters-updated">${num(familyUpdateCount('aleppo-provincial-rosters-updated'))} بطاقات</a>.</p>
 <h3 id="family-hizam-sabbagh-recheck-review">حزام والصبّاغ في صور المصادر وسجلات توزيع الكتب</h3>
 <p>يتابع <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> ظهور <a href="record-hizam-mohsen-jamil-aleppo-family.html">محسن حزام</a> في العدد ١١٣ من إشراق، ويقابل رسوم حزام وحازم وخزام. ويعرض رواية اتصال أبي الهدى بالشيخ محمد الأهدلي، ويسمّي <a href="record-ahdal-azi-hasan-shughur-family.html">عزي بن حسن</a> الذي خلف ابن عمّه في زاوية الشغر. ويضيف <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> <a href="record-sabbagh-mikhail-shuwayr-books-family.html">الشمّاس ميخائيل</a> من شبكة توزيع مطبوعات الشوير بحلب، و<a href="source-family-hizam-sabbagh-recheck-nasibi-hearing.html">تصحيح قراءة «ابن النصيبي»</a> في خبر سماع الشمائل. أضيفت <a href="families.html?edition=hizam-sabbagh-recheck-new">${num(familyUpdateCount('hizam-sabbagh-recheck-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-recheck-updated">${num(familyUpdateCount('hizam-sabbagh-recheck-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-education-yearbook-review">أسماء في سالنامات المعارف ومدارس حلب ومطابعها</h3>
