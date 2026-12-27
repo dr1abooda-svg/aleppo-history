@@ -58,6 +58,7 @@ editionLabels.familyHizamSabbaghCairo='hizam-sabbagh-cairo';
 editionLabels.familyAleppoQassamCourt='aleppo-qassam-court';
 editionLabels.familyHizamSabbaghBiographies='hizam-sabbagh-biographies';
 editionLabels.familyAleppoUrbanEndowments='aleppo-urban-endowments';
+editionLabels.familyAleppoAuditedEndowments='aleppo-audited-endowments';
 editionLabels.familyHizamSabbaghCourtAndClub='hizam-sabbagh-court-and-club';
 editionLabels.familyAleppoHaikNotebook='aleppo-haik-notebook';
 editionLabels.familyAleppoTaoutelHouseholds='aleppo-taoutel-households';

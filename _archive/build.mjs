@@ -227,6 +227,8 @@ const familyUpdates={
  'hizam-sabbagh-biographies-updated':'بطاقات وُسّعت في ملفّي حزام والصبّاغ',
  'aleppo-urban-endowments-new':'بيوت في الوقفيات ووثائق أحياء حلب',
  'aleppo-urban-endowments-updated':'تواريخ وقرابات روجعت في وقفيات حلب وشهادات الزلزال',
+ 'aleppo-audited-endowments-new':'بيوت وأسماء في دفتر حساب أوقاف حلب ١٨٦١–١٨٦٥م',
+ 'aleppo-audited-endowments-updated':'أوقاف وقرابات روجعت في حسابات ١٨٦١–١٨٦٥م',
  'hizam-sabbagh-court-and-club-new':'أسماء جديدة في ملفّي حزام والصبّاغ',
  'hizam-sabbagh-court-and-club-updated':'شواهد الوقف ونادي الاتحاد في ملفّي حزام والصبّاغ',
  'aleppo-qassam-court-new':'بيوت وقرابات في دفاتر قسّام حلب ومحاكمها',
@@ -461,6 +463,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-audited-endowments-review">أسماء الواقفين والذرية في دفتر أوقاف حلب ١٨٦١–١٨٦٥م</h3>
+<p>يقابل البحث الدفتر العثماني ١٧٣٨٢ بتحرير القرن السادس عشر ونقوش المباني. ويبيّن ما يضيفه القيد اللاحق عن <a href="record-ibn-hajar-western-holdings-family.html">زيني عمر بن متولي الحجر وإخوته</a>، ويقرأ أسماء <a href="record-ashair-ali-muhammad-western-holdings-family.html">بيت ابن عشائر</a> على امتداد الشواهد. ويحفظ الاختلاف في مبالغ <a href="record-saliha-circassian-audited-endowment-family.html">وقف صالحة بنت الجركسي في كلس</a>، ويصل <a href="record-qarasunqur-muhammad-audited-endowment-family.html">قراسنقر وابنه ناصر الدين محمد</a> بالسبيل والتربة في المقامات. أضيفت <a href="families.html?edition=aleppo-audited-endowments-new">${num(familyUpdateCount('aleppo-audited-endowments-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-audited-endowments-updated">${num(familyUpdateCount('aleppo-audited-endowments-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-court-and-club-review">حزام والصبّاغ في سجلات الوقف والرياضة الحلبية</h3>
 <p>يقدّم <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> شاهدًا معاصرًا باسم <a href="record-hizam-ayman-zuhayr-aleppo-family.html">أيمن حزام</a> في انتخابات نادي الاتحاد سنة ٢٠١٠م. وفي <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> يوضح قيد الغادرية دور <a href="record-sabbagh-khalil-arab-ghadiriyya-family.html">خليل بن عرب</a> سنة ١٥٨٦م، ويسمّي جدول الوقف <a href="record-sabbagh-tuduri-yusuf-aleppo-waqf-family.html">تودوري وأباه يوسف</a> سنة ١٢٦٦هـ. وتوثّق الصحافة تدريب <a href="record-sabbagh-reem-aleppo-basketball-family.html">ريم صبّاغ</a> مع الاتحاد والمنتخب و<a href="record-sabbagh-pierre-jalaa-basketball-family.html">بيير صبّاغ</a> في الجلاء. أضيفت <a href="families.html?edition=hizam-sabbagh-court-and-club-new">${num(familyUpdateCount('hizam-sabbagh-court-and-club-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-court-and-club-updated">${num(familyUpdateCount('hizam-sabbagh-court-and-club-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-urban-endowments-review">بيوت حلب في سجلات الأوقاف وشهادات زلزال ١٨٢٢م</h3>
