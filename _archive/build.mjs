@@ -207,6 +207,8 @@ const familyUpdates={
  'aleppo-northern-households-updated':'بطاقات وُسّعت في بحث بيت جانبولاد',
  'aleppo-court-kinship-new':'بطاقات جديدة من قضايا المصاهرة والوكالة والسفر',
  'aleppo-court-kinship-updated':'بطاقات وُسّعت من سجلات الوكالة والشهادة',
+ 'aleppo-taoutel-households-new':'أسماء في سجلات الأخوية والوقف بحلب',
+ 'aleppo-taoutel-households-updated':'بطاقات وُسّعت من وثائق الغزّي وتوتل',
  'hizam-sabbagh-codex-new':'أسماء في قيود مخطوط سباط',
  'hizam-sabbagh-codex-updated':'بطاقات وُسّعت في ملفّي حزام والصبّاغ',
  'hizam-sabbagh-recheck-new':'أسماء جديدة في تحقيق حزام والصبّاغ',
@@ -431,6 +433,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-taoutel-households-review">أسماء حلب في سجلّ الأخوية وقيود الوقف</h3>
+<p>تستعيد الدفعة <a href="source-family-aleppo-taoutel-households-102.html">أسماء أعضاء أخوية حلب في حوادث ١٨٥٨م</a>، وتقابل تقييدات الواقفين عند الغزّي بنقول توتل. وتثبت من صورة الأصل أن <a href="record-sabbagh-paul-idi-endowment-family.html">الخوري بولص الواقف سنة ١٢٩٤هـ هو ابن عيسى الصبّاغ في صيغة القيد</a>، وتربط الشاهد بخاتمة من سنة ١٨٣٥م. وتوثّق <a href="record-taoutel-rizqallah-salem-taoutel-family.html">والدَي المؤرخ فردينان توتل</a>، وتعيّن <a href="record-akhras-salim-brothers-taoutel-family.html">أخوّة إسكندر وإغناطيوس للمطران ميخائيل الأخرس</a>، وتتبع <a href="record-ostaz-maryam-antanios-taoutel-family.html">وقفَي مريم بنت أنطانيوس أستاذ</a>. أضيفت <a href="families.html?edition=aleppo-taoutel-households-new">${num(familyUpdateCount('aleppo-taoutel-households-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-taoutel-households-updated">${num(familyUpdateCount('aleppo-taoutel-households-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-codex-review">حزام والصبّاغ بين الصحافة وقيود المخطوطات</h3>
 <p>يقابل <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> إعلان ندوة القاهرة سنة ٢٠١٦م بتغطية مداخلة محسن حزام، ويعرض سيرته العامة عبر الوثائق المؤرخة من ٢٠٠٣م إلى ٢٠٢٣م. ويوثّق <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> اسم <a href="record-sabbagh-yusuf-jirjis-sbath-family.html">الشمّاس يوسف بن جرجس صبّاغ</a> في قيد تملّك من ١ تموز ١٨٥٨م، ويقابله باسم يوسف إلياس خليل صبّاغ في مخطوط آخر من السنة نفسها. ويعرض <a href="source-family-hizam-sabbagh-codex-sbath-725.html">وصف المجلد</a> قيد يوسف بن حنّا الحماوي وشراء يوسف التوتنجي. أضيفت <a href="families.html?edition=hizam-sabbagh-codex-new">${num(familyUpdateCount('hizam-sabbagh-codex-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-codex-updated">${num(familyUpdateCount('hizam-sabbagh-codex-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-provincial-rosters-review">أسماء في مجالس أقضية حلب ومدارسها، وبيوت بزاعة</h3>
