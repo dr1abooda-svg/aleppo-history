@@ -223,6 +223,8 @@ const familyUpdates={
  'aleppo-consular-creditors-updated':'ملفات وُسّعت من براءات المترجمين وقيود الدائنين',
  'hizam-sabbagh-cairo-new':'يوسف وسارينا صبّاغ بين حلب والقاهرة',
  'hizam-sabbagh-cairo-updated':'شواهد اسم حزام وقرابات بيت صبّاغ في القاهرة',
+ 'hizam-sabbagh-biographies-new':'أسماء في المحاماة والرياضة والصياغة ويوميات حلب',
+ 'hizam-sabbagh-biographies-updated':'بطاقات وُسّعت في ملفّي حزام والصبّاغ',
  'aleppo-qassam-court-new':'بيوت وقرابات في دفاتر قسّام حلب ومحاكمها',
  'aleppo-qassam-court-updated':'بيوت وقضاة أضيفت إليهم شواهد من سجلات حلب',
  'aleppo-haik-notebook-new':'أسماء وبيوت في دفتر كمال الدين الحائك',
@@ -353,8 +355,10 @@ pg(hizamSabbaghPath,hizamSabbaghTitle,`<div class="reading wide">${heading(hizam
  <h2 id="${d.id}">${esc(d.title)}</h2>
  <section class="reading-summary"><h3>خلاصة للقارئ</h3><p>${esc(d.summary)}</p>
  ${link('record-'+d.record,'افتح بطاقة الأسرة وشواهدها','more')}</section>
- <div class="tags" role="navigation" aria-label="أقسام ${esc(d.title)}"><a class="tag" href="#${d.id}-relations">الأسماء والقرابات</a><a class="tag" href="#${d.id}-timeline">الخط الزمني</a>
+ <div class="tags" role="navigation" aria-label="أقسام ${esc(d.title)}"><a class="tag" href="#${d.id}-guide">مدخل إلى الشواهد</a><a class="tag" href="#${d.id}-relations">الأسماء والقرابات</a><a class="tag" href="#${d.id}-timeline">الخط الزمني</a>
  <a class="tag" href="#${d.id}-research">تفاصيل للباحث</a><a class="tag" href="#${d.id}-families">بطاقات البيوت والأسماء</a></div>
+ <h3 id="${d.id}-guide">مدخل إلى الشواهد</h3>
+ <ul class="family-witnesses">${d.guide.map(([label,id,detail])=>`<li>${link('record-'+id,esc(label),'more')}<p>${esc(detail)}</p></li>`).join('')}</ul>
  <h3 id="${d.id}-relations">الأسماء والقرابات في المصادر</h3>${dossierRows(d.relations)}
  <h3 id="${d.id}-timeline">الخط الزمني</h3>${dossierRows(d.timeline)}
  <h3 id="${d.id}-research">تفاصيل للباحث</h3>
@@ -362,7 +366,7 @@ pg(hizamSabbaghPath,hizamSabbaghTitle,`<div class="reading wide">${heading(hizam
  <h3 id="${d.id}-families">بطاقات البيوت والأسماء</h3>
  ${chips(d.families.map(id=>link('record-'+id,R[id].title,'tag')))}</section>`).join('')}</div>`,'families');
 idx.push({key:hizamSabbaghPath,title:hizamSabbaghTitle,type:'ملف عائلي',topic:[],era:[],place:[],
- desc:hizamSabbaghDescription,terms:hizamSabbaghDossiers.map(d=>[d.title,d.summary,...d.evidence.map(item=>item.heading)].join(' ')).join(' ')});
+ desc:hizamSabbaghDescription,terms:hizamSabbaghDossiers.map(d=>[d.title,d.summary,...d.guide.map(([label,,detail])=>`${label} ${detail}`),...d.evidence.map(item=>item.heading)].join(' ')).join(' ')});
 const familyCard=r=>{
  const witness=r.earliest||r.witnesses?.[0];
  const label=r.earliest?'أقدم ذكر في الدليل':'تاريخ الشاهد الأول';
@@ -453,6 +457,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-hizam-sabbagh-biographies-review">حزام في المحاماة والرياضة والصبّاغ في شواهد المدينة والهجرة</h3>
+<p>تقرأ المتابعة اسم <a href="record-hizam-ayman-zuhayr-aleppo-family.html">أيمن زهير حزام</a> في كشف المحامين بحلب، وتقابل ذكره بين لاعبي الثمانينيات بما ترويه الصحافة عن عمله في إدارة النادي. وتوثّق شهادة <a href="record-sabbagh-hanri-jeweller-aleppo-family.html">بيت هنري صبّاغ وريما بيدان</a> عمله في الصياغة بحلب وانتقاله إلى مونتريال، وتتابع كتب <a href="record-sabbagh-ibrahim-aleppo-chronicles-family.html">إبراهيم الصبّاغ</a> عن سنواته في المدينة. ويضم <a href="family-dossiers-hizam-sabbagh.html">ملفّا حزام والصبّاغ</a> مقابلة رسائل خليل وديمتري صبّاغ مع خواتيم نسّاخ حلب، وتحديث شواهد بيت صبّاغ شرباتي. أضيفت <a href="families.html?edition=hizam-sabbagh-biographies-new">${num(familyUpdateCount('hizam-sabbagh-biographies-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-biographies-updated">${num(familyUpdateCount('hizam-sabbagh-biographies-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-qassam-court-review">أسماء الورثة والأوصياء في دفاتر محاكم حلب</h3>
 <p>تعيّن دفاتر القسّام <a href="record-mariam-jabra-mikhail-qassam-court-family.html">مريم بنت جبرا</a> وصيّةً على ابنتها، وتحفظ خبر إثباتها ملك دارها في محلة ابن المحب. وتسمّي <a href="record-bakri-husayn-sons-qassam-court-family.html">ولدي حسين بن عبد الله بكري</a> في الجمالية، و<a href="record-samhuri-daughters-qassam-court-family.html">بنات أحمد السمهوري الثلاث</a>، و<a href="record-baytar-aisha-ghafran-qassam-court-family.html">عائشة بنت سليمان محمد البيطار وزوجها سالم غفران سليم</a> في الكلّاسة. ومن سجل المحكمة الكبرى يظهر <a href="record-hasan-translator-qassam-court-family.html">حسن بن حسن الترجمان</a> في ٩٦٢هـ. أضيفت <a href="families.html?edition=aleppo-qassam-court-new">${num(familyUpdateCount('aleppo-qassam-court-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-qassam-court-updated">${num(familyUpdateCount('aleppo-qassam-court-updated'))} بطاقات</a>.</p>
 <h3 id="family-hizam-sabbagh-cairo-review">حزام بالحاء وبيت صبّاغ بين حلب والقاهرة</h3>
