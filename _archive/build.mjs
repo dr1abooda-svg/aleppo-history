@@ -190,6 +190,8 @@ const familyUpdates={
  'tahazade-court-register-updated':'بطاقات وُسّعت من قيود آل طه زاده ووقفيات حلب',
  'hizam-sabbagh-register-review-new':'بطاقات جديدة في بحث حزام والصبّاغ والزيجات الحلبية',
  'hizam-sabbagh-register-review-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ والزيجات الحلبية',
+ 'hizam-sabbagh-lineages-new':'بطاقات جديدة في تتبّع صلات حزام والصبّاغ',
+ 'hizam-sabbagh-lineages-updated':'بطاقات وُسّعت في تتبّع صلات حزام والصبّاغ',
  'aleppo-household-estates-new':'بطاقات جديدة في وقفيات البيوت والتركات الحلبية',
  'aleppo-household-estates-updated':'بطاقات وُسّعت في وقفيات البيوت والتركات الحلبية',
  'aleppo-inheritance-registers-new':'بطاقات جديدة من قيود الإرث والمصاهرة والوكالة',
@@ -400,6 +402,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-hizam-sabbagh-lineages-review">تحقيق صلات حزام والصبّاغ وأسماء الآباء</h3>
+<p>يبيّن <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> حدود البحث عن الاسم بالحاء في السجلات القديمة، ويوثّق <a href="record-dirri-saliha-husayn-sayyadi-family.html">بيت صالحة الدِّرّي</a>، والدة أبي الهدى من آل خزام. ويتتبّع <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> شجرة بيت عكّا، والاختلاف في صلة <a href="record-sabbagh-abbood-ibrahim-acre-family.html">عبّود بميخائيل</a>، وقيود صبّاغي ومشان والصايغ، و<a href="source-family-hizam-sabbagh-lineages-dyer-shop.html">دخل دكّان صبّاغ في ناحية الحلقة سنة ١٥٣٦م</a>. أضيفت <a href="families.html?edition=hizam-sabbagh-lineages-new">بطاقتان</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-lineages-updated">${num(familyUpdateCount('hizam-sabbagh-lineages-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-inheritance-registers-review">بيوت حلب في سجلات الإرث والمصاهرة والوكالة</h3>
 <p>تربط المراجعة <a href="record-shidyaq-shukrallah-abdallah-inheritance-registers-family.html">دار شكر الله شدياق في قيود ١٧٥٧م</a> باسم ابنه عبد الله في تقييد سابق. وتصل <a href="record-shurayyif-abd-al-wahhab-inheritance-registers-family.html">عبد الوهاب الشريّف</a> بأجيال من بيته وتراجع <a href="record-amiri-musa-women-inheritance-registers-family.html">أسماء نساء بيت موسى الأميري</a> بين التراجم وقسمة التركة. وتعين <a href="record-dadikhi-umm-al-izz-inheritance-registers-family.html">أمّ العز الداديخي</a> وصلتها بحسين وابنهما صالح، وتقدّم <a href="record-lansdown-aleppo-family.html">توماس لاندزداون</a> إلى وكالة حلبية مؤرخة في ١٧٤٩م. أُضيفت <a href="families.html?edition=aleppo-inheritance-registers-new">${num(familyUpdateCount('aleppo-inheritance-registers-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-inheritance-registers-updated">${num(familyUpdateCount('aleppo-inheritance-registers-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-household-estates-review">البيوت والقرابة في وقفيات حلب وتركاتها</h3>
