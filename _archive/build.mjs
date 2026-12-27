@@ -225,6 +225,8 @@ const familyUpdates={
  'hizam-sabbagh-cairo-updated':'شواهد اسم حزام وقرابات بيت صبّاغ في القاهرة',
  'hizam-sabbagh-biographies-new':'أسماء في المحاماة والرياضة والصياغة ويوميات حلب',
  'hizam-sabbagh-biographies-updated':'بطاقات وُسّعت في ملفّي حزام والصبّاغ',
+ 'aleppo-urban-endowments-new':'بيوت في الوقفيات ووثائق أحياء حلب',
+ 'aleppo-urban-endowments-updated':'تواريخ وقرابات روجعت في وقفيات حلب وشهادات الزلزال',
  'aleppo-qassam-court-new':'بيوت وقرابات في دفاتر قسّام حلب ومحاكمها',
  'aleppo-qassam-court-updated':'بيوت وقضاة أضيفت إليهم شواهد من سجلات حلب',
  'aleppo-haik-notebook-new':'أسماء وبيوت في دفتر كمال الدين الحائك',
@@ -457,6 +459,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-urban-endowments-review">بيوت حلب في سجلات الأوقاف وشهادات زلزال ١٨٢٢م</h3>
+<p>تتبع القيود <a href="record-shurayyif-ismail-urban-endowments-family.html">إسماعيل الشريّف من مصبنة باب النصر إلى وقف القرناصية</a>، وتسمّي <a href="record-saliha-amina-aisha-urban-endowments-family.html">صالحة وابنتيها أمينة وعائشة</a> في وقف ذري. وتكشف حجة أخرى حصة <a href="record-bayazid-ali-urban-endowments-family.html">علي بيازيد وشريكه ابن أحمد الطبيب</a> في ترميم الحمّام. وتوثّق شهادة <a href="record-ghazaleh-nasrallah-urban-endowments-family.html">نصر الله غزالة</a> أسماءً من حي الجديدة، وتصحّح المقابلة بين المقامة والتراجم اسم أبي <a href="record-tarmanini-muhammad-urban-endowments-family.html">عبد السلام الترمانيني</a>. أضيفت <a href="families.html?edition=aleppo-urban-endowments-new">${num(familyUpdateCount('aleppo-urban-endowments-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-urban-endowments-updated">${num(familyUpdateCount('aleppo-urban-endowments-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-biographies-review">حزام في المحاماة والرياضة والصبّاغ في شواهد المدينة والهجرة</h3>
 <p>تقرأ المتابعة اسم <a href="record-hizam-ayman-zuhayr-aleppo-family.html">أيمن زهير حزام</a> في كشف المحامين بحلب، وتقابل ذكره بين لاعبي الثمانينيات بما ترويه الصحافة عن عمله في إدارة النادي. وتوثّق شهادة <a href="record-sabbagh-hanri-jeweller-aleppo-family.html">بيت هنري صبّاغ وريما بيدان</a> عمله في الصياغة بحلب وانتقاله إلى مونتريال، وتتابع كتب <a href="record-sabbagh-ibrahim-aleppo-chronicles-family.html">إبراهيم الصبّاغ</a> عن سنواته في المدينة. ويضم <a href="family-dossiers-hizam-sabbagh.html">ملفّا حزام والصبّاغ</a> مقابلة رسائل خليل وديمتري صبّاغ مع خواتيم نسّاخ حلب، وتحديث شواهد بيت صبّاغ شرباتي. أضيفت <a href="families.html?edition=hizam-sabbagh-biographies-new">${num(familyUpdateCount('hizam-sabbagh-biographies-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-biographies-updated">${num(familyUpdateCount('hizam-sabbagh-biographies-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-qassam-court-review">أسماء الورثة والأوصياء في دفاتر محاكم حلب</h3>
