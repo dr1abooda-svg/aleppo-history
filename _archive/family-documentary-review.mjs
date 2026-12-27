@@ -64,6 +64,7 @@ editionLabels.familyAleppoHaikNotebook='aleppo-haik-notebook';
 editionLabels.familyAleppoTaoutelHouseholds='aleppo-taoutel-households';
 editionLabels.familyAleppoHouseholdEstates='aleppo-household-estates';
 editionLabels.familyAleppoInheritanceRegisters='aleppo-inheritance-registers';
+editionLabels.familyAleppoBathDeeds='aleppo-bath-deeds';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){

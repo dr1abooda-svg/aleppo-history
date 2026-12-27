@@ -255,6 +255,8 @@ const familyUpdates={
  'aleppo-household-estates-updated':'بطاقات وُسّعت في وقفيات البيوت والتركات الحلبية',
  'aleppo-inheritance-registers-new':'بطاقات جديدة من قيود الإرث والمصاهرة والوكالة',
  'aleppo-inheritance-registers-updated':'بطاقات وُسّعت بقيود الإرث والمصاهرة والوكالة',
+ 'aleppo-bath-deeds-new':'أسماء وأسر في عقود الحمّامات والأوقاف',
+ 'aleppo-bath-deeds-updated':'بطاقات وُسّعت بعقود الحمّامات والمصاهرة',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -463,6 +465,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-bath-deeds-review">أسر حلب في عقود الحمّامات والأوقاف</h3>
+<p>تُسمّي حجة الطنبغا سنة ٩٦٢هـ <a href="record-mashshani-ala-bath-deeds-family.html">علاء الدين المششاني</a> و<a href="record-altun-nabki-bath-deeds-family.html">محمدًا النبكي</a> مستأجرَين بحصتين متساويتين، وتثبت نظارة <a href="record-awwa-mahmud-bath-deeds-family.html">محمود بن حسن بن العوا</a> على وقف أغلبك. وتوثّق حجّة أخرى شراء <a href="record-zaynab-mansur-bath-deeds-family.html">زينب بنت خواجه منصور</a>، زوجة أحمد بن جان بولاد، حمّامًا في الكلّاسة. ويسمي قيد من الجلّوم <a href="record-sitt-aysh-qadi-bath-deeds-family.html">ستّ العيش بنت القاضي بدر الدين</a> في وقف حمّام عتّاب. أضيفت <a href="families.html?edition=aleppo-bath-deeds-new">${num(familyUpdateCount('aleppo-bath-deeds-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-bath-deeds-updated">${num(familyUpdateCount('aleppo-bath-deeds-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-audited-endowments-review">أسماء الواقفين والذرية في دفتر أوقاف حلب ١٨٦١–١٨٦٥م</h3>
 <p>يقابل البحث الدفتر العثماني ١٧٣٨٢ بتحرير القرن السادس عشر ونقوش المباني. ويبيّن ما يضيفه القيد اللاحق عن <a href="record-ibn-hajar-western-holdings-family.html">زيني عمر بن متولي الحجر وإخوته</a>، ويقرأ أسماء <a href="record-ashair-ali-muhammad-western-holdings-family.html">بيت ابن عشائر</a> على امتداد الشواهد. ويحفظ الاختلاف في مبالغ <a href="record-saliha-circassian-audited-endowment-family.html">وقف صالحة بنت الجركسي في كلس</a>، ويصل <a href="record-qarasunqur-muhammad-audited-endowment-family.html">قراسنقر وابنه ناصر الدين محمد</a> بالسبيل والتربة في المقامات. أضيفت <a href="families.html?edition=aleppo-audited-endowments-new">${num(familyUpdateCount('aleppo-audited-endowments-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-audited-endowments-updated">${num(familyUpdateCount('aleppo-audited-endowments-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-court-and-club-review">حزام والصبّاغ في سجلات الوقف والرياضة الحلبية</h3>
