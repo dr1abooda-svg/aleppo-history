@@ -2,6 +2,7 @@ import {articles as A, points as P, media as M, sources as S, records as R, even
 import {familyEditions} from './family-documentary-review.mjs';
 import {familyDossiers} from './family-munajjid-koussa-dossiers.mjs';
 import {familyResearch} from './family-munajjid-koussa-research.mjs';
+import {agrarianRollCount} from './family-aleppo-agrarian-roll.mjs';
 import {hizamSabbaghDossiers} from './family-hizam-sabbagh.mjs';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
@@ -200,6 +201,8 @@ const familyUpdates={
  'aleppo-northern-households-updated':'بطاقات وُسّعت في بحث بيت جانبولاد',
  'aleppo-court-kinship-new':'بطاقات جديدة من قضايا المصاهرة والوكالة والسفر',
  'aleppo-court-kinship-updated':'بطاقات وُسّعت من سجلات الوكالة والشهادة',
+ 'aleppo-agrarian-roll-new':'بيوت وأسماء جديدة في كشف الملكية الزراعية',
+ 'aleppo-agrarian-roll-updated':'بطاقات وُسّعت بكشف أملاك حلب وريفها',
  'aleppo-chamber-delegates-new':'بطاقات جديدة في محاضر الغرف وتاريخ النسيج',
  'aleppo-chamber-delegates-updated':'بطاقات وُسّعت في مراجعة حزام والصبّاغ ومحاضر الغرف',
  'aleppo-household-estates-new':'بطاقات جديدة في وقفيات البيوت والتركات الحلبية',
@@ -412,6 +415,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-agrarian-roll-review">بيوت حلب وريفها في كشوف الملكية الزراعية</h3>
+<p>تعرّف هذه الدفعة ${num(agrarianRollCount)} بندًا مسمّى في <a href="source-family-aleppo-agrarian-roll-guide.html">كشف حلب المرتبط بقانون الإصلاح الزراعي وتعديله</a>. تجمع البطاقات بين أسماء الملاك ومواضع أراضيهم وأرقام البنود. وتتبع <a href="record-marashi-fatih-telegram-family.html">فاتح المرعشي وأباه فضل الله</a>، وتقابل <a href="record-jazzarzade-najib-family.html">قيد نجيب الجزّار</a> بعريضة ١٩١٣م، وتعين مواضع <a href="record-nasif-burj-aleppo-agrarian-roll-family.html">ناصيف في برج سينة</a> و<a href="record-himmat-fursan-aleppo-agrarian-roll-family.html">همّت في الفرسان</a>. أضيفت <a href="families.html?edition=aleppo-agrarian-roll-new">${num(familyUpdateCount('aleppo-agrarian-roll-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-agrarian-roll-updated">${num(familyUpdateCount('aleppo-agrarian-roll-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-chamber-delegates-review">حزام والصبّاغ في وثائق النفوس والغرف والصناعة</h3>
 <p>قورنت <a href="source-family-aleppo-chamber-delegates-aggregates.html">صور إحصاء المحلات</a> مع <a href="source-family-aleppo-chamber-delegates-nominal.html">صورة سجل يقيّد الأفراد</a> في بحث <a href="family-dossiers-hizam-sabbagh.html#hizam">حزام</a>. وتضيف مراجعة <a href="family-dossiers-hizam-sabbagh.html#sabbagh">الصبّاغ</a> محضر ١٩٥٣م إلى شواهد <a href="record-sabbagh-mustafa-said-textiles-family.html">مصطفى سعيد صبّاغ</a>، وتتابع <a href="record-sabbagh-blankets-aleppo-chamber-delegates-family.html">بيت محمد عمر وعمار</a> في صناعة الأغطية و<a href="record-sabbagh-sharabati-textile-family.html">صبّاغ شرباتي</a> في تقارير الصناعة. يعيّن المحضر مندوبي غرف التجارة والصناعة والزراعة في حلب. أضيفت <a href="families.html?edition=aleppo-chamber-delegates-new">${num(familyUpdateCount('aleppo-chamber-delegates-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-chamber-delegates-updated">${num(familyUpdateCount('aleppo-chamber-delegates-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-court-kinship-review">بيوت حلب في سجلات المصاهرة والوكالة والسفر</h3>
