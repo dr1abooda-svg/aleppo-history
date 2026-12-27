@@ -209,6 +209,10 @@ const familyUpdates={
  'aleppo-court-kinship-updated':'بطاقات وُسّعت من سجلات الوكالة والشهادة',
  'aleppo-court-households-new':'مصاهرات وبيوت في سجلات محكمة حلب ومجلسها',
  'aleppo-court-households-updated':'ملفات وُسّعت من سجلات محكمة حلب',
+ 'aleppo-sultanic-orders-new':'بيوت وأسماء في دفتر الأوامر السلطانية',
+ 'aleppo-sultanic-orders-updated':'ملفات وُسّعت من دفتر الأوامر السلطانية',
+ 'hizam-sabbagh-federation-new':'الصبّاغ في قرارات اتحاد الدول السورية',
+ 'hizam-sabbagh-federation-updated':'مراجعة جديدة لملفَي حزام والصبّاغ',
  'aleppo-haik-notebook-new':'أسماء وبيوت في دفتر كمال الدين الحائك',
  'aleppo-haik-notebook-updated':'بطاقات وُسّعت من دفتر كمال الدين الحائك',
  'aleppo-taoutel-households-new':'أسماء في سجلات الأخوية والوقف بحلب',
@@ -437,6 +441,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-sultanic-orders-federation-review">دفتر الأوامر السلطانية ووثائق حزام والصبّاغ</h3>
+<p>تظهر <a href="record-sulayman-fatima-sultanic-orders-family.html">فاطمة بنت سليمان بك وزوجها شاهين</a> في حجة تولية بالصاجليخان الفوقاني سنة ١١٣٦هـ. ويذكر الدفتر <a href="record-hasan-abubakr-ariha-sultanic-orders-family.html">الأبناء الثلاثة لحسن بن أبي بكر في أريحا</a> و<a href="record-umar-rajab-architect-sultanic-orders-family.html">عمر بن رجب الذي خلف أباه في العمارة</a>. أضيفت <a href="families.html?edition=aleppo-sultanic-orders-new">${num(familyUpdateCount('aleppo-sultanic-orders-new'))} بطاقة من الدفتر</a> ووُسّعت <a href="families.html?edition=aleppo-sultanic-orders-updated">${num(familyUpdateCount('aleppo-sultanic-orders-updated'))} بطاقات قائمة</a>. ويوثّق <a href="record-sabbagh-mahmoud-federation-family.html">ملف محمود الصبّاغ</a> عمله في مالية الاتحاد سنة ١٩٢٣م بدءًا من قرار صدر في حلب، ويضم <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> مقارنة قراءات الاسم في تاريخ ابن العديم وفهارس الكتب.</p>
 <h3 id="family-aleppo-court-households-review">زيجات وبيوت في سجلّ محكمة حلب وسجلّ مجلسها</h3>
 <p>تسمّي ستة عقود من سنة ١٢٤٠هـ الأزواج والآباء والوكلاء، ومنها زواج <a href="record-musana-issa-court-households-family.html">موسانة بنت عيسى وميخائيل بن جبرا</a>، و<a href="record-adul-jabra-court-households-family.html">عدّول بنت جبرة وبيغوص بن سركيس</a>. ومن سجل حلب السادس يظهر <a href="record-sabbagh-muhammad-mahli-sijil-six-family.html">الحاج محمد ابن الحاج محلي الصبّاغ في معاملة سنة ٩٩٣هـ</a>، و<a href="record-sabbagh-yusuf-ilyas-sijil-six-family.html">يوسف بن إلياس الكردي الصبّاغ في شراء دار خارج باب النصر سنة ٩٩٤هـ</a>. ومن القيود الأخرى <a href="record-gulistan-court-households-family.html">ذكر گلستان وابنتها في سنة ١٠٧٥هـ</a>، و<a href="record-samsumi-court-households-family.html">إبراهيم السمسومي باسم أبيه إلياس سنة ٩٦٢هـ</a>، وقيد <a href="record-mustafa-qaramani-court-households-family.html">مصطفى القرماني سنة ٩٩٩هـ</a>. ويظهر <a href="record-sharif-hamid-court-households-family.html">الحاج شريف بك حميد باشا زاده</a> في حسابات قرى أريحا لدى مجلس حلب سنة ١٢٥٣هـ. أضيفت <a href="families.html?edition=aleppo-court-households-new">${num(familyUpdateCount('aleppo-court-households-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=aleppo-court-households-updated">${num(familyUpdateCount('aleppo-court-households-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-haik-notebook-review">بيوت حلب في دفتر كمال الدين الحائك</h3>
