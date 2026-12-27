@@ -120,6 +120,7 @@ for(const r of Object.values(R)){
   if(r.familyHizamSabbaghLineages)assert(['hizam-sabbagh-lineages-new','hizam-sabbagh-lineages-updated'].includes(r.familyHizamSabbaghLineages)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoWesternHoldings)assert(['aleppo-western-holdings-new','aleppo-western-holdings-updated'].includes(r.familyAleppoWesternHoldings)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoQusayrShughur)assert(['aleppo-qusayr-shughur-new','aleppo-qusayr-shughur-updated'].includes(r.familyAleppoQusayrShughur)&&r.earliest&&r.history.length,r.id);
+  if(r.familyAleppoNorthernHouseholds)assert(['aleppo-northern-households-new','aleppo-northern-households-updated'].includes(r.familyAleppoNorthernHouseholds)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoHouseholdEstates)assert(['aleppo-household-estates-new','aleppo-household-estates-updated'].includes(r.familyAleppoHouseholdEstates)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoInheritanceRegisters)assert(['aleppo-inheritance-registers-new','aleppo-inheritance-registers-updated'].includes(r.familyAleppoInheritanceRegisters)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoMerchantHouses)assert(['aleppo-merchant-houses-new','aleppo-merchant-houses-updated'].includes(r.familyAleppoMerchantHouses)&&r.earliest&&r.history.length,r.id);

@@ -196,6 +196,8 @@ const familyUpdates={
  'aleppo-western-holdings-updated':'بطاقات وُسّعت بقيود حارم وسرمين',
  'aleppo-qusayr-shughur-new':'بطاقات جديدة من قيود القصير والشغور والرّوج',
  'aleppo-qusayr-shughur-updated':'بطاقات وُسّعت بقيود القصير والشغور والرّوج',
+ 'aleppo-northern-households-new':'بطاقات جديدة من أعزاز وروَندان وسجلات تركمان حلب',
+ 'aleppo-northern-households-updated':'بطاقات وُسّعت في بحث بيت جانبولاد',
  'aleppo-household-estates-new':'بطاقات جديدة في وقفيات البيوت والتركات الحلبية',
  'aleppo-household-estates-updated':'بطاقات وُسّعت في وقفيات البيوت والتركات الحلبية',
  'aleppo-inheritance-registers-new':'بطاقات جديدة من قيود الإرث والمصاهرة والوكالة',
@@ -406,6 +408,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-northern-households-review">بيوت في أعزاز وروَندان وكلّس من سجلات القرن السادس عشر</h3>
+<p>يسمّي دفتر التحرير <a href="record-mahmud-beys-northern-households-family.html">بكرًا ومرسلًا ابني محمود بك</a> ثم يسجّل ذرية فرعيهما في بوز قويونلو. وتعين قوائمه <a href="record-saydi-azaz-northern-households-family.html">إقامة سعد لبنلو في أعزاز</a> و<a href="record-hasan-iki-dam-northern-households-family.html">بيوتًا من قويومجولو في قرية إكي دام</a> و<a href="record-saydi-rawandan-northern-households-family.html">من ورد من آلا يوندلو في ناحية روَندان</a>. وفي ملف <a href="record-janbulad-qasim-northern-households-family.html">جان بولاد بن قاسم</a>، تقابل المراجعة خبر <a href="record-arbu-habib-qasim-northern-households-family.html">الأخوين حبيب وقاسم من بيت عربو</a> مع سجلات التولية والوقف ودفتر التيمار الذي يسمّي <a href="record-janbulad-hasan-northern-households-family.html">حسنًا بن عمر بن جان بولاد</a>. أُضيفت <a href="families.html?edition=aleppo-northern-households-new">${num(familyUpdateCount('aleppo-northern-households-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-northern-households-updated">${num(familyUpdateCount('aleppo-northern-households-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-qusayr-shughur-review">عائلات حلب وأوقافها في القصير والشغور والرّوج</h3>
 <p>تُثبت صفحة كفرا في دفتر ٣٩٧ اسم <a href="record-ghawri-muhammad-western-holdings-family.html">محمد بك بن السلطان الغوري</a> صراحةً، وتقابل نشرات التراجم سجلّ <a href="record-mihmandar-yusuf-qusayr-shughur-family.html">بيت بلبان المهمندار</a> وأوقاف <a href="record-ali-said-malati-waqf-registers-family.html">علي بن سعيد الملطي على مدرسته في حلب</a>. وتجمع الدفعة مواضع <a href="record-saray-abdallah-qusayr-shughur-family.html">وقف سراي خاتون على القرّاء</a> وتعرض <a href="record-calban-abdallah-qusayr-shughur-family.html">ما سجّله الدفتر عن وقف جلبان والبحث عن ذريته</a>. أُضيفت <a href="families.html?edition=aleppo-qusayr-shughur-new">${num(familyUpdateCount('aleppo-qusayr-shughur-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-qusayr-shughur-updated">${num(familyUpdateCount('aleppo-qusayr-shughur-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-western-holdings-review">أوقاف وأملاك البيوت الحلبية في حارم وسرمين سنة ١٥٣٦م</h3>
