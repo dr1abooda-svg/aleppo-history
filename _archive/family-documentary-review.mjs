@@ -38,6 +38,7 @@ editionLabels.familyHizamSabbaghLineages='hizam-sabbagh-lineages';
 editionLabels.familyAleppoWesternHoldings='aleppo-western-holdings';
 editionLabels.familyAleppoQusayrShughur='aleppo-qusayr-shughur';
 editionLabels.familyAleppoNorthernHouseholds='aleppo-northern-households';
+editionLabels.familyAleppoCourtKinship='aleppo-court-kinship';
 editionLabels.familyAleppoHouseholdEstates='aleppo-household-estates';
 editionLabels.familyAleppoInheritanceRegisters='aleppo-inheritance-registers';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
