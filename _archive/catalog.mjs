@@ -150,6 +150,7 @@ import {addAleppoEducationYearbookSources,applyAleppoEducationYearbookFamilies} 
 import {addHizamSabbaghRecheckSources,applyHizamSabbaghRecheckFamilies} from './family-hizam-sabbagh-recheck.mjs';
 import {addAleppoProvincialRosterSources,applyAleppoProvincialRosterFamilies} from './family-aleppo-provincial-rosters.mjs';
 
+import {addAleppoCourtHouseholdSources,applyAleppoCourtHouseholdFamilies} from './family-aleppo-court-households.mjs';
 import {addAleppoHaikNotebookSources,applyAleppoHaikNotebookFamilies} from './family-aleppo-haik-notebook.mjs';
 import {addAleppoTaoutelHouseholdSources,applyAleppoTaoutelHouseholdFamilies} from './family-aleppo-taoutel-households.mjs';
 import {addHizamSabbaghCodexSources,applyHizamSabbaghCodexFamilies} from './family-hizam-sabbagh-codex.mjs';
@@ -494,6 +495,7 @@ addAleppoProvincialRosterSources(source);
 addHizamSabbaghCodexSources(source);
 addAleppoTaoutelHouseholdSources(source);
 addAleppoHaikNotebookSources(source);
+addAleppoCourtHouseholdSources(source);
 addHouseholdEstatesSources(source);
 addInheritanceRegisterSources(source);
 addAleppoAhkamSources(source);
@@ -697,6 +699,7 @@ applyAleppoProvincialRosterFamilies(records,eras);
 applyHizamSabbaghCodexFamilies(records,eras);
 applyAleppoTaoutelHouseholdFamilies(records,eras);
 applyAleppoHaikNotebookFamilies(records,eras);
+applyAleppoCourtHouseholdFamilies(records,eras);
 records.ghazala.related.push('ghazaleh-memory-visit-aziziyeh');
 records.ghazala.related.push('haygazian-school-ghazaleh-1985');
 records.ghazala.related.push('bayt-ghazala-2019-orientation-plan');

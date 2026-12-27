@@ -1,3 +1,4 @@
+import {sijilSixSabbagh} from './family-aleppo-sijil-six.mjs';
 import {hizamPublicDossier,sabbaghCodexDossier} from './family-hizam-sabbagh-codex.mjs';
 import {hizamRecheck,sabbaghRecheck} from './family-hizam-sabbagh-recheck.mjs';
 import {sabbaghRegistryComparison} from './family-aleppo-councils.mjs';
@@ -345,8 +346,10 @@ export const hizamSabbaghDossiers=[
    ahmadTimeline,
    sabbaghLineageReview.timelines.craft,
    ['١٥٥٣–١٥٧٣م','عقد تكفوش وسلطان في حلب، ثم حجج سلطانة وقاسم في معاملاتهم مع أحمد الحلبي.',ref('sabbagh-tekfush'),ref('sabbagh-sultana-khul')],
-   sabbaghSixteenthTimeline,
    librarySabbaghTimeline[0],
+   sabbaghSixteenthTimeline,
+   ['محرّم ٩٩٣هـ','الحاج محمد ابن الحاج محلي الصبّاغ في إقرار بثمن أربع بقرات من معاملة مع رجل من كلّس.',sijilSixSabbagh.refs[0]],
+   ['٢٤ محرّم ٩٩٤هـ','يوسف بن إلياس الكردي الصبّاغ يشتري دارًا في حارة الأكراد خارج باب النصر.',sijilSixSabbagh.refs[1]],
    ...waqfSabbaghTimeline.slice(0,2),
    sabbaghSynodTimeline[0],
    librarySabbaghTimeline[1],
@@ -398,8 +401,8 @@ export const hizamSabbaghDossiers=[
    sabbaghJallumReview.timeline,
    ...sabbaghChamberReview.timeline.slice(2),
    sabbaghCodexTimeline,
-  ],evidence:[{heading:'عبارة «محمد ابن الصبّاغ» في دفتر كمال الدين الحائك',text:'يعرض الحائك في الورقة ١٦ظ أمثلة على كتابة «ابن» وحذف ألفها. وترد في هذا الموضع عبارة «محمد ابن الصبّاغ» من دون خبر عن الشخص أو تعريف بأبيه أو مسكنه. يُستفاد منها في مراجعة نتيجة البحث عن اللقب، ويبقى أقدم ذكر للأسرة معتمدًا على الشواهد التي تسمّي أصحابها في سياق تاريخي.',refs:['family-aleppo-haik-notebook-sabbagh']},...sabbaghCodexDossier.evidence,...sabbaghJallumReview.evidence,...sabbaghRecheck.evidence,sabbaghRegistryComparison,...sabbaghChamberReview.evidence,...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
-  families:[sabbagh,...sabbaghCodexDossier.families,...sabbaghRecheck.families,...sabbaghJallumReview.families,...sabbaghChamberReview.families,...courtSabbaghReview.families,...sabbaghLineageReview.families,...sabbaghRegisterReview.families,...sabbaghAhmadiyya.families,...sabbaghRecords.families,...sabbaghComparison.families,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
+  ],evidence:[sijilSixSabbagh,{heading:'عبارة «محمد ابن الصبّاغ» في دفتر كمال الدين الحائك',text:'يعرض الحائك في الورقة ١٦ظ أمثلة على كتابة «ابن» وحذف ألفها. وترد في هذا الموضع عبارة «محمد ابن الصبّاغ» من دون خبر عن الشخص أو تعريف بأبيه أو مسكنه. يُستفاد منها في مراجعة نتيجة البحث عن اللقب، ويبقى أقدم ذكر للأسرة معتمدًا على الشواهد التي تسمّي أصحابها في سياق تاريخي.',refs:['family-aleppo-haik-notebook-sabbagh']},...sabbaghCodexDossier.evidence,...sabbaghJallumReview.evidence,...sabbaghRecheck.evidence,sabbaghRegistryComparison,...sabbaghChamberReview.evidence,...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
+  families:[sabbagh,...sijilSixSabbagh.families,...sabbaghCodexDossier.families,...sabbaghRecheck.families,...sabbaghJallumReview.families,...sabbaghChamberReview.families,...courtSabbaghReview.families,...sabbaghLineageReview.families,...sabbaghRegisterReview.families,...sabbaghAhmadiyya.families,...sabbaghRecords.families,...sabbaghComparison.families,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
    'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghFollowupFamilies,...sabbaghDeepFamilies,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family',...epitaphSabbaghFamilies]},
 ];
 
