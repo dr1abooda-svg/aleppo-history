@@ -42,6 +42,7 @@ import {hizamComparison,sabbaghComparison} from './family-hizam-sabbagh-comparis
 import {hizamRecords,sabbaghRecords} from './family-hizam-sabbagh-records.mjs';
 import {hizamAhmadiyya,sabbaghAhmadiyya} from './family-hizam-sabbagh-ahmadiyya.mjs';
 import {hizamRegisterReview,sabbaghRegisterReview} from './family-hizam-sabbagh-register-review.mjs';
+import {hizamChamberEvidence,sabbaghChamberReview} from './family-aleppo-chamber-delegates.mjs';
 import {hizamLineageReview,sabbaghLineageReview} from './family-hizam-sabbagh-lineages.mjs';
 import {courtHizamReview,courtSabbaghReview} from './family-aleppo-court-kinship.mjs';
 
@@ -308,11 +309,12 @@ export const hizamSabbaghDossiers=[
    tourismTimeline,
    hizamTourismTimeline,
    hizamAhmadiyya.timeline[4],
-  ],evidence:[courtHizamReview,...hizamLineageReview.evidence,...hizamRegisterReview.evidence,...hizamAhmadiyya.evidence,...hizamRecords.evidence,...hizamComparison.evidence,...hizamSourcesEvidence,...hizamFollowupEvidence,...hizamWitnessEvidence,...hizamDeepEvidence,...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence,...householdHizamEvidence],
+  ],evidence:[...hizamChamberEvidence,courtHizamReview,...hizamLineageReview.evidence,...hizamRegisterReview.evidence,...hizamAhmadiyya.evidence,...hizamRecords.evidence,...hizamComparison.evidence,...hizamSourcesEvidence,...hizamFollowupEvidence,...hizamWitnessEvidence,...hizamDeepEvidence,...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence,...householdHizamEvidence],
   families:[hizam,...hizamLineageReview.families,...hizamComparison.families,...hizamSourcesFamilies,...hizamDeepFamilies,...hizamWitnessFamilies,khazzam,...hizamFollowupFamilies,fatima,tayyib,othman,sayyadi,taj,...hizamArchiveFamilies,...waqfHizamFamilies,...telegramHizamFamilies,...libraryHizamFamilies]},
  {id:'sabbagh',title:'الصبّاغ في حلب، البيوت والمصاهرات وتقييدات الكتب',record:sabbagh,
   summary:'يظهر اسم حسن الصبّاغ البرداري في شهادة خطبة مباركة المؤرخة في فهرس الجنيزة بسنة ١١٩١م. وتسمّي الشواهد اللاحقة بيوتًا متعددة، منها يوسف بن القس سمعان العطّار وأثناسيوس موسى بن يوحنّا ورينة بنت أنطوان الواقفة على الفقراء. ويعين فهرس الزيجات آباء طرفَي مصاهرة الصبّاغ وسعديا سنة ١٨٥٦م، ثم يسجل اقتران الصبّاغ وجاموس في قيدين سنة ١٨٦١م. وتروي ذاكرة بيت بالي انتقال مصبغة جرجي كسبار إلى جزيرة قويق. ويتتبّع الملف أيضًا تعريبات أنطون، ومصاهرة الصبّاغ والشوّا، وكتب توفيق، وبيوت التجارة والصناعة. يبيّن كل شاهد ما يسميه من قرابة، وما يبقى قيد البحث.',
   relations:[
+   ...sabbaghChamberReview.relations,
    courtSabbaghReview.relation,
    ...sabbaghLineageReview.relations,
    ...sabbaghRegisterReview.relations,
@@ -371,20 +373,23 @@ export const hizamSabbaghDossiers=[
    sabbaghArchiveTimeline[1],
    telegramSabbaghTimeline[1],
    sabbaghRegisterReview.timelines.bali,
+   sabbaghChamberReview.timeline[0],
    ['١٩٣٢م','ماكسيم فرّاي وعنوان التلل تحت اسم Mme L. Sabbagh في الفهرس الطبي.','family-aleppo-medical-bulletins-ferraye'],
    ...householdSabbaghTimeline.slice(0,2),
    librarySabbaghTimeline[3],
    waqfSabbaghTimeline[5],
    sabbaghRecords.trades,
+   sabbaghChamberReview.timeline[1],
    householdSabbaghTimeline[2],
    epitaphSabbaghTimeline[2],
    zarifTimeline,
    sabbaghRegisterReview.timelines.shaher,
    sabbaghComparison.publications,
    sabbaghComparison.factory,
+   ...sabbaghChamberReview.timeline.slice(2),
    sabbaghCodexTimeline,
-  ],evidence:[...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
-  families:[sabbagh,...courtSabbaghReview.families,...sabbaghLineageReview.families,...sabbaghRegisterReview.families,...sabbaghAhmadiyya.families,...sabbaghRecords.families,...sabbaghComparison.families,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
+  ],evidence:[...sabbaghChamberReview.evidence,...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
+  families:[sabbagh,...sabbaghChamberReview.families,...courtSabbaghReview.families,...sabbaghLineageReview.families,...sabbaghRegisterReview.families,...sabbaghAhmadiyya.families,...sabbaghRecords.families,...sabbaghComparison.families,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
    'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghFollowupFamilies,...sabbaghDeepFamilies,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family',...epitaphSabbaghFamilies]},
 ];
 
