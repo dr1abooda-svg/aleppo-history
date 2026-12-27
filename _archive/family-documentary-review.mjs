@@ -55,6 +55,7 @@ editionLabels.familyAleppoOrdersFollowup='aleppo-orders-followup';
 editionLabels.familyAleppoMamlukArchive='aleppo-mamluk-archive';
 editionLabels.familyAleppoConsularCreditors='aleppo-consular-creditors';
 editionLabels.familyHizamSabbaghCairo='hizam-sabbagh-cairo';
+editionLabels.familyAleppoQassamCourt='aleppo-qassam-court';
 editionLabels.familyAleppoHaikNotebook='aleppo-haik-notebook';
 editionLabels.familyAleppoTaoutelHouseholds='aleppo-taoutel-households';
 editionLabels.familyAleppoHouseholdEstates='aleppo-household-estates';

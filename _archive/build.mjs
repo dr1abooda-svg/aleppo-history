@@ -223,6 +223,8 @@ const familyUpdates={
  'aleppo-consular-creditors-updated':'ملفات وُسّعت من براءات المترجمين وقيود الدائنين',
  'hizam-sabbagh-cairo-new':'يوسف وسارينا صبّاغ بين حلب والقاهرة',
  'hizam-sabbagh-cairo-updated':'شواهد اسم حزام وقرابات بيت صبّاغ في القاهرة',
+ 'aleppo-qassam-court-new':'بيوت وقرابات في دفاتر قسّام حلب ومحاكمها',
+ 'aleppo-qassam-court-updated':'بيوت وقضاة أضيفت إليهم شواهد من سجلات حلب',
  'aleppo-haik-notebook-new':'أسماء وبيوت في دفتر كمال الدين الحائك',
  'aleppo-haik-notebook-updated':'بطاقات وُسّعت من دفتر كمال الدين الحائك',
  'aleppo-taoutel-households-new':'أسماء في سجلات الأخوية والوقف بحلب',
@@ -451,6 +453,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-qassam-court-review">أسماء الورثة والأوصياء في دفاتر محاكم حلب</h3>
+<p>تعيّن دفاتر القسّام <a href="record-mariam-jabra-mikhail-qassam-court-family.html">مريم بنت جبرا</a> وصيّةً على ابنتها، وتحفظ خبر إثباتها ملك دارها في محلة ابن المحب. وتسمّي <a href="record-bakri-husayn-sons-qassam-court-family.html">ولدي حسين بن عبد الله بكري</a> في الجمالية، و<a href="record-samhuri-daughters-qassam-court-family.html">بنات أحمد السمهوري الثلاث</a>، و<a href="record-baytar-aisha-ghafran-qassam-court-family.html">عائشة بنت سليمان محمد البيطار وزوجها سالم غفران سليم</a> في الكلّاسة. ومن سجل المحكمة الكبرى يظهر <a href="record-hasan-translator-qassam-court-family.html">حسن بن حسن الترجمان</a> في ٩٦٢هـ. أضيفت <a href="families.html?edition=aleppo-qassam-court-new">${num(familyUpdateCount('aleppo-qassam-court-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-qassam-court-updated">${num(familyUpdateCount('aleppo-qassam-court-updated'))} بطاقات</a>.</p>
 <h3 id="family-hizam-sabbagh-cairo-review">حزام بالحاء وبيت صبّاغ بين حلب والقاهرة</h3>
 <p>يقارن <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> شاهد نيسان ٢٠٠٣م بالاسم الثلاثي في تقريرَي حزيران ٢٠٢٠م، ويعين موضع ذكره في النسخة المنشورة من تقرير اللجنة السورية لحقوق الإنسان. وتقرأ مراجعة <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> عقد تنازل <a href="record-sabbagh-joseph-haber-cairo-family.html">يوسف صبّاغ عن متجر الأوبرا</a> في القاهرة مع الشجرة التي تسمي والديه، وزوجته فريدة قسّين، وابنته <a href="record-sabbagh-sarina-kassin-toueg-cairo-family.html">سارينا وزوجها موريس طوّيق</a>. أضيفت <a href="families.html?edition=hizam-sabbagh-cairo-new">${num(familyUpdateCount('hizam-sabbagh-cairo-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-cairo-updated">${num(familyUpdateCount('hizam-sabbagh-cairo-updated'))} بطاقات</a>.</p>
 <h3 id="family-mamluk-archive-consular-creditors-review">وثائق آل أغلبك وحسابات الجمرك وذمم تجّار حلب</h3>
