@@ -257,6 +257,8 @@ const familyUpdates={
  'aleppo-inheritance-registers-updated':'بطاقات وُسّعت بقيود الإرث والمصاهرة والوكالة',
  'aleppo-bath-deeds-new':'أسماء وأسر في عقود الحمّامات والأوقاف',
  'aleppo-bath-deeds-updated':'بطاقات وُسّعت بعقود الحمّامات والمصاهرة',
+ 'aleppo-scribal-networks-new':'أسر وبيوت في خواتيم المخطوطات ونقوش الأيقونات',
+ 'aleppo-scribal-networks-updated':'بطاقات وُسّعت بشواهد النسخ والترجمة والنشر',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -465,6 +467,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-scribal-networks-review">أسر حلبيّة في خواتيم المخطوطات ونقوش الأيقونات</h3>
+<p>تعيّن الخواتيم <a href="record-marqus-dufan-scribal-networks-family.html">مرقس بن دوفان بن غنّام</a> في حلب سنة ١٦٥٢م، وتُقدّم أقدم شاهد حلبي صريح على <a href="record-zakariyya-marqus-aleppo-copyist-family.html">ابنه زكريا</a> إلى ١٦٨٦م. وتُفصّل بطاقات <a href="record-zinda-priest-scribal-networks-family.html">بيت زنده</a> صلات النسخ بكنيسة مار إلياس، ويتتبّع <a href="record-musawwir-jirjis-scribal-networks-family.html">نقش من آل المصوّر</a> ستة أسماء في سلسلة واحدة. ودخلت شواهد جديدة لأعمال <a href="record-sabbagh-anton-translator-hizam-sabbagh-family.html">أنطون الصبّاغ</a> في ملفّ الأسرة. أضيفت <a href="families.html?edition=aleppo-scribal-networks-new">${num(familyUpdateCount('aleppo-scribal-networks-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-scribal-networks-updated">${num(familyUpdateCount('aleppo-scribal-networks-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-bath-deeds-review">أسر حلب في عقود الحمّامات والأوقاف</h3>
 <p>تُسمّي حجة الطنبغا سنة ٩٦٢هـ <a href="record-mashshani-ala-bath-deeds-family.html">علاء الدين المششاني</a> و<a href="record-altun-nabki-bath-deeds-family.html">محمدًا النبكي</a> مستأجرَين بحصتين متساويتين، وتثبت نظارة <a href="record-awwa-mahmud-bath-deeds-family.html">محمود بن حسن بن العوا</a> على وقف أغلبك. وتوثّق حجّة أخرى شراء <a href="record-zaynab-mansur-bath-deeds-family.html">زينب بنت خواجه منصور</a>، زوجة أحمد بن جان بولاد، حمّامًا في الكلّاسة. ويسمي قيد من الجلّوم <a href="record-sitt-aysh-qadi-bath-deeds-family.html">ستّ العيش بنت القاضي بدر الدين</a> في وقف حمّام عتّاب. أضيفت <a href="families.html?edition=aleppo-bath-deeds-new">${num(familyUpdateCount('aleppo-bath-deeds-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-bath-deeds-updated">${num(familyUpdateCount('aleppo-bath-deeds-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-audited-endowments-review">أسماء الواقفين والذرية في دفتر أوقاف حلب ١٨٦١–١٨٦٥م</h3>
