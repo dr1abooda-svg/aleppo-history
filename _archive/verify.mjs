@@ -123,6 +123,8 @@ for(const r of Object.values(R)){
   if(r.familyAleppoNorthernHouseholds)assert(['aleppo-northern-households-new','aleppo-northern-households-updated'].includes(r.familyAleppoNorthernHouseholds)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoCourtKinship)assert(['aleppo-court-kinship-new','aleppo-court-kinship-updated'].includes(r.familyAleppoCourtKinship)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoCouncils)assert(['aleppo-councils-new','aleppo-councils-updated'].includes(r.familyAleppoCouncils)&&r.earliest&&r.history.length,r.id);
+  if(r.familyAleppoEducationYearbook)assert(['aleppo-education-yearbook-new','aleppo-education-yearbook-updated'].includes(r.familyAleppoEducationYearbook)&&r.earliest&&r.history.length,r.id);
+  if(r.familyHizamSabbaghRecheck)assert(['hizam-sabbagh-recheck-new','hizam-sabbagh-recheck-updated'].includes(r.familyHizamSabbaghRecheck)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoAgrarianFollowup)assert(['aleppo-agrarian-followup-new','aleppo-agrarian-followup-updated'].includes(r.familyAleppoAgrarianFollowup)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoAgrarianRoll)assert(['aleppo-agrarian-roll-new','aleppo-agrarian-roll-updated'].includes(r.familyAleppoAgrarianRoll)&&r.earliest&&r.history.length,r.id);
   if(r.familyAleppoChamberDelegates)assert(['aleppo-chamber-delegates-new','aleppo-chamber-delegates-updated'].includes(r.familyAleppoChamberDelegates)&&r.earliest&&r.history.length,r.id);

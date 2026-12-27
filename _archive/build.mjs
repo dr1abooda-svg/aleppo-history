@@ -6,6 +6,7 @@ import {councilWitnessCount} from './family-aleppo-councils.mjs';
 import {agrarianNamedTotal,agrarianSupplementCount} from './family-aleppo-agrarian-followup.mjs';
 import {agrarianRollCount} from './family-aleppo-agrarian-roll.mjs';
 import {hizamSabbaghDossiers} from './family-hizam-sabbagh.mjs';
+import {educationWitnessCount} from './family-aleppo-education-yearbook.mjs';
 import {readFileSync} from 'node:fs';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -203,6 +204,10 @@ const familyUpdates={
  'aleppo-northern-households-updated':'بطاقات وُسّعت في بحث بيت جانبولاد',
  'aleppo-court-kinship-new':'بطاقات جديدة من قضايا المصاهرة والوكالة والسفر',
  'aleppo-court-kinship-updated':'بطاقات وُسّعت من سجلات الوكالة والشهادة',
+ 'hizam-sabbagh-recheck-new':'أسماء جديدة في تحقيق حزام والصبّاغ',
+ 'hizam-sabbagh-recheck-updated':'بطاقات وُسّعت في تحقيق حزام والصبّاغ',
+ 'aleppo-education-yearbook-new':'أسماء جديدة في سالنامات المعارف والطباعة',
+ 'aleppo-education-yearbook-updated':'بطاقات وُسّعت من سالنامات المعارف والطباعة',
  'aleppo-councils-new':'أسماء أضيفت من مجالس النيابة وسجلات المدينة',
  'aleppo-councils-updated':'بطاقات أضيفت إليها شواهد النيابة والوثائق المحلية',
  'aleppo-agrarian-followup-new':'بطاقات من كشوف الأملاك والنيابة ودراسة الجلّوم',
@@ -421,6 +426,10 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-hizam-sabbagh-recheck-review">حزام والصبّاغ في صور المصادر وسجلات توزيع الكتب</h3>
+<p>يتابع <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> ظهور <a href="record-hizam-mohsen-jamil-aleppo-family.html">محسن حزام</a> في العدد ١١٣ من إشراق، ويقابل رسوم حزام وحازم وخزام. ويعرض رواية اتصال أبي الهدى بالشيخ محمد الأهدلي، ويسمّي <a href="record-ahdal-azi-hasan-shughur-family.html">عزي بن حسن</a> الذي خلف ابن عمّه في زاوية الشغر. ويضيف <a href="family-dossiers-hizam-sabbagh.html#sabbagh">ملف الصبّاغ</a> <a href="record-sabbagh-mikhail-shuwayr-books-family.html">الشمّاس ميخائيل</a> من شبكة توزيع مطبوعات الشوير بحلب، و<a href="source-family-hizam-sabbagh-recheck-nasibi-hearing.html">تصحيح قراءة «ابن النصيبي»</a> في خبر سماع الشمائل. أضيفت <a href="families.html?edition=hizam-sabbagh-recheck-new">${num(familyUpdateCount('hizam-sabbagh-recheck-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-recheck-updated">${num(familyUpdateCount('hizam-sabbagh-recheck-updated'))} بطاقات</a>.</p>
+<h3 id="family-aleppo-education-yearbook-review">أسماء في سالنامات المعارف ومدارس حلب ومطابعها</h3>
+<p>تتبع المراجعة ${num(educationWitnessCount)} قيدًا من صور ثلاث طبعات عثمانية. توثّق ورود <a href="record-raad-habib-aleppo-education-family.html">حبيب رعد</a> في إدارة المعارف و<a href="record-umar-wasfi-aleppo-education-family.html">عمر وصفي</a> في الإعدادية، وتؤرّخ لعمل <a href="record-huriya-girls-staff-aleppo-family.html">حورية خانم</a> في رشدية البنات منذ طبعة ١٣١٦هـ. وتعرض <a href="record-shaban-press-aleppo-education-family.html">قيد امتياز مطبعة الداودية</a> و<a href="record-ahdal-adib-aleppo-education-family.html">مسار محمد أديب الأهدلي</a> بين رشدية الجسر والعمل القضائي. أضيفت <a href="families.html?edition=aleppo-education-yearbook-new">${num(familyUpdateCount('aleppo-education-yearbook-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-education-yearbook-updated">${num(familyUpdateCount('aleppo-education-yearbook-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-councils-review">عائلات حلب في المجالس النيابية ووثائق المدينة</h3>
 <p>قوبل ${num(councilWitnessCount)} سطرًا من كشوف ١٩٤٩ و١٩٥٣ و١٩٥٤ و١٩٦١م. ومن الشواهد <a href="record-bakkar-nafi-aleppo-councils-family.html">نافع بن محمد هادي بكار في أعزاز</a>، و<a href="record-mistike-izzat-aleppo-councils-family.html">عزت خليل من آل مستكي</a>، و<a href="source-family-aleppo-councils-afrin-elections.html">الأسماء الأربعة التي تنسبها دراسة عفرين إلى دائرتها في ١٩٦١م</a>. وتضاف من وثائق المدينة <a href="source-family-aleppo-councils-sabbagh-naum.html">مقابلة قيد نعمة الله الصبّاغ في كشف ١٨٥٠م</a>، و<a href="record-partamian-levon-aleppo-councils-family.html">صورة ليفون وفارتيني بارتاميان بحلب سنة ١٩١٤م</a>. أضيفت <a href="families.html?edition=aleppo-councils-new">${num(familyUpdateCount('aleppo-councils-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-councils-updated">${num(familyUpdateCount('aleppo-councils-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-agrarian-followup-review">بيت الصبّاغ في الجلّوم وبيوت حلب وريفها في كشوف الأملاك والنيابة</h3>

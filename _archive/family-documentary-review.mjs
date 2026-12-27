@@ -43,6 +43,8 @@ editionLabels.familyAleppoChamberDelegates='aleppo-chamber-delegates';
 editionLabels.familyAleppoAgrarianRoll='aleppo-agrarian-roll';
 editionLabels.familyAleppoAgrarianFollowup='aleppo-agrarian-followup';
 editionLabels.familyAleppoCouncils='aleppo-councils';
+editionLabels.familyAleppoEducationYearbook='aleppo-education-yearbook';
+editionLabels.familyHizamSabbaghRecheck='hizam-sabbagh-recheck';
 editionLabels.familyAleppoHouseholdEstates='aleppo-household-estates';
 editionLabels.familyAleppoInheritanceRegisters='aleppo-inheritance-registers';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
