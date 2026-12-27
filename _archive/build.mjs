@@ -213,6 +213,10 @@ const familyUpdates={
  'aleppo-sultanic-orders-updated':'ملفات وُسّعت من دفتر الأوامر السلطانية',
  'hizam-sabbagh-federation-new':'الصبّاغ في قرارات اتحاد الدول السورية',
  'hizam-sabbagh-federation-updated':'مراجعة جديدة لملفَي حزام والصبّاغ',
+ 'aleppo-waqf-accounts-new':'أسماء في حسابات أوقاف حلب ودفاتر المشايخ',
+ 'aleppo-waqf-accounts-updated':'ملفات وُسّعت من حسابات الأوقاف ودفاتر المشايخ',
+ 'aleppo-orders-followup-new':'دفعة إضافية من دفتر الأوامر السلطانية',
+ 'aleppo-orders-followup-updated':'ملفات وُسّعت من الأحكام السلطانية',
  'aleppo-haik-notebook-new':'أسماء وبيوت في دفتر كمال الدين الحائك',
  'aleppo-haik-notebook-updated':'بطاقات وُسّعت من دفتر كمال الدين الحائك',
  'aleppo-taoutel-households-new':'أسماء في سجلات الأخوية والوقف بحلب',
@@ -441,6 +445,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-waqf-accounts-orders-followup-review">أسماء في حسابات الوقف ودفاتر المشايخ والأوامر السلطانية</h3>
+<p>يسمّي <a href="record-koussa-shop-waqf-accounts-family.html">حساب سنة ١٢٢٦هـ كوسا في أجرة دكّان</a>، ويذكر <a href="record-niyal-waqf-accounts-family.html">ابن النيّال</a> في واردات سويقة حاتم. ويتتبّع <a href="record-kirklar-necib-bahir-mashayikh-family.html">محضر تكية الأربعين</a> مشيخة محمد نجيب وابنه محمد باهر ونيابة عبد الكريم الترمانيني. أضيفت <a href="families.html?edition=aleppo-waqf-accounts-new">${num(familyUpdateCount('aleppo-waqf-accounts-new'))} بطاقة من هذه المصادر</a> ووُسّعت <a href="families.html?edition=aleppo-waqf-accounts-updated">${num(familyUpdateCount('aleppo-waqf-accounts-updated'))} بطاقات</a>. وتحفظ <a href="record-hamdan-appeal-orders-followup-family.html">عريضة بني همدان</a> أربعة عشر اسمًا في حلب، ويكشف <a href="record-qaplan-sons-orders-followup-family.html">حساب ابني قابلان باشا</a> قرابة الرجلين ووثائق عملهما في حماة ومعرّة النعمان. وأضيفت <a href="families.html?edition=aleppo-orders-followup-new">${num(familyUpdateCount('aleppo-orders-followup-new'))} بطاقة من دفتر الأوامر</a> ووُسّعت <a href="families.html?edition=aleppo-orders-followup-updated">${num(familyUpdateCount('aleppo-orders-followup-updated'))} بطاقات</a>.</p>
 <h3 id="family-sultanic-orders-federation-review">دفتر الأوامر السلطانية ووثائق حزام والصبّاغ</h3>
 <p>تظهر <a href="record-sulayman-fatima-sultanic-orders-family.html">فاطمة بنت سليمان بك وزوجها شاهين</a> في حجة تولية بالصاجليخان الفوقاني سنة ١١٣٦هـ. ويذكر الدفتر <a href="record-hasan-abubakr-ariha-sultanic-orders-family.html">الأبناء الثلاثة لحسن بن أبي بكر في أريحا</a> و<a href="record-umar-rajab-architect-sultanic-orders-family.html">عمر بن رجب الذي خلف أباه في العمارة</a>. أضيفت <a href="families.html?edition=aleppo-sultanic-orders-new">${num(familyUpdateCount('aleppo-sultanic-orders-new'))} بطاقة من الدفتر</a> ووُسّعت <a href="families.html?edition=aleppo-sultanic-orders-updated">${num(familyUpdateCount('aleppo-sultanic-orders-updated'))} بطاقات قائمة</a>. ويوثّق <a href="record-sabbagh-mahmoud-federation-family.html">ملف محمود الصبّاغ</a> عمله في مالية الاتحاد سنة ١٩٢٣م بدءًا من قرار صدر في حلب، ويضم <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> مقارنة قراءات الاسم في تاريخ ابن العديم وفهارس الكتب.</p>
 <h3 id="family-aleppo-court-households-review">زيجات وبيوت في سجلّ محكمة حلب وسجلّ مجلسها</h3>

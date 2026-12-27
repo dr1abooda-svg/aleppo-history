@@ -6,6 +6,7 @@ import {judicialMunajjidEvidence,judicialMunajjidFamilies,judicialKoussaEvidence
 
 import {medicalKoussaEvidence,medicalKoussaRecords} from './family-aleppo-medical-bulletins.mjs';
 import {merchantCoussaEvidence,merchantCoussaFamily} from './family-aleppo-merchant-houses.mjs';
+import {waqfAccountsKoussa} from './family-aleppo-waqf-accounts.mjs';
 
 const edition='familyMunajjidKoussaResearch';
 const comparisonEdition='familyDossierComparisons';
@@ -227,12 +228,12 @@ export const familyResearch={
    ['آل غنطوس كبّه في التجارة والملفات القنصلية','ترد قرابة أنطون كوسا من يوسف غنطوس كبّه في مراسلات الإسكندرية. ويضيف فهرس التحصيل شاهدًا لأحد حاملي اسم كوبّه بحلب في ١٨٦٤م.',cubbe,cubbeClaim],
    ['موريس وأرمان وجورج في سجلات المهنة','تتوزع الشواهد بين المستوصف، ونعي أرمان في مجلة غرفة التجارة، وتجارة جورج. وفي الدليل التجاري قيد مستقل لكوسا وعطشان. ترتيبهم بحسب الوثيقة ييسر البحث عن صلاتهم العائلية.',obit,'family-koussa-moriss-mar-asiya-1940',g1945,g1946,furniture],
   ],
-  evidence:[merchantCoussaEvidence,medicalKoussaEvidence,judicialKoussaEvidence,judicialKoussaComparison,manuscriptKoussaEvidence,orientalKoussaComparison,cubbeComparison,frankoGenerations,caporalLink,duhaniLink,philippeLead,assouadComparison,cyrilleEvidence,
+  evidence:[waqfAccountsKoussa.evidence,merchantCoussaEvidence,medicalKoussaEvidence,judicialKoussaEvidence,judicialKoussaComparison,manuscriptKoussaEvidence,orientalKoussaComparison,cubbeComparison,frankoGenerations,caporalLink,duhaniLink,philippeLead,assouadComparison,cyrilleEvidence,
    section('أنطون في مكتب مصر وأنطون في أخوية حلب','أقدم سياق حلبي متاح يضع الاسم في تجارة أواخر القرن الثامن عشر. وتعيّن الرسائل أنطون في مكتب غنطوس كبّه بالإسكندرية، إلى جانب نعمة الله. وتعطي أخوية القربان موضعًا ثانيًا للاسم في سجل ١٨٢٥–١٨٤٨م. يظل اسم أبي الرجل في كل موضع وتاريخ الحضور الفعلي في قائمة الأخوية أهم قرينتين للبحث قبل جمعهما في ترجمة واحدة.',houseArabic,cubbe,brotherhood),
    section('اسمان ليوسف بين الألبوم والمصرف والمتصرفية','يوسف فرنكو، Youssouf وYusuf في المراجع، صاحب ألبوم رسوم بيرا ومتصرف جبل لبنان بعد بروتوكول ٨ تموز ومرسوم ٩ تموز ١٩٠٧م. يقدّر أكارلي مولده بسنة ١٨٥٦م، وتورد جمعية رسامي الكاريكاتير سنة ١٨٥٥م. أما يوسف كوسا الوارد في سالنامة حلب فالقيد يعرّفه من خلال عمله في قلم تحريرات المصرف العثماني. يحتاج وصل الاسمين إلى شاهد يجمع موضع العمل والاسم الكامل.',assets,ref('yusuf-career'),ref('lucie-biography'),'family-salname-1315-p152'),
    section('جورج بين قيدي المهنة وقيد المنشأة','يرد جورج كوسا في الصباغات سنة ١٩٤٥م، ويرد بالاسم في قسمي الدهان والسيارات في دليل ١٩٤٦م. ويفهرس الدليل نشاط كوسا وعطشان في الموبيليا والتنجيد. المقابلة بين أسماء الأنشطة وعناوينها تفيد في تعيين صاحب كل قيد، ويبقى الرسم المشترك للمنشأة دليل عمل تجاري.',g1945,g1946,gMotor,furniture),
   ],
-  families:[merchantCoussaFamily,...medicalKoussaRecords,koussaFrenchFamily,koussaZumeroFamily,...orientalKoussaFamilies,caporal,cyrille],
+  families:[waqfAccountsKoussa.family,merchantCoussaFamily,...medicalKoussaRecords,koussaFrenchFamily,koussaZumeroFamily,...orientalKoussaFamilies,caporal,cyrille],
  },
 };
 
