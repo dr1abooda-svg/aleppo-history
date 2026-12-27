@@ -194,6 +194,8 @@ const familyUpdates={
  'hizam-sabbagh-lineages-updated':'بطاقات وُسّعت في تتبّع صلات حزام والصبّاغ',
  'aleppo-western-holdings-new':'أسماء وبيوت جديدة من دفاتر حارم وسرمين',
  'aleppo-western-holdings-updated':'بطاقات وُسّعت بقيود حارم وسرمين',
+ 'aleppo-qusayr-shughur-new':'بطاقات جديدة من قيود القصير والشغور والرّوج',
+ 'aleppo-qusayr-shughur-updated':'بطاقات وُسّعت بقيود القصير والشغور والرّوج',
  'aleppo-household-estates-new':'بطاقات جديدة في وقفيات البيوت والتركات الحلبية',
  'aleppo-household-estates-updated':'بطاقات وُسّعت في وقفيات البيوت والتركات الحلبية',
  'aleppo-inheritance-registers-new':'بطاقات جديدة من قيود الإرث والمصاهرة والوكالة',
@@ -404,6 +406,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-qusayr-shughur-review">عائلات حلب وأوقافها في القصير والشغور والرّوج</h3>
+<p>تُثبت صفحة كفرا في دفتر ٣٩٧ اسم <a href="record-ghawri-muhammad-western-holdings-family.html">محمد بك بن السلطان الغوري</a> صراحةً، وتقابل نشرات التراجم سجلّ <a href="record-mihmandar-yusuf-qusayr-shughur-family.html">بيت بلبان المهمندار</a> وأوقاف <a href="record-ali-said-malati-waqf-registers-family.html">علي بن سعيد الملطي على مدرسته في حلب</a>. وتجمع الدفعة مواضع <a href="record-saray-abdallah-qusayr-shughur-family.html">وقف سراي خاتون على القرّاء</a> وتعرض <a href="record-calban-abdallah-qusayr-shughur-family.html">ما سجّله الدفتر عن وقف جلبان والبحث عن ذريته</a>. أُضيفت <a href="families.html?edition=aleppo-qusayr-shughur-new">${num(familyUpdateCount('aleppo-qusayr-shughur-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-qusayr-shughur-updated">${num(familyUpdateCount('aleppo-qusayr-shughur-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-western-holdings-review">أوقاف وأملاك البيوت الحلبية في حارم وسرمين سنة ١٥٣٦م</h3>
 <p>تقابل المراجعة <a href="record-sabuni-yunus-adili-household-estates-family.html">حجّة وقف يونس العادلي</a> مع حصص إسقاط وكفر حاتا في دفتر التحرير ٣٩٧. وتربط <a href="record-aghalbak-halab-western-holdings-family.html">حلب بنت عثمان بن أغلبك</a> بمصاهرتها لآل أجا وبشواهد الوقف في كفر جالس وباطنطى، وتوثّق <a href="record-qawwaq-descendants-western-holdings-family.html">ثلاثة أشخاص من أولاد قوّاق في بصالة وبيت الماء</a>، و<a href="record-abbasi-muhammad-ahmad-western-holdings-family.html">ثلاثة أجيال من العبّاسيين في كفريا وكفر مارس</a>. تسجّل البطاقات مواقع العقارات في لواء حلب التاريخي وتعيّن صيغ القرابة في النص. أُضيفت <a href="families.html?edition=aleppo-western-holdings-new">${num(familyUpdateCount('aleppo-western-holdings-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-western-holdings-updated">${num(familyUpdateCount('aleppo-western-holdings-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-lineages-review">تحقيق صلات حزام والصبّاغ وأسماء الآباء</h3>
