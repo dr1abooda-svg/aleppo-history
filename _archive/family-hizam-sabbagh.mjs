@@ -1,3 +1,4 @@
+import {sabbaghRegistryComparison} from './family-aleppo-councils.mjs';
 import {hizamWritingReview,sabbaghJallumReview} from './family-hizam-sabbagh-jallum.mjs';
 import {addDocumentedFamily,reviseFamily,section,witness} from './family-documentary-review.mjs';
 import {
@@ -391,7 +392,7 @@ export const hizamSabbaghDossiers=[
    sabbaghJallumReview.timeline,
    ...sabbaghChamberReview.timeline.slice(2),
    sabbaghCodexTimeline,
-  ],evidence:[...sabbaghJallumReview.evidence,...sabbaghChamberReview.evidence,...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
+  ],evidence:[...sabbaghJallumReview.evidence,sabbaghRegistryComparison,...sabbaghChamberReview.evidence,...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
   families:[sabbagh,...sabbaghJallumReview.families,...sabbaghChamberReview.families,...courtSabbaghReview.families,...sabbaghLineageReview.families,...sabbaghRegisterReview.families,...sabbaghAhmadiyya.families,...sabbaghRecords.families,...sabbaghComparison.families,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
    'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghFollowupFamilies,...sabbaghDeepFamilies,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family',...epitaphSabbaghFamilies]},
 ];

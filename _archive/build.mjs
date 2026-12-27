@@ -2,6 +2,7 @@ import {articles as A, points as P, media as M, sources as S, records as R, even
 import {familyEditions} from './family-documentary-review.mjs';
 import {familyDossiers} from './family-munajjid-koussa-dossiers.mjs';
 import {familyResearch} from './family-munajjid-koussa-research.mjs';
+import {councilWitnessCount} from './family-aleppo-councils.mjs';
 import {agrarianNamedTotal,agrarianSupplementCount} from './family-aleppo-agrarian-followup.mjs';
 import {agrarianRollCount} from './family-aleppo-agrarian-roll.mjs';
 import {hizamSabbaghDossiers} from './family-hizam-sabbagh.mjs';
@@ -202,6 +203,8 @@ const familyUpdates={
  'aleppo-northern-households-updated':'بطاقات وُسّعت في بحث بيت جانبولاد',
  'aleppo-court-kinship-new':'بطاقات جديدة من قضايا المصاهرة والوكالة والسفر',
  'aleppo-court-kinship-updated':'بطاقات وُسّعت من سجلات الوكالة والشهادة',
+ 'aleppo-councils-new':'أسماء أضيفت من مجالس النيابة وسجلات المدينة',
+ 'aleppo-councils-updated':'بطاقات أضيفت إليها شواهد النيابة والوثائق المحلية',
  'aleppo-agrarian-followup-new':'بطاقات من كشوف الأملاك والنيابة ودراسة الجلّوم',
  'aleppo-agrarian-followup-updated':'بطاقات وُسّعت في تحقيق حزام والصبّاغ وكشوف حلب وريفها',
  'aleppo-agrarian-roll-new':'بيوت وأسماء جديدة في كشف الملكية الزراعية',
@@ -418,6 +421,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-councils-review">عائلات حلب في المجالس النيابية ووثائق المدينة</h3>
+<p>قوبل ${num(councilWitnessCount)} سطرًا من كشوف ١٩٤٩ و١٩٥٣ و١٩٥٤ و١٩٦١م. ومن الشواهد <a href="record-bakkar-nafi-aleppo-councils-family.html">نافع بن محمد هادي بكار في أعزاز</a>، و<a href="record-mistike-izzat-aleppo-councils-family.html">عزت خليل من آل مستكي</a>، و<a href="source-family-aleppo-councils-afrin-elections.html">الأسماء الأربعة التي تنسبها دراسة عفرين إلى دائرتها في ١٩٦١م</a>. وتضاف من وثائق المدينة <a href="source-family-aleppo-councils-sabbagh-naum.html">مقابلة قيد نعمة الله الصبّاغ في كشف ١٨٥٠م</a>، و<a href="record-partamian-levon-aleppo-councils-family.html">صورة ليفون وفارتيني بارتاميان بحلب سنة ١٩١٤م</a>. أضيفت <a href="families.html?edition=aleppo-councils-new">${num(familyUpdateCount('aleppo-councils-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-councils-updated">${num(familyUpdateCount('aleppo-councils-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-agrarian-followup-review">بيت الصبّاغ في الجلّوم وبيوت حلب وريفها في كشوف الأملاك والنيابة</h3>
 <p>أضيفت إلى <a href="family-dossiers-hizam-sabbagh.html#sabbagh">دراسة الصبّاغ</a> بطاقة <a href="record-sabbagh-bayt-jallum-family.html">الدار المسجّلة في الجلّوم برقم ٦٨١</a>، ومقابلة عن <a href="record-sabbagh-restoration-jallum-family.html">إرث دار عائلية وترميمها</a>. وأضيف إلى <a href="family-dossiers-hizam-sabbagh.html#hizam">ملف حزام</a> <a href="source-family-hizam-sabbagh-jallum-mohsen-writing.html">مقال محسن حزام الموقّع عن حلب بعد زلزال ٢٠٢٣م</a>.</p>
 <p>قوبل <a href="source-family-aleppo-agrarian-followup-guide.html">كشف الملكية الزراعية</a> حتى بلغ المفهرس منه ${num(agrarianNamedTotal)} بندًا يذكر اسمًا وموضعًا، منها ${num(agrarianSupplementCount)} بندًا في هذه الدفعة. وتضم <a href="families.html?edition=aleppo-agrarian-followup-new">${num(familyUpdateCount('aleppo-agrarian-followup-new'))} بطاقة جديدة</a> و<a href="families.html?edition=aleppo-agrarian-followup-updated">${num(familyUpdateCount('aleppo-agrarian-followup-updated'))} بطاقة موسّعة</a>. ويجمع البحث بين <a href="record-sido-mimi-aleppo-agrarian-followup-family.html">صورة آل سيدو ميمي سنة ١٩٣٩م وقيدهم النيابي</a>، و<a href="record-amiki-tombs-aleppo-agrarian-followup-family.html">شواهد حج عمر زاده في سيويا</a>، و<a href="record-ismail-faiq-aleppo-agrarian-followup-family.html">قيود فائق منان آغا</a>، و<a href="record-husni-mufid-aleppo-agrarian-followup-family.html">دار حسني باشا ومصاهرته لبيت القدسي</a>.</p>
