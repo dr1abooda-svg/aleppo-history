@@ -41,6 +41,7 @@ editionLabels.familyAleppoNorthernHouseholds='aleppo-northern-households';
 editionLabels.familyAleppoCourtKinship='aleppo-court-kinship';
 editionLabels.familyAleppoChamberDelegates='aleppo-chamber-delegates';
 editionLabels.familyAleppoAgrarianRoll='aleppo-agrarian-roll';
+editionLabels.familyAleppoAgrarianFollowup='aleppo-agrarian-followup';
 editionLabels.familyAleppoHouseholdEstates='aleppo-household-estates';
 editionLabels.familyAleppoInheritanceRegisters='aleppo-inheritance-registers';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
