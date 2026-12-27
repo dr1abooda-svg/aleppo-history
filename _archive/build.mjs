@@ -192,6 +192,8 @@ const familyUpdates={
  'hizam-sabbagh-register-review-updated':'بطاقات وُسّعت في بحث حزام والصبّاغ والزيجات الحلبية',
  'aleppo-household-estates-new':'بطاقات جديدة في وقفيات البيوت والتركات الحلبية',
  'aleppo-household-estates-updated':'بطاقات وُسّعت في وقفيات البيوت والتركات الحلبية',
+ 'aleppo-inheritance-registers-new':'بطاقات جديدة من قيود الإرث والمصاهرة والوكالة',
+ 'aleppo-inheritance-registers-updated':'بطاقات وُسّعت بقيود الإرث والمصاهرة والوكالة',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -398,6 +400,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-inheritance-registers-review">بيوت حلب في سجلات الإرث والمصاهرة والوكالة</h3>
+<p>تربط المراجعة <a href="record-shidyaq-shukrallah-abdallah-inheritance-registers-family.html">دار شكر الله شدياق في قيود ١٧٥٧م</a> باسم ابنه عبد الله في تقييد سابق. وتصل <a href="record-shurayyif-abd-al-wahhab-inheritance-registers-family.html">عبد الوهاب الشريّف</a> بأجيال من بيته وتراجع <a href="record-amiri-musa-women-inheritance-registers-family.html">أسماء نساء بيت موسى الأميري</a> بين التراجم وقسمة التركة. وتعين <a href="record-dadikhi-umm-al-izz-inheritance-registers-family.html">أمّ العز الداديخي</a> وصلتها بحسين وابنهما صالح، وتقدّم <a href="record-lansdown-aleppo-family.html">توماس لاندزداون</a> إلى وكالة حلبية مؤرخة في ١٧٤٩م. أُضيفت <a href="families.html?edition=aleppo-inheritance-registers-new">${num(familyUpdateCount('aleppo-inheritance-registers-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-inheritance-registers-updated">${num(familyUpdateCount('aleppo-inheritance-registers-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-household-estates-review">البيوت والقرابة في وقفيات حلب وتركاتها</h3>
 <p>تعيّن <a href="source-family-aleppo-household-estates-yunus-overseer.html">حجة يونس الصابوني</a> ابنَ خاله <a href="record-sabuni-ibn-dahi-burhan-household-estates-family.html">برهان الدين ابن ضاحي</a> في النظارة. وتذكر قيود الجبيلة <a href="record-qaramani-nurallah-qasim-household-estates-family.html">الحاج نور الله بن قاسم القرماني</a> وأوقافه النقدية، وتُثبت صلة <a href="record-mulayim-hasan-amina-household-estates-family.html">ملايم الجورجية بولدَيها</a>. وتوثّق التوسعة <a href="record-batruni-abu-al-jud-children-household-estates-family.html">أبا الجود البتروني وأبناءه وحفيده</a> و<a href="record-balqis-abdallah-daughters-household-estates-family.html">هبة بلقيس بنت عبد الله لبناتها الثلاث</a>. أُضيفت <a href="families.html?edition=aleppo-household-estates-new">${num(familyUpdateCount('aleppo-household-estates-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-household-estates-updated">${num(familyUpdateCount('aleppo-household-estates-updated'))} بطاقات</a>.</p>
 <h3 id="family-hizam-sabbagh-register-review">حزام في صحافة ٢٠٠٤م والصبّاغ في سجلات الزواج والصناعة</h3>
