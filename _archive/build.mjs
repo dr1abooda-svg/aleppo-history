@@ -261,6 +261,8 @@ const familyUpdates={
  'aleppo-scribal-networks-updated':'بطاقات وُسّعت بشواهد النسخ والترجمة والنشر',
  'aleppo-correspondence-networks-new':'أسماء وبيوت في مراسلات حلب وقيود القنصليات',
  'aleppo-correspondence-networks-updated':'بطاقات وُسّعت بشواهد المراسلات والعمل العام',
+ 'aleppo-rescue-registers-new':'أسر في قيود دار الاستقبال وألبومات حلب',
+ 'aleppo-rescue-registers-updated':'بطاقات وُسّعت بشواهد الإقامة والقرابة والمراسلات',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -469,6 +471,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-rescue-registers-review">أُسر في سجلات دار الاستقبال وألبومات حلب</h3>
+<p>تثبت استمارتان اسم والد <a href="record-sanosian-siblings-rescue-registers-family.html">سيراك وبايلادزون سانوسيان</a> وتاريخ وصولهما إلى حلب. ويذكر سجل الدار اجتماع <a href="record-djirdjisian-krikor-rescue-registers-family.html">كريكور جيرجيجيان</a> بأخيه في المدينة سنة ١٩٢٢م. وتقدّم أوراق الأسرة ذكر <a href="record-khachadourian-aleppo-family.html">فرعَي خاتشادوريان</a> في حلب إلى ١٩١٥م. كما أضيف شاهد لدور <a href="record-coussa-antoine-egypt-merchant-houses-family.html">أنطون كوسا</a> في مراسلات دار غنطوس كبّه. أضيفت <a href="families.html?edition=aleppo-rescue-registers-new">${num(familyUpdateCount('aleppo-rescue-registers-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-rescue-registers-updated">${num(familyUpdateCount('aleppo-rescue-registers-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-correspondence-networks-review">الصبّاغ في مراسلات القرن الثامن عشر وحزام في سجلات النادي</h3>
 <p>يذكر <a href="record-sabbagh-dimitri-correspondence-networks-family.html">ديمتري الصبّاغ</a> أخاه <a href="record-sabbagh-khalil-correspondence-networks-family.html">خليلًا</a> في رسالة من إزمير سنة ١٧٤٧م. وتتيح المراسلات متابعة <a href="record-nawfal-musa-correspondence-networks-family.html">موسى نوفل وأسرته</a> وصلتهم بإلياس فخر في حلب. وأضيفت إلى بطاقة <a href="record-hizam-ayman-zuhayr-aleppo-family.html">أيمن حزام</a> وثيقة البعثة الآسيوية ومشاركته في مؤتمر كرة القدم. أضيفت <a href="families.html?edition=aleppo-correspondence-networks-new">${num(familyUpdateCount('aleppo-correspondence-networks-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-correspondence-networks-updated">${num(familyUpdateCount('aleppo-correspondence-networks-updated'))} بطاقة</a>.</p>
 <h3 id="family-aleppo-scribal-networks-review">أسر حلبيّة في خواتيم المخطوطات ونقوش الأيقونات</h3>
