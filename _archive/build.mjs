@@ -207,6 +207,8 @@ const familyUpdates={
  'aleppo-northern-households-updated':'بطاقات وُسّعت في بحث بيت جانبولاد',
  'aleppo-court-kinship-new':'بطاقات جديدة من قضايا المصاهرة والوكالة والسفر',
  'aleppo-court-kinship-updated':'بطاقات وُسّعت من سجلات الوكالة والشهادة',
+ 'aleppo-haik-notebook-new':'أسماء وبيوت في دفتر كمال الدين الحائك',
+ 'aleppo-haik-notebook-updated':'بطاقات وُسّعت من دفتر كمال الدين الحائك',
  'aleppo-taoutel-households-new':'أسماء في سجلات الأخوية والوقف بحلب',
  'aleppo-taoutel-households-updated':'بطاقات وُسّعت من وثائق الغزّي وتوتل',
  'hizam-sabbagh-codex-new':'أسماء في قيود مخطوط سباط',
@@ -433,6 +435,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-haik-notebook-review">بيوت حلب في دفتر كمال الدين الحائك</h3>
+<p>يسمّي الدفتر <a href="record-affan-haik-notebook-family.html">ابني محمد بن عفّان بقّال الدلّالين</a>، و<a href="record-azazi-haik-notebook-family.html">آمنة بنت أبي بكر وابنها رمضان العزازي</a>، و<a href="record-safar-haik-notebook-family.html">الخواجة سفر وولديه نعمة ونوري</a>. ويفصّل البحث <a href="record-marai-ulabi-haik-notebook-family.html">مصاهرة التاجر مرعي بن أحمد العلبي لإبراهيم القرماني</a>، ويقابل <a href="record-ballat-haik-notebook-family.html">نقش جامع سالم ابن البلاط المؤرخ في ٩٧٩هـ</a> بقيود تملّكٍ تُسمّي آباء أحد أحفاده. وفي ملف الصبّاغ <a href="source-family-aleppo-haik-notebook-sabbagh.html">مراجعة لعبارة «محمد ابن الصبّاغ» في مثال نحوي</a>. أضيفت <a href="families.html?edition=aleppo-haik-notebook-new">${num(familyUpdateCount('aleppo-haik-notebook-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-haik-notebook-updated">${num(familyUpdateCount('aleppo-haik-notebook-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-taoutel-households-review">أسماء حلب في سجلّ الأخوية وقيود الوقف</h3>
 <p>تستعيد الدفعة <a href="source-family-aleppo-taoutel-households-102.html">أسماء أعضاء أخوية حلب في حوادث ١٨٥٨م</a>، وتقابل تقييدات الواقفين عند الغزّي بنقول توتل. وتثبت من صورة الأصل أن <a href="record-sabbagh-paul-idi-endowment-family.html">الخوري بولص الواقف سنة ١٢٩٤هـ هو ابن عيسى الصبّاغ في صيغة القيد</a>، وتربط الشاهد بخاتمة من سنة ١٨٣٥م. وتوثّق <a href="record-taoutel-rizqallah-salem-taoutel-family.html">والدَي المؤرخ فردينان توتل</a>، وتعيّن <a href="record-akhras-salim-brothers-taoutel-family.html">أخوّة إسكندر وإغناطيوس للمطران ميخائيل الأخرس</a>، وتتبع <a href="record-ostaz-maryam-antanios-taoutel-family.html">وقفَي مريم بنت أنطانيوس أستاذ</a>. أضيفت <a href="families.html?edition=aleppo-taoutel-households-new">${num(familyUpdateCount('aleppo-taoutel-households-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-taoutel-households-updated">${num(familyUpdateCount('aleppo-taoutel-households-updated'))} بطاقة</a>.</p>
 <h3 id="family-hizam-sabbagh-codex-review">حزام والصبّاغ بين الصحافة وقيود المخطوطات</h3>

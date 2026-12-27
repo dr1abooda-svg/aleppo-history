@@ -47,6 +47,7 @@ editionLabels.familyAleppoEducationYearbook='aleppo-education-yearbook';
 editionLabels.familyHizamSabbaghRecheck='hizam-sabbagh-recheck';
 editionLabels.familyAleppoProvincialRosters='aleppo-provincial-rosters';
 editionLabels.familyHizamSabbaghCodex='hizam-sabbagh-codex';
+editionLabels.familyAleppoHaikNotebook='aleppo-haik-notebook';
 editionLabels.familyAleppoTaoutelHouseholds='aleppo-taoutel-households';
 editionLabels.familyAleppoHouseholdEstates='aleppo-household-estates';
 editionLabels.familyAleppoInheritanceRegisters='aleppo-inheritance-registers';
