@@ -264,6 +264,8 @@ const familyUpdates={
  'aleppo-correspondence-networks-new':'أسماء وبيوت في مراسلات حلب وقيود القنصليات',
  'aleppo-correspondence-networks-updated':'بطاقات وُسّعت بشواهد المراسلات والعمل العام',
  'aleppo-rescue-registers-new':'أسر في قيود دار الاستقبال وألبومات حلب',
+ 'aleppo-reception-households-new':'أسر في متابعة دار الاستقبال بحلب',
+ 'aleppo-reception-households-updated':'شواهد إضافية من دار الاستقبال بحلب',
  'aleppo-rescue-registers-updated':'بطاقات وُسّعت بشواهد الإقامة والقرابة والمراسلات',
  'aleppo-venetian-registers-new':'أسر الخانات والتجارة في تقارير البنادقة',
  'aleppo-venetian-registers-updated':'بطاقات وُسّعت بوثائق الخانات والقنصليات',
@@ -475,6 +477,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-reception-households-review">أسماء الأسر ولمّ الشمل في دفاتر دار الاستقبال بحلب</h3>
+<p>تقابل الدفعة وجه الاستمارة بظهرها لتعيين الأهل وتاريخ القبول والخروج. تربط ثلاث استمارات <a href="record-donabedian-bedrosian-reception-household-family.html">مريم دونابيديان بولديها</a>، وتذكر ورقتان إقامة <a href="record-sayeghian-sisters-reception-household-family.html">الأختين صايغيان</a> مع أقاربهما في حلب. وتقدّم صور الدفتر أقدم ذكر حلبي في بطاقة <a href="record-mardigian-taze-rescue-registers-family.html">منصورة مارديكيان وابنها أمسيح</a> إلى ٢١ أيار ١٩٢٤م. يضم الدليل <a href="families.html?edition=aleppo-reception-households-new">${num(familyUpdateCount('aleppo-reception-households-new'))} بطاقة جديدة</a> و<a href="families.html?edition=aleppo-reception-households-updated">${num(familyUpdateCount('aleppo-reception-households-updated'))} بطاقات موسّعة</a>.</p>
 <h3 id="family-hizam-sabbagh-household-evidence-review">حزام والصبّاغ في شواهد الجنيزة والخسروية ودفاتر البيرة</h3>
 <p>يتتبّع <a href="family-dossiers-hizam-sabbagh.html#hizam-research">بحث حزام</a> رسم «حزام أوغلو» في جدول مزارع لواء البيرة، ويضيف بيانًا مؤسسيًا عن <a href="record-hizam-mohsen-jamil-aleppo-family.html">محسن حزام</a> ويقرأ سيرة <a href="record-hizam-muhammad-hani-tourism-family.html">محمد هاني حزام</a> في غرفة السياحة. وتوضح <a href="record-hassan-bardari-geniza-aleppo-family.html">قراءة شهادة حسن الصبّاغ ومباركة</a> أسماء الشهود وبعض شروطها المالية. وتسمّي ترجمتان <a href="record-sabbagh-shirazi-abdallah-khusrawiyya-family.html">عبد الله</a> و<a href="record-sabbagh-shirazi-abd-al-latif-khusrawiyya-family.html">عبد اللطيف</a> ابنَي توفيق الشيرازي الصبّاغ وتؤرّخان مرحلتَيهما في خسروية حلب. أضيفت <a href="families.html?edition=hizam-sabbagh-household-evidence-new">${num(familyUpdateCount('hizam-sabbagh-household-evidence-new'))} بطاقات</a> ووُسّعت <a href="families.html?edition=hizam-sabbagh-household-evidence-updated">${num(familyUpdateCount('hizam-sabbagh-household-evidence-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-venetian-registers-review">أسر الخانات والتجارة في تقارير البنادقة</h3>

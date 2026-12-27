@@ -68,6 +68,7 @@ editionLabels.familyAleppoBathDeeds='aleppo-bath-deeds';
 editionLabels.familyAleppoScribalNetworks='aleppo-scribal-networks';
 editionLabels.familyAleppoCorrespondenceNetworks='aleppo-correspondence-networks';
 editionLabels.familyAleppoRescueRegisters='aleppo-rescue-registers';
+editionLabels.familyAleppoReceptionHouseholds='aleppo-reception-households';
 editionLabels.familyAleppoVenetianRegisters='aleppo-venetian-registers';
 editionLabels.familyHizamSabbaghHouseholdEvidence='hizam-sabbagh-household-evidence';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
