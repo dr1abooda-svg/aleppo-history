@@ -5,6 +5,7 @@ import {federationDossier} from './family-hizam-sabbagh-federation.mjs';
 import {hizamPublicDossier,sabbaghCodexDossier} from './family-hizam-sabbagh-codex.mjs';
 import {hizamCairoDossier,sabbaghCairoDossier} from './family-hizam-sabbagh-cairo.mjs';
 import {hizamBiographyDossier,sabbaghBiographyDossier} from './family-hizam-sabbagh-biographies.mjs';
+import {hizamHouseholdEvidence,sabbaghHouseholdEvidence} from './family-hizam-sabbagh-household-evidence.mjs';
 import {hizamCourtAndClub,sabbaghCourtAndClub} from './family-hizam-sabbagh-court-and-club.mjs';
 import {hizamRecheck,sabbaghRecheck} from './family-hizam-sabbagh-recheck.mjs';
 import {sabbaghRegistryComparison} from './family-aleppo-councils.mjs';
@@ -342,13 +343,14 @@ export const hizamSabbaghDossiers=[
    ['٢٢ آب ٢٠٢٣م','أيمن حزام في إدارة بعثة أهلي حلب إلى مباراة الطائف.','family-aleppo-correspondence-networks-hizam-roster','family-aleppo-correspondence-networks-afc-match'],
    ['١٨ أيلول ٢٠٢٥م','مداخلة أيمن حزام في مؤتمر كرة القدم.','family-aleppo-correspondence-networks-hizam-congress'],
    hizamBiographyDossier.timeline[2],
-  ],evidence:[correspondenceHizamEvidence,...hizamCourtAndClub.evidence,...hizamBiographyDossier.evidence,hizamCairoDossier.evidence,federationDossier.hizamReadings,...hizamPublicDossier.evidence,hizamWritingReview.evidence,...hizamRecheck.evidence,...hizamChamberEvidence,courtHizamReview,...hizamLineageReview.evidence,...hizamRegisterReview.evidence,...hizamAhmadiyya.evidence,...hizamRecords.evidence,...hizamComparison.evidence,...hizamSourcesEvidence,...hizamFollowupEvidence,...hizamWitnessEvidence,...hizamDeepEvidence,...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence,...householdHizamEvidence],
+  ],evidence:[...hizamHouseholdEvidence.evidence,correspondenceHizamEvidence,...hizamCourtAndClub.evidence,...hizamBiographyDossier.evidence,hizamCairoDossier.evidence,federationDossier.hizamReadings,...hizamPublicDossier.evidence,hizamWritingReview.evidence,...hizamRecheck.evidence,...hizamChamberEvidence,courtHizamReview,...hizamLineageReview.evidence,...hizamRegisterReview.evidence,...hizamAhmadiyya.evidence,...hizamRecords.evidence,...hizamComparison.evidence,...hizamSourcesEvidence,...hizamFollowupEvidence,...hizamWitnessEvidence,...hizamDeepEvidence,...hizamResearch,...hizamArchiveEvidence,...waqfHizamEvidence,...telegramHizamEvidence,...libraryHizamEvidence,...householdHizamEvidence],
   families:[hizam,...hizamBiographyDossier.families,...hizamRecheck.families,...hizamLineageReview.families,...hizamComparison.families,...hizamSourcesFamilies,...hizamDeepFamilies,...hizamWitnessFamilies,khazzam,...hizamFollowupFamilies,fatima,tayyib,othman,sayyadi,taj,...hizamArchiveFamilies,...waqfHizamFamilies,...telegramHizamFamilies,...libraryHizamFamilies]},
  {id:'sabbagh',title:'الصبّاغ في حلب، البيوت والمصاهرات وتقييدات الكتب',record:sabbagh,
   summary:'يظهر اسم حسن الصبّاغ البرداري في شهادة خطبة مباركة المؤرخة في فهرس الجنيزة بسنة ١١٩١م. وتسمّي الشواهد اللاحقة بيوتًا متعددة، منها يوسف بن القس سمعان العطّار وأثناسيوس موسى بن يوحنّا ورينة بنت أنطوان الواقفة على الفقراء. ويعين فهرس الزيجات آباء طرفَي مصاهرة الصبّاغ وسعديا سنة ١٨٥٦م، ثم يسجل اقتران الصبّاغ وجاموس في قيدين سنة ١٨٦١م. ويسمّي جدول توزيع مطبوعات الشوير ميخائيل الصبّاغ بين وكلاء الكتب في حلب في النصف الأول من القرن الثامن عشر. ويؤرّخ تقييد مخطوطة فاتيكانيّة ملكية الشمّاس يوسف بن جرجس صبّاغ في ١٨٥٨م. وتتبع وثائق القاهرة يوسف صبّاغ وزوجته فريدة قسّين وابنته سارينا، وتوثّق شهادةٌ حديثة عمل الصائغ هنري صبّاغ بحلب ومصاهرته لبيت بيدان وانتقاله إلى مونتريال. ويتتبّع الملف أيضًا تعريبات أنطون، ومصاهرة الصبّاغ والشوّا، وكتب توفيق، ويوميات إبراهيم، وبيوت التجارة والصناعة. وتضيف سجلات الوقف اسم تودوري وأبيه يوسف، وتوثّق الصحافة مسيرة ريم صبّاغ في كرة السلة الحلبية والمنتخب. يبيّن كل شاهد ما يسميه من قرابة، وما يبقى قيد البحث.',
   guide:[
    ['أقدم شاهد حلبي','hassan-bardari-geniza-aleppo-family','حسن الصبّاغ البرداري وخطبة مباركة في شهادة من سنة ١١٩١م.'],
    ['المحكمة والمصاهرة','sabbagh-sultana-hizam-sabbagh-family','سلطانة وقاسم وأحمد الحلبي في حجج المخالعة والوكالة.'],
+   sabbaghHouseholdEvidence.guide,
    ...sabbaghCourtAndClub.guide,
    ['الكتب وذكر الآباء','sabbagh-yusuf-jirjis-sbath-family','الشمّاس يوسف بن جرجس في قيد تملّك من سنة ١٨٥٨م.'],
    ['النسيج وانتقال المهنة','sabbagh-sharabati-textile-family','محطات من معمل الأب إلى خبر مشاركة ابنين في شركة حلبية.'],
@@ -356,6 +358,7 @@ export const hizamSabbaghDossiers=[
    ['يوميات حلب','sabbagh-ibrahim-aleppo-chronicles-family','إبراهيم الصبّاغ وأخبار رعية اللاتين وكتابة يوميات المدينة.'],
   ],
   relations:[
+   sabbaghHouseholdEvidence.relation,
    ...sabbaghCourtAndClub.relations,
    ...sabbaghBiographyDossier.relations,
    ...sabbaghCairoDossier.relations,
@@ -433,12 +436,14 @@ export const hizamSabbaghDossiers=[
    sabbaghChamberReview.timeline[0],
    ['١٩٣٢م','ماكسيم فرّاي وعنوان التلل تحت اسم Mme L. Sabbagh في الفهرس الطبي.','family-aleppo-medical-bulletins-ferraye'],
    sabbaghCairoDossier.timeline[1],
+   sabbaghHouseholdEvidence.timeline[0],
    ...householdSabbaghTimeline.slice(0,2),
    librarySabbaghTimeline[3],
    waqfSabbaghTimeline[5],
    sabbaghRecords.trades,
    sabbaghCairoDossier.timeline[2],
    sabbaghChamberReview.timeline[1],
+   sabbaghHouseholdEvidence.timeline[1],
    householdSabbaghTimeline[2],
    epitaphSabbaghTimeline[2],
    zarifTimeline,
@@ -450,8 +455,8 @@ export const hizamSabbaghDossiers=[
    ...sabbaghChamberReview.timeline.slice(2),
    sabbaghCodexTimeline,
    ...sabbaghBiographyDossier.timeline,
-  ],evidence:[correspondenceSabbaghEvidence,...sabbaghCourtAndClub.evidence,...sabbaghBiographyDossier.evidence,...sabbaghCairoDossier.evidence,federationDossier.finance,evamirSabbaghComparison,sultanicPrintComparison,sijilSixSabbagh,{heading:'عبارة «محمد ابن الصبّاغ» في دفتر كمال الدين الحائك',text:'يعرض الحائك في الورقة ١٦ظ أمثلة على كتابة «ابن» وحذف ألفها. وترد في هذا الموضع عبارة «محمد ابن الصبّاغ» من دون خبر عن الشخص أو تعريف بأبيه أو مسكنه. يُستفاد منها في مراجعة نتيجة البحث عن اللقب، ويبقى أقدم ذكر للأسرة معتمدًا على الشواهد التي تسمّي أصحابها في سياق تاريخي.',refs:['family-aleppo-haik-notebook-sabbagh']},...sabbaghCodexDossier.evidence,...sabbaghJallumReview.evidence,...sabbaghRecheck.evidence,sabbaghRegistryComparison,...sabbaghChamberReview.evidence,...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,scribalSabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
-  families:[sabbagh,...correspondenceSabbaghFamilies,...sabbaghCourtAndClub.families,...sabbaghBiographyDossier.families,...sabbaghCairoDossier.families,federationDossier.mahmoud,...sijilSixSabbagh.families,...sabbaghCodexDossier.families,...sabbaghRecheck.families,...sabbaghJallumReview.families,...sabbaghChamberReview.families,...courtSabbaghReview.families,...sabbaghLineageReview.families,...sabbaghRegisterReview.families,...sabbaghAhmadiyya.families,...sabbaghRecords.families,...sabbaghComparison.families,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
+  ],evidence:[...sabbaghHouseholdEvidence.evidence,correspondenceSabbaghEvidence,...sabbaghCourtAndClub.evidence,...sabbaghBiographyDossier.evidence,...sabbaghCairoDossier.evidence,federationDossier.finance,evamirSabbaghComparison,sultanicPrintComparison,sijilSixSabbagh,{heading:'عبارة «محمد ابن الصبّاغ» في دفتر كمال الدين الحائك',text:'يعرض الحائك في الورقة ١٦ظ أمثلة على كتابة «ابن» وحذف ألفها. وترد في هذا الموضع عبارة «محمد ابن الصبّاغ» من دون خبر عن الشخص أو تعريف بأبيه أو مسكنه. يُستفاد منها في مراجعة نتيجة البحث عن اللقب، ويبقى أقدم ذكر للأسرة معتمدًا على الشواهد التي تسمّي أصحابها في سياق تاريخي.',refs:['family-aleppo-haik-notebook-sabbagh']},...sabbaghCodexDossier.evidence,...sabbaghJallumReview.evidence,...sabbaghRecheck.evidence,sabbaghRegistryComparison,...sabbaghChamberReview.evidence,...courtSabbaghReview.evidence,...sabbaghLineageReview.evidence,...sabbaghRegisterReview.evidence,...sabbaghAhmadiyya.evidence,...sabbaghRecords.evidence,...sabbaghComparison.evidence,...sabbaghSourcesEvidence,...sabbaghFollowupEvidence,...sabbaghWitnessEvidence,...sabbaghDeepEvidence,...sabbaghResearch,...sabbaghArchiveEvidence,...waqfSabbaghEvidence,...telegramSabbaghEvidence,...librarySabbaghEvidence,scribalSabbaghEvidence,...householdSabbaghEvidence,medicalSabbaghEvidence,epitaphSabbaghEvidence,epitaphLevonEvidence],
+  families:[sabbagh,...sabbaghHouseholdEvidence.families,...correspondenceSabbaghFamilies,...sabbaghCourtAndClub.families,...sabbaghBiographyDossier.families,...sabbaghCairoDossier.families,federationDossier.mahmoud,...sijilSixSabbagh.families,...sabbaghCodexDossier.families,...sabbaghRecheck.families,...sabbaghJallumReview.families,...sabbaghChamberReview.families,...courtSabbaghReview.families,...sabbaghLineageReview.families,...sabbaghRegisterReview.families,...sabbaghAhmadiyya.families,...sabbaghRecords.families,...sabbaghComparison.families,...sabbaghSourcesFamilies,...sabbaghWitnessFamilies,'hassan-bardari-geniza-aleppo-family',tekfush,sultana,simeon,anton,paul,elias,naum,abdallah,
    'sabbagh-marriage-aleppo-family','hehaver-sabbagh-marriage-followup-family','sabbagh-agop-oriental-directory-1907-family',tawfiq,saleh,...sabbaghFollowupFamilies,...sabbaghDeepFamilies,...sabbaghArchiveFamilies,...waqfSabbaghFamilies,...telegramSabbaghFamilies,...librarySabbaghFamilies,...householdSabbaghFamilies,'sabbagh-maxime-ferraye-midwife-family',...epitaphSabbaghFamilies]},
 ];
 
