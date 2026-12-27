@@ -263,6 +263,8 @@ const familyUpdates={
  'aleppo-correspondence-networks-updated':'بطاقات وُسّعت بشواهد المراسلات والعمل العام',
  'aleppo-rescue-registers-new':'أسر في قيود دار الاستقبال وألبومات حلب',
  'aleppo-rescue-registers-updated':'بطاقات وُسّعت بشواهد الإقامة والقرابة والمراسلات',
+ 'aleppo-venetian-registers-new':'أسر الخانات والتجارة في تقارير البنادقة',
+ 'aleppo-venetian-registers-updated':'بطاقات وُسّعت بوثائق الخانات والقنصليات',
  'aleppo-waqf-registers-new':'بيوت وأسماء في دفاتر أوقاف حلب',
  'aleppo-waqf-registers-updated':'بطاقات وُسّعت من دفاتر الأوقاف',
  'aleppo-medical-bulletins-new':'عائلات حلب في نشرات الطب والصيدلة والقبالة',
@@ -471,6 +473,8 @@ pg('about',routes.about,heading('عن أرشيف مدينة حلب')+`<div class
 <h3>حدود التغطية</h3>
 <p>تختلف كثافة الشواهد بحسب الحي والفترة ونوع السجل. تتيح المراجع المنشورة تفاصيل أوفر لبعض معالم المدينة القديمة والحقب العثمانية والحديثة، فيما تظل قيود كثير من الأسر والأحياء قليلة أو محدودة الإتاحة. ينقل الدليل درجة التحقق من كل صلة، ويعرض قسم ${link('research')} مسائل مفتوحة، منها نسب منشآت وتواريخها وحدود بعض المقارنات. وتستند الإضافات اللاحقة إلى وثائق تسمّي الأشخاص والأمكنة والصلات صراحة.</p>
 <h2 id="versions">سجلّ الإصدارات</h2>
+<h3 id="family-aleppo-venetian-registers-review">أسر الخانات والتجارة في تقارير البنادقة</h3>
+<p>يتتبّع الدليل <a href="record-shaybani-khan-venetian-registers-family.html">وقف آل الشيباني</a> ومساكن التجار في وثيقة سنة ١٥٣٧م، ويعين <a href="record-nahriri-abu-saud-venetian-registers-family.html">أبا السعود بن أحمد النحريري</a> في خبر القاعة البيبرسية. وتضيف تقارير القنصلية شواهد على تجارة <a href="record-dandolo-vincenzo-venetian-registers-family.html">آل داندولو</a> وإقامة <a href="record-bembo-marco-venetian-registers-family.html">ماركو بيمبو وابن أخيه</a> في حلب. أضيفت <a href="families.html?edition=aleppo-venetian-registers-new">${num(familyUpdateCount('aleppo-venetian-registers-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-venetian-registers-updated">${num(familyUpdateCount('aleppo-venetian-registers-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-rescue-registers-review">أُسر في سجلات دار الاستقبال وألبومات حلب</h3>
 <p>تثبت استمارتان اسم والد <a href="record-sanosian-siblings-rescue-registers-family.html">سيراك وبايلادزون سانوسيان</a> وتاريخ وصولهما إلى حلب. ويذكر سجل الدار اجتماع <a href="record-djirdjisian-krikor-rescue-registers-family.html">كريكور جيرجيجيان</a> بأخيه في المدينة سنة ١٩٢٢م. وتقدّم أوراق الأسرة ذكر <a href="record-khachadourian-aleppo-family.html">فرعَي خاتشادوريان</a> في حلب إلى ١٩١٥م. كما أضيف شاهد لدور <a href="record-coussa-antoine-egypt-merchant-houses-family.html">أنطون كوسا</a> في مراسلات دار غنطوس كبّه. أضيفت <a href="families.html?edition=aleppo-rescue-registers-new">${num(familyUpdateCount('aleppo-rescue-registers-new'))} بطاقة</a> ووُسّعت <a href="families.html?edition=aleppo-rescue-registers-updated">${num(familyUpdateCount('aleppo-rescue-registers-updated'))} بطاقات</a>.</p>
 <h3 id="family-aleppo-correspondence-networks-review">الصبّاغ في مراسلات القرن الثامن عشر وحزام في سجلات النادي</h3>

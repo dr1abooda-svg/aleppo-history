@@ -68,6 +68,7 @@ editionLabels.familyAleppoBathDeeds='aleppo-bath-deeds';
 editionLabels.familyAleppoScribalNetworks='aleppo-scribal-networks';
 editionLabels.familyAleppoCorrespondenceNetworks='aleppo-correspondence-networks';
 editionLabels.familyAleppoRescueRegisters='aleppo-rescue-registers';
+editionLabels.familyAleppoVenetianRegisters='aleppo-venetian-registers';
 export const familyEditions=record=>[...Object.keys(editionLabels).map(edition=>record[edition]),record.familyReview,record.familyUpdate].filter(Boolean);
 
 export function reviseFamily(records,id,profile,edition='familyDocumentary'){
